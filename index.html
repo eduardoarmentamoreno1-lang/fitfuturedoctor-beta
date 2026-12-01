@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FitFuture Doctor BETA</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="FFD Beta">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#07080A;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:#fff;
+ display:flex;justify-content:center;min-height:100vh}
+.phone{width:100%;max-width:430px;background:#0A0A0A;min-height:100vh;position:relative;
+ padding-bottom:calc(150px + env(safe-area-inset-bottom));overflow:hidden}
+
+/* ---------- cabecera ---------- */
+header{background:#0A0A0A;padding:20px 20px 0;position:sticky;top:0;z-index:20}
+.mark{font-size:11px;font-weight:800;letter-spacing:4px;color:#fff;text-transform:uppercase}
+.mark span{color:#5E9BEE}
+.sem{display:flex;gap:7px;margin-top:16px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.sem::-webkit-scrollbar{display:none}
+.sem button{flex:0 0 auto;background:#14171C;border:1px solid #20242B;color:#8B949E;
+ font:700 12px "Plus Jakarta Sans",system-ui;padding:7px 15px;border-radius:40px;cursor:pointer}
+.sem button.on{background:#0047A0;border-color:#0047A0;color:#fff}
+.dias{display:flex;gap:7px;margin:11px 0 0;overflow-x:auto;scrollbar-width:none;padding-bottom:14px}
+.dias::-webkit-scrollbar{display:none}
+.dias button{flex:0 0 auto;background:transparent;border:none;color:#5B636D;
+ font:800 15px "Plus Jakarta Sans",system-ui;padding:5px 2px;margin-right:12px;cursor:pointer;position:relative;letter-spacing:-.2px}
+.dias button.on{color:#fff}
+.dias button.on:after{content:"";position:absolute;left:0;right:12px;bottom:-5px;height:2px;background:#5E9BEE;border-radius:2px}
+.dias b{display:block;font:700 9px "Plus Jakarta Sans",system-ui;letter-spacing:2px;color:#39414A;margin-bottom:2px;min-height:11px}
+.dias button.on b{color:#5E9BEE}
+.vtitulo{font:800 22px "Plus Jakarta Sans",system-ui;letter-spacing:-.5px;margin-top:14px;padding-bottom:14px}
+.vtitulo small{display:block;font:600 12px "Plus Jakarta Sans",system-ui;color:#6E7682;letter-spacing:0;margin-top:4px}
+
+/* ---------- barra de avance ---------- */
+.prog{height:3px;background:#181C22;margin:0 20px;border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,#0047A0,#5E9BEE);
+ border-radius:3px;transition:width .35s ease}
+.progtxt{display:flex;justify-content:space-between;font:700 10px "Plus Jakarta Sans",system-ui;letter-spacing:1.4px;
+ color:#5B636D;text-transform:uppercase;padding:9px 20px 0}
+.progtxt em{font-style:normal;color:#5E9BEE}
+
+/* ---------- tarjetas ---------- */
+main{padding:16px 20px 0;display:flex;flex-direction:column;gap:12px}
+.ej{background:#101317;border:1px solid #1C2129;border-radius:16px;overflow:hidden;transition:border-color .2s}
+.ej.listo{border-color:#1E4D2E;background:#0D1410}
+.top{display:flex;align-items:flex-start;gap:13px;padding:15px 16px;cursor:pointer}
+.n{flex:0 0 27px;height:27px;border-radius:9px;background:#181D24;color:#6E7682;
+ font:800 12px "Plus Jakarta Sans",system-ui;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.ej.listo .n{background:#1B5E2A;color:#fff}
+.tt{flex:1;min-width:0}
+.tt h3{font:800 15.5px "Plus Jakarta Sans",system-ui;letter-spacing:-.3px;line-height:1.25}
+.meta{font:600 11.5px "Plus Jakarta Sans",system-ui;color:#6E7682;margin-top:4px;display:flex;flex-wrap:wrap;gap:4px 10px}
+.meta b{color:#5E9BEE;font-weight:700}
+.chev{flex:0 0 auto;color:#434B55;font-size:13px;margin-top:5px;transition:transform .2s}
+.ej.open .chev{transform:rotate(90deg)}
+
+.body{display:none;padding:0 16px 16px;border-top:1px solid #1A1F26}
+.ej.open .body{display:block}
+
+.vid{margin-top:13px}
+.vid a{display:flex;align-items:center;gap:9px;background:#11192A;border:1px solid #1C3355;
+ border-radius:11px;padding:11px 13px;text-decoration:none;color:#5E9BEE;
+ font:800 12.5px "Plus Jakarta Sans",system-ui;letter-spacing:-.1px}
+.vid svg{flex:0 0 auto;width:18px;height:18px;display:block}
+.vid a span{flex:1}
+.vid a em{font-style:normal;opacity:.6}
+.vid iframe{display:block;width:100%;aspect-ratio:9/16;max-height:72vh;border:0;border-radius:11px;
+ margin-top:8px;background:#000}
+.vid.falta{display:flex;align-items:center;gap:9px;background:#12161B;border:1px dashed #242A33;
+ border-radius:11px;padding:11px 13px;color:#4A525C;font:700 12.5px "Plus Jakarta Sans",system-ui}
+
+/* lo que el coach le dice de cada ejercicio */
+.coach{background:#11192A;border:1px solid #1C3355;border-radius:11px;padding:10px 13px;margin-top:10px;
+ font:600 11.5px "Plus Jakarta Sans",system-ui;color:#AFC3E2;line-height:1.5}
+.coach p+p{margin-top:5px}
+.coach b{color:#5E9BEE;font-weight:800;font-size:9px;letter-spacing:1.4px;text-transform:uppercase;margin-right:6px}
+
+.prev{background:#12161B;border-radius:11px;padding:10px 13px;margin-top:13px;
+ font:600 11.5px "Plus Jakarta Sans",system-ui;color:#8B949E;display:flex;align-items:center;gap:8px}
+.prev b{color:#fff;font-weight:800}
+.prev.none{color:#5B636D}
+
+.campos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:11px}
+.campo label{display:block;font:800 9px "Plus Jakarta Sans",system-ui;letter-spacing:1.6px;color:#5B636D;
+ text-transform:uppercase;margin-bottom:5px}
+.campo input{width:100%;background:#161A20;border:1.5px solid #242A33;border-radius:11px;
+ color:#fff;font:800 19px "Plus Jakarta Sans",system-ui;padding:11px 10px;text-align:center;outline:none;
+ transition:border-color .15s,background .15s}
+.campo label .uni{background:#161A20;border:1px solid #242A33;border-radius:6px;color:#5E9BEE;font:800 9px "Plus Jakarta Sans",system-ui;
+ letter-spacing:.8px;padding:4px 9px;margin:-4px 0 -4px 6px;cursor:pointer;text-transform:lowercase}
+.campo input:focus,.texto:focus{border-color:#0047A0;background:#141A24}
+.campo input.ok{border-color:#2E7D43;background:#0F1A12;color:#7FD99A}
+.campo input.bajo{border-color:#A33A33;background:#1C1211;color:#FF8A80}
+.texto{display:block;width:100%;background:#161A20;border:1.5px solid #242A33;border-radius:11px;color:#fff;
+ font:600 13px "Plus Jakarta Sans",system-ui;padding:11px 12px;margin-top:8px;outline:none;resize:none}
+.texto::placeholder{color:#4A525C}
+
+.aviso{font:700 11.5px "Plus Jakarta Sans",system-ui;margin-top:10px;display:none;align-items:center;gap:7px;line-height:1.4}
+.aviso.on{display:flex}
+.aviso.v{color:#7FD99A}
+.aviso.r{color:#FF8A80}
+.aviso i{flex:0 0 auto;width:15px;height:15px;border-radius:50%;display:flex;
+ align-items:center;justify-content:center;font:800 10px "Plus Jakarta Sans",system-ui;font-style:normal}
+.aviso.v i{background:#1B5E2A;color:#fff}
+.aviso.r i{background:#8B1E26;color:#fff}
+
+.acc{display:flex;gap:8px;margin-top:13px}
+.acc button,.btn{flex:1;border:none;border-radius:11px;font:800 12.5px "Plus Jakarta Sans",system-ui;padding:12px;cursor:pointer}
+.guardar{background:#0047A0;color:#fff}
+.ej.listo .guardar{background:#1B5E2A}
+.timer{background:#161A20;color:#5E9BEE;border:1.5px solid #242A33!important}
+
+/* ---------- cronómetro ---------- */
+.crono{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));background:#0047A0;padding:15px 20px;
+ display:none;align-items:center;gap:14px;z-index:40;max-width:430px;margin:0 auto}
+.crono.on{display:flex}
+.crono .t{font-family:Anton,sans-serif;font-size:31px;letter-spacing:1px;line-height:1}
+.crono .l{flex:1;font:700 11px "Plus Jakarta Sans",system-ui;letter-spacing:1.4px;text-transform:uppercase;opacity:.85}
+.crono button{background:rgba(255,255,255,.18);border:none;color:#fff;font:800 11px "Plus Jakarta Sans",system-ui;
+ padding:9px 14px;border-radius:9px;cursor:pointer;letter-spacing:.5px}
+
+/* ---------- navegación inferior ---------- */
+.tabs{position:fixed;left:0;right:0;bottom:0;max-width:430px;margin:0 auto;z-index:45;display:flex;
+ background:#0A0A0A;border-top:1px solid #1A1F26;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.tabs[hidden]{display:none}
+.tabs button{flex:1;background:none;border:none;color:#5B636D;font:700 10px "Plus Jakarta Sans",system-ui;
+ letter-spacing:.4px;padding:5px 0;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+.tabs svg{width:22px;height:22px;display:block}
+.tabs button.on{color:#5E9BEE}
+
+/* ---------- pie ---------- */
+.fin{margin:20px 20px 0;background:#101317;border:1px solid #1C2129;border-radius:16px;padding:17px}
+.fin h4{font:800 13px "Plus Jakarta Sans",system-ui;letter-spacing:-.2px}
+.fin p{font:600 11.5px "Plus Jakarta Sans",system-ui;color:#6E7682;line-height:1.5;margin-top:6px}
+.nota{margin:14px 20px 26px;font:600 10.5px "Plus Jakarta Sans",system-ui;color:#39414A;line-height:1.5;text-align:center}
+.vista[hidden]{display:none}
+[hidden]{display:none!important}
+
+/* ---------- check-in ---------- */
+.ck{background:#101317;border:1px solid #1C2129;border-radius:16px;padding:16px}
+.ck .campos{margin-top:0;grid-template-columns:1fr 1fr}
+.ck .campo+.campo{margin:0}
+.ck h5{font:800 9px "Plus Jakarta Sans",system-ui;letter-spacing:1.6px;color:#5B636D;text-transform:uppercase;margin:16px 0 6px}
+.escala{display:flex;gap:6px}
+.escala button{flex:1;min-width:0;background:#161A20;border:1.5px solid #242A33;border-radius:10px;color:#8B949E;
+ font:800 14px "Plus Jakarta Sans",system-ui;padding:10px 0;cursor:pointer}
+.escala.chica button{font-size:11.5px;padding:11px 0}
+.escala button.on{background:#0047A0;border-color:#0047A0;color:#fff}
+.escala+.ayuda{display:flex;justify-content:space-between;font:600 10px "Plus Jakarta Sans",system-ui;color:#4A525C;margin-top:5px}
+.dato{background:#12161B;border-radius:11px;padding:10px 13px;margin-top:14px;font:600 11.5px "Plus Jakarta Sans",system-ui;color:#8B949E}
+.dato b{color:#fff;font-weight:800}
+.estado{font:700 11.5px "Plus Jakarta Sans",system-ui;color:#6E7682;text-align:center;margin-top:10px}
+.estado.ok{color:#7FD99A}
+
+/* ---------- progreso ---------- */
+.pg{background:#101317;border:1px solid #1C2129;border-radius:16px;padding:14px 16px}
+.pg h3{font:800 14.5px "Plus Jakarta Sans",system-ui;letter-spacing:-.3px}
+.pg .sub{font:600 11px "Plus Jakarta Sans",system-ui;color:#6E7682;margin-top:2px}
+.pg .cifra{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-top:10px}
+.pg .cifra strong{font:800 22px "Plus Jakarta Sans",system-ui;letter-spacing:-.5px;white-space:nowrap}
+.pg .cifra span{font:700 11.5px "Plus Jakarta Sans",system-ui;color:#8B949E}
+.pg svg{display:block;width:100%;height:auto;margin-top:8px;overflow:visible;touch-action:pan-y}
+.pg .tip{font:600 11px "Plus Jakarta Sans",system-ui;color:#8B949E;margin-top:6px;min-height:15px}
+.pg .tip b{color:#fff}
+.vacio{background:#101317;border:1px dashed #242A33;border-radius:16px;padding:22px 18px;text-align:center;
+ font:600 12px "Plus Jakarta Sans",system-ui;color:#6E7682;line-height:1.5}
+
+/* ---------- interruptor Pesas | Cardio ---------- */
+.sw{display:flex;background:#14171C;border:1px solid #20242B;border-radius:40px;padding:4px;margin-top:14px}
+.sw button{flex:1;background:none;border:none;font:800 13px "Plus Jakarta Sans",system-ui;color:#8B949E;padding:9px 0;border-radius:40px;cursor:pointer}
+.sw button.on[data-m="pesas"]{background:#0047A0;color:#fff}
+.sw button.on[data-m="cardio"]{background:#C2452A;color:#fff}
+.tabs button{position:relative}
+.tabs .pt{position:absolute;top:3px;left:calc(50% + 9px);width:8px;height:8px;border-radius:50%;background:#FF8A6B;display:none}
+.tabs .pt.on{display:block;animation:lat 1s ease-in-out infinite}
+@keyframes lat{50%{transform:scale(1.5);opacity:.6}}
+@media (prefers-reduced-motion:reduce){.tabs .pt.on{animation:none}}
+
+/* ---------- cardio ---------- */
+.co .bloq{background:#101317;border:1px solid #1C2129;border-radius:16px;padding:16px}
+.co .bloq.cal{background:#130F0E;border-color:#3A2620}
+.co .bt{font:800 9.5px "Plus Jakarta Sans",system-ui;letter-spacing:1.8px;text-transform:uppercase;color:#5B636D;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.co .bh{font:800 16px "Plus Jakarta Sans",system-ui;letter-spacing:-.3px}
+.co .bs{font:600 12px "Plus Jakarta Sans",system-ui;color:#8B949E;margin-top:4px;line-height:1.45}
+.co .lab{font:800 9px "Plus Jakarta Sans",system-ui;letter-spacing:1.6px;color:#5B636D;text-transform:uppercase;margin:14px 0 7px}
+.co .opc{display:flex;flex-wrap:wrap;gap:6px}
+.co .opc button{background:#161A20;border:1.5px solid #242A33;color:#8B949E;font:700 12.5px "Plus Jakarta Sans",system-ui;padding:9px 12px;border-radius:40px;cursor:pointer;min-height:38px}
+.co .opc button.on{background:#3A1712;border-color:#C2452A;color:#FFB59F}
+.co .seg{display:flex;background:#161A20;border:1.5px solid #242A33;border-radius:11px;overflow:hidden}
+.co .seg button{flex:1;background:none;border:none;color:#6E7682;font:700 12.5px "Plus Jakarta Sans",system-ui;height:42px;cursor:pointer}
+.co .seg button.on{background:#232A33;color:#fff}
+.co .steps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.co .st label{display:block;font:700 10.5px "Plus Jakarta Sans",system-ui;color:#6E7682;margin-bottom:5px}
+.co .step{display:flex;align-items:center;justify-content:space-between;background:#161A20;border:1.5px solid #242A33;border-radius:11px}
+.co .step button{background:none;border:none;color:#5E9BEE;font:800 18px "Plus Jakarta Sans",system-ui;width:42px;height:42px;cursor:pointer}
+.co .step output{font:800 15px "Plus Jakarta Sans",system-ui;text-align:center;flex:1}
+.co .tot{font:700 12px "Plus Jakarta Sans",system-ui;color:#8B949E;margin-top:12px}
+.co .tot b{color:#fff}
+.co .play{width:100%;margin-top:14px;background:#C2452A;color:#fff;border:none;border-radius:13px;font:800 15px "Plus Jakarta Sans",system-ui;padding:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px}
+.co .play svg,.co .usar svg{width:14px;height:14px}
+.co .usar{background:#C2452A;color:#fff;border:none;border-radius:10px;font:800 12px "Plus Jakarta Sans",system-ui;padding:10px 13px;cursor:pointer;flex:0 0 auto;display:inline-flex;align-items:center;gap:6px}
+.co .prow{display:flex;align-items:center;gap:12px}
+.co .prow>div{flex:1}
+.co .vivo{text-align:center;padding:22px 16px}
+.co .vivo .act{font:800 12px "Plus Jakarta Sans",system-ui;color:#FF8A6B;letter-spacing:.3px}
+.co .vivo .big{font-family:Anton,sans-serif;font-size:clamp(64px,22vw,88px);line-height:1;margin-top:8px;letter-spacing:1px}
+.co .vivo .fase{font:800 15px "Plus Jakarta Sans",system-ui;margin-top:8px}
+.co .vivo .sub{font:600 12px "Plus Jakarta Sans",system-ui;color:#8B949E;margin-top:4px}
+.co .vivo .barc{height:5px;background:#2A1C18;border-radius:5px;margin-top:16px;overflow:hidden}
+.co .vivo .barc i{display:block;height:100%;background:#FF8A6B;width:0%}
+.co .bloq.trab{background:#3A1712;border-color:#7A2E20}
+.co .bloq.extra .big{color:#7FD99A}
+.co .dos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.co .dos button{border:none;border-radius:12px;font:800 13.5px "Plus Jakarta Sans",system-ui;padding:14px;cursor:pointer}
+.co .b-sec{background:#1A1E24;color:#fff}
+.co .b-fin{background:#1B5E2A;color:#fff}
+.co .b-pri{background:#0047A0;color:#fff}
+.co .chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.co .chips button{background:#161A20;border:1.5px solid #242A33;color:#8B949E;font:800 13px "Plus Jakarta Sans",system-ui;height:40px;border-radius:9px;cursor:pointer}
+.co .chips button.on{background:#C2452A;border-color:#C2452A;color:#fff}
+.co .escnota{font:600 10.5px "Plus Jakarta Sans",system-ui;color:#5B636D;margin-top:6px}
+.co .inp{width:100%;background:#161A20;border:1.5px solid #242A33;border-radius:11px;color:#fff;font:800 16px "Plus Jakarta Sans",system-ui;padding:11px 12px;outline:none;color-scheme:dark}
+.co .resu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.co .resu div{background:#161A20;border-radius:11px;padding:10px}
+.co .resu b{display:block;font-family:Anton,sans-serif;font-size:26px;line-height:1.05;font-weight:400}
+.co .resu span{font:700 10.5px "Plus Jakarta Sans",system-ui;color:#6E7682}
+.co .barras{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px;align-items:end;height:110px}
+.co .barras .c{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.co .barras .v{font:800 10px "Plus Jakarta Sans",system-ui;color:#FF8A6B;min-height:12px}
+.co .barras .r{width:100%;max-width:30px;background:#C2452A;border-radius:6px 6px 2px 2px;min-height:3px}
+.co .barras .r.cero{background:#232830}
+.co .barras .d{font:700 10px "Plus Jakarta Sans",system-ui;color:#5B636D}
+.co .barras .c.hoy .d{color:#fff}
+.co .lista{margin-top:14px;display:flex;flex-direction:column}
+.co .reg{display:flex;align-items:center;gap:11px;padding:11px 0;border-top:1px solid #1A1F26}
+.co .reg .ic{flex:0 0 34px;height:34px;border-radius:10px;background:#3A1E16;color:#FF8A6B;display:flex;align-items:center;justify-content:center}
+.co .reg .ic svg{width:15px;height:15px}
+.co .reg .tx{flex:1;min-width:0}
+.co .reg .tx b{display:block;font:800 13.5px "Plus Jakarta Sans",system-ui}
+.co .reg .tx span{display:block;font:600 11px "Plus Jakarta Sans",system-ui;color:#6E7682;margin-top:2px}
+.co .reg .mn{font:800 15px "Plus Jakarta Sans",system-ui;white-space:nowrap}
+.co .reg button{background:none;border:none;color:#434B55;font:800 16px "Plus Jakarta Sans",system-ui;width:32px;height:32px;cursor:pointer}
+.co .vacio2{font:600 12px "Plus Jakarta Sans",system-ui;color:#5B636D;padding:10px 0 2px}
+.mini{display:flex;align-items:center;gap:11px;background:#130F0E;border:1px solid #3A2620;border-radius:14px;padding:13px 14px;cursor:pointer;width:100%;text-align:left;color:#fff}
+.mini.ok{background:#0D1410;border-color:#1E4D2E}
+.mini .ic{flex:0 0 34px;height:34px;border-radius:10px;background:#3A1E16;color:#FF8A6B;display:flex;align-items:center;justify-content:center}
+.mini.ok .ic{background:#1B5E2A;color:#fff}
+.mini .ic svg{width:16px;height:16px}
+.mini p{flex:1;font:800 13px "Plus Jakarta Sans",system-ui;line-height:1.35;min-width:0}
+.mini p span{display:block;color:#8B949E;font-weight:600;font-size:11px;margin-top:1px}
+.mini em{font-style:normal;color:#5E9BEE;font:800 12px "Plus Jakarta Sans",system-ui}
+.mini .usar{background:#C2452A;color:#fff;border-radius:10px;font:800 12px "Plus Jakarta Sans",system-ui;padding:9px 12px;flex:0 0 auto}
+.in-dot i{position:relative}
+.in-dot i u{position:absolute;right:-3px;top:-3px;width:11px;height:11px;border-radius:50%;background:#FF8A6B;border:2px solid #0A0A0A}
+.in-ley{font:600 10.5px "Plus Jakarta Sans",system-ui;color:#6E7682;margin-top:9px;display:flex;align-items:center;gap:6px}
+.in-ley u{width:9px;height:9px;border-radius:50%;background:#FF8A6B;display:inline-block}
+.in-car{background:#130F0E;border:1px solid #3A2620;border-radius:18px;padding:14px 16px;margin-top:16px;cursor:pointer}
+.in-car .fila{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px}
+.in-car .fila b{font-family:Anton,sans-serif;font-size:30px;font-weight:400}
+.in-car .fila b small{font:700 13px "Plus Jakarta Sans",system-ui;color:#8B949E}
+.in-car .fila span{font:700 12px "Plus Jakarta Sans",system-ui;color:#FF8A6B}
+.in-car .barra{height:6px;background:#2A1C18;border-radius:6px;margin-top:8px;overflow:hidden}
+.in-car .barra i{display:block;height:100%;background:#FF8A6B}
+.in-hero+.mini{margin-top:10px}
+
+/* ---------- inicio ---------- */
+.in-hola{font:800 24px "Plus Jakarta Sans",system-ui;letter-spacing:-.6px;margin-top:2px}
+.in-sub{font:600 12.5px "Plus Jakarta Sans",system-ui;color:#6E7682;margin-top:4px}
+.in-sub b{color:#5E9BEE}
+.in-hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0047A0,#0B2E63);border-radius:20px;padding:18px;margin-top:18px}
+.in-hero .k{font:800 9.5px "Plus Jakarta Sans",system-ui;letter-spacing:1.8px;text-transform:uppercase;opacity:.75}
+.in-hero h2{font:800 26px "Plus Jakarta Sans",system-ui;letter-spacing:-.6px;margin-top:6px;position:relative}
+.in-hero p{font:600 12px "Plus Jakarta Sans",system-ui;opacity:.8;margin-top:3px;position:relative}
+.in-hero button{position:relative;display:inline-flex;align-items:center;gap:8px;background:#fff;color:#0047A0;border:none;
+ font:800 13px "Plus Jakarta Sans",system-ui;padding:11px 16px;border-radius:12px;margin-top:14px;cursor:pointer}
+.in-hero button svg{width:14px;height:14px}
+.in-hero .bg{position:absolute;right:-18px;bottom:-22px;width:150px;opacity:.13}
+.in-lab{font:800 9.5px "Plus Jakarta Sans",system-ui;letter-spacing:1.7px;color:#5B636D;text-transform:uppercase;margin:20px 0 8px}
+.in-dots{display:flex;justify-content:space-between;gap:4px}
+.in-dot{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font:700 9.5px "Plus Jakarta Sans",system-ui;color:#5B636D;
+ letter-spacing:1px;background:none;border:none;cursor:pointer;min-width:0;text-transform:uppercase}
+.in-dot i{width:34px;height:34px;border-radius:50%;border:1.5px solid #242A33;display:flex;align-items:center;justify-content:center;
+ font-style:normal;font-size:13px;color:#5B636D}
+.in-dot.ok i{background:#1B5E2A;border-color:#1B5E2A;color:#fff}
+.in-dot.hoy{color:#5E9BEE}
+.in-dot.hoy i{border-color:#5E9BEE;color:#5E9BEE;box-shadow:0 0 0 3px rgba(94,155,238,.15)}
+.in-dot.ok.hoy i{color:#fff}
+.in-dot.des{cursor:default}
+.in-dot.des i{border-style:dashed;color:#39414A}
+.in-dot span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.in-card{background:#101317;border:1px solid #1C2129;border-radius:18px;padding:14px 16px;margin-top:16px;cursor:pointer}
+.in-card .top2{display:flex;justify-content:space-between;align-items:baseline}
+.in-card .top2 .in-lab{margin:0}
+.in-card .top2 span{font:700 10.5px "Plus Jakarta Sans",system-ui;color:#6E7682}
+.in-card .nom{display:flex;align-items:baseline;gap:10px;margin-top:8px;flex-wrap:wrap}
+.in-card .nom b{font:800 15px "Plus Jakarta Sans",system-ui}
+.in-card .nom span{font:700 12px "Plus Jakarta Sans",system-ui;color:#7FD99A}
+.in-card svg{display:block;width:100%;height:auto;margin-top:8px;overflow:visible}
+.in-row{display:flex;align-items:center;gap:13px;background:#101317;border:1px solid #5E3A1A;border-radius:16px;padding:14px 15px;margin-top:10px;cursor:pointer;width:100%;text-align:left;color:#fff}
+.in-row .ic{width:40px;height:40px;border-radius:12px;background:#2A1D10;color:#F0A54B;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.in-row .ic svg{width:21px;height:21px}
+.in-row .tx{flex:1;min-width:0}
+.in-row h4{font:800 14.5px "Plus Jakarta Sans",system-ui;letter-spacing:-.2px}
+.in-row small{display:block;font:600 11px "Plus Jakarta Sans",system-ui;color:#6E7682;margin-top:2px}
+.in-pill{font:800 9px "Plus Jakarta Sans",system-ui;letter-spacing:.8px;padding:5px 9px;border-radius:20px;background:#2A1D10;color:#F0A54B;text-transform:uppercase;flex:0 0 auto}
+.in-nota{background:#11192A;border:1px solid #1C3355;border-radius:14px;padding:12px 14px;margin-top:10px;
+ font:600 11.5px "Plus Jakarta Sans",system-ui;color:#AFC3E2;line-height:1.5}
+.in-nota>b{color:#5E9BEE;font-size:9px;letter-spacing:1.4px;text-transform:uppercase;display:block;margin-bottom:3px}
+.in-nota p+p{margin-top:5px}
+.in-nota p strong{color:#fff;font-weight:800}
+
+/* ---------- entrar / cuenta ---------- */
+.login{padding:8px 20px 0}
+.login .ck .campos{grid-template-columns:1fr}
+.login .texto{font-size:15px;padding:13px 14px}
+.login label{display:block;font:800 9px "Plus Jakarta Sans",system-ui;letter-spacing:1.6px;color:#5B636D;text-transform:uppercase;margin:14px 0 0}
+.login label:first-child{margin-top:0}
+.estado.mal{color:#FF8A80}
+.cuenta{display:flex;gap:8px;margin-top:12px}
+.cuenta .btn{background:#161A20;color:#5E9BEE;border:1.5px solid #242A33}
+
+/* ---------- guía ---------- */
+.gu{background:#101317;border:1px solid #1C2129;border-radius:16px;padding:14px 16px}
+.gu h4{font:800 13.5px "Plus Jakarta Sans",system-ui;letter-spacing:-.2px}
+.gu p{font:600 12px "Plus Jakarta Sans",system-ui;color:#8B949E;line-height:1.55;margin-top:5px}
+
+/* ---------- aprende ---------- */
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.yo{width:32px;height:32px;border-radius:50%;background:#1C2129;color:#AFC3E2;border:none;font:800 11px "Plus Jakarta Sans",system-ui;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto}
+.yo svg{width:17px;height:17px}
+.tabs .pt.az{background:#5E9BEE}.tabs .pt.az.on{animation:none}
+.ap-sec{font:800 9.5px "Plus Jakarta Sans",system-ui;letter-spacing:1.7px;color:#5B636D;text-transform:uppercase;margin:10px 0 -3px;
+  display:flex;justify-content:space-between;align-items:center}
+.ap-sec button{background:none;border:none;color:#5E9BEE;font:800 11px "Plus Jakarta Sans",system-ui;letter-spacing:.3px;text-transform:none;cursor:pointer;padding:4px 0}
+.av{background:#101317;border:1px solid #1C2129;border-radius:16px;padding:14px 15px;width:100%;text-align:left;color:#fff;display:block}
+.av.nuevo{border-color:#1F4F8F;background:#0E1622}
+.av .f{font:700 10.5px "Plus Jakarta Sans",system-ui;color:#6E7682;display:flex;gap:8px;align-items:center}
+.av .f b{background:#0047A0;color:#fff;font:800 9px "Plus Jakarta Sans",system-ui;letter-spacing:1px;padding:3px 7px;border-radius:5px}
+.av h4{font:800 15px "Plus Jakarta Sans",system-ui;margin-top:6px;letter-spacing:-.2px}
+.av p{font:600 12.5px "Plus Jakarta Sans",system-ui;color:#A3ABB5;line-height:1.5;margin-top:5px;white-space:pre-line}
+.av .corto{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
+.av .mas{font:800 12px "Plus Jakarta Sans",system-ui;color:#5E9BEE;margin-top:9px;display:block}
+.av .ig{display:flex;gap:12px;align-items:center;margin-top:8px}
+.av .ig h4{margin-top:0}
+.av .th{flex:0 0 64px;height:80px;border-radius:10px;background:linear-gradient(160deg,#0047A0,#0A0A0A);display:flex;align-items:flex-end;
+  padding:6px;font:400 10.5px Anton,sans-serif;line-height:1.05;text-transform:uppercase;overflow:hidden;word-break:break-word}
+.av .lnk{display:inline-flex;gap:6px;align-items:center;margin-top:9px;background:#1C2129;color:#fff;font:800 11.5px "Plus Jakarta Sans",system-ui;
+  padding:8px 12px;border-radius:9px;text-decoration:none}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips button{background:#101317;border:1px solid #1C2129;border-radius:13px;padding:11px 12px;text-align:left;color:#fff;cursor:pointer}
+.chips b{display:block;font:800 13px "Plus Jakarta Sans",system-ui}
+.chips small{display:block;font:600 10.5px "Plus Jakarta Sans",system-ui;color:#6E7682;margin-top:3px;line-height:1.35}
+.faq{background:#101317;border:1px solid #1C2129;border-radius:16px;overflow:hidden}
+.faq button{width:100%;background:none;border:none;border-top:1px solid #1A1F26;color:#fff;text-align:left;padding:13px 15px;cursor:pointer;
+  font:700 13px "Plus Jakarta Sans",system-ui;display:flex;justify-content:space-between;gap:10px}
+.faq button:first-child{border-top:0}
+.faq button i{font-style:normal;color:#5B636D}
+.faq p{font:600 12.5px "Plus Jakarta Sans",system-ui;color:#A3ABB5;line-height:1.5;padding:0 15px 13px;margin-top:-4px;white-space:pre-line}
+.fila-ap{display:flex;align-items:center;gap:12px;background:#101317;border:1px solid #1C2129;border-radius:16px;padding:13px 15px;
+  width:100%;text-align:left;color:#fff;cursor:pointer}
+.fila-ap .n{flex:0 0 38px;height:38px;border-radius:11px;background:#0F2442;color:#5E9BEE;display:flex;align-items:center;justify-content:center;font:800 15px "Plus Jakarta Sans",system-ui}
+.fila-ap .n.g{background:#1C2129;color:#AFC3E2}
+.fila-ap .tx{flex:1;min-width:0}
+.fila-ap h4{font:800 14px "Plus Jakarta Sans",system-ui}
+.fila-ap small{display:block;font:600 11px "Plus Jakarta Sans",system-ui;color:#8B949E;margin-top:2px}
+.fila-ap em{font-style:normal;color:#5B636D;font-size:18px}
+.rirt{cursor:pointer;text-decoration:underline dotted #5E9BEE;text-underline-offset:3px}
+.velo{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.hoja{width:100%;max-width:430px;max-height:85vh;overflow:auto;background:#14171C;border-top:1px solid #242A33;border-radius:22px 22px 0 0;
+  padding:12px 20px calc(24px + env(safe-area-inset-bottom))}
+.hoja .asa{width:40px;height:4px;border-radius:4px;background:#2E3540;margin:0 auto 14px}
+.hoja .k{font:800 9.5px "Plus Jakarta Sans",system-ui;letter-spacing:1.7px;color:#5E9BEE;text-transform:uppercase}
+.hoja h3{font:800 22px "Plus Jakarta Sans",system-ui;letter-spacing:-.5px;margin-top:5px}
+.hoja p{font:600 13px "Plus Jakarta Sans",system-ui;color:#A3ABB5;line-height:1.55;margin-top:8px;white-space:pre-line}
+.hoja p b{color:#fff}
+.hoja .esc{display:flex;gap:6px;margin-top:14px}
+.hoja .esc div{flex:1;text-align:center;background:#101317;border:1px solid #1C2129;border-radius:10px;padding:9px 0;font:800 15px "Plus Jakarta Sans",system-ui}
+.hoja .esc small{display:block;font:600 9.5px "Plus Jakarta Sans",system-ui;color:#6E7682;margin-top:3px}
+.hoja .esc .on{border-color:#5E9BEE;background:#0F2442}
+.hoja .ejm{background:#101317;border-left:3px solid #5E9BEE;border-radius:8px;padding:10px 12px;margin-top:14px;font:600 12.5px "Plus Jakarta Sans",system-ui;color:#C9D1D9;line-height:1.5}
+.hoja .fte{font:600 10.5px "Plus Jakarta Sans",system-ui;color:#6E7682;margin-top:10px}
+.hoja ol{margin:12px 0 0 0;padding:0;list-style:none;counter-reset:p}
+.hoja li{counter-increment:p;display:flex;gap:11px;font:600 13px "Plus Jakarta Sans",system-ui;color:#A3ABB5;line-height:1.5;margin-top:11px}
+.hoja li:before{content:counter(p);flex:0 0 24px;height:24px;border-radius:7px;background:#0F2442;color:#5E9BEE;font-weight:800;display:flex;align-items:center;justify-content:center}
+.hoja li b{color:#fff}
+.hoja .gu{margin-top:10px}
+.hoja .cerrar{display:block;width:100%;margin-top:16px;background:none;border:none;color:#5E9BEE;font:800 13.5px "Plus Jakarta Sans",system-ui;padding:8px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="phone">
+
+<header>
+  <div class="hd"><div class="mark">FitFuture <span>Doctor</span> <span style="color:#FF8A80">· beta</span></div>
+    <button class="yo" id="yo" aria-label="Tu cuenta" hidden></button></div>
+  <div id="hEntrenar">
+    <div class="sw" id="sw"><button data-m="pesas" class="on">Pesas</button><button data-m="cardio">♥ Cardio</button></div>
+    <div class="sem" id="sem"></div>
+    <div class="dias" id="dias"></div>
+  </div>
+  <div class="vtitulo" id="hTitulo" hidden></div>
+</header>
+
+<section class="vista" id="vEntrenar">
+ <div id="vpes">
+  <div class="prog"><i id="barra" style="width:0%"></i></div>
+  <div class="progtxt"><span id="ptxt">0 de 0</span><span id="pres"></span></div>
+  <main id="lista"></main>
+  <div class="fin">
+    <h4>Al terminar</h4>
+    <p>Tus registros se guardan solos. El domingo llena tu check-in en la pestaña Check-in y tu coach lo revisa antes del lunes.</p>
+  </div>
+  <p class="nota">Se guarda en tu teléfono y se sube a tu coach cuando hay señal</p>
+ </div>
+ <main id="vcar" class="co" hidden></main>
+</section>
+
+<section class="vista" id="vInicio" hidden><main id="inicio"></main></section>
+<section class="vista" id="vProgreso" hidden><main id="progreso"></main></section>
+<section class="vista" id="vCheckin" hidden><main id="checkin"></main></section>
+<section class="vista" id="vGuia" hidden><main id="guia"></main></section>
+<section class="vista" id="vLogin" hidden><div class="login" id="login"></div></section>
+
+<div class="crono" id="crono">
+  <div class="t" id="ct">0:00</div>
+  <div class="l" id="cl">Descanso</div>
+  <button id="cdeshacer" style="display:none">Deshacer</button>
+  <button id="csalta">Saltar</button>
+</div>
+
+<nav class="tabs" id="tabs">
+  <button data-v="Inicio" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-6.5 8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg>Inicio</button>
+  <button data-v="Entrenar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>Entrenar<i class="pt" id="punto"></i></button>
+  <button data-v="Progreso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M5 15l4.5-4.5 3.5 3L19 7.5"/></svg>Progreso</button>
+  <button data-v="Checkin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="4" width="15" height="16.5" rx="3"/><path d="M8.5 12.5l2.4 2.4 4.6-5"/></svg>Check-in</button>
+  <button data-v="Guia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5.5c2.6-.9 5.1-.6 7.5 1v13c-2.4-1.6-4.9-1.9-7.5-1z"/><path d="M19.5 5.5c-2.6-.9-5.1-.6-7.5 1v13c2.4-1.6 4.9-1.9 7.5-1z"/></svg>Aprende<i class="pt az" id="pAp"></i></button>
+</nav>
+</div>
+
+<script>
+// La rutina, videos, guía y check-ins vienen del Sheets de cada asesorado (vía Apps Script)
+let PLAN = {}, VID = {}, DIAS = [], SEMANAS = 4, GUIA = [], SEM_ACTUAL = 1, NOMBRE = "", CPROG = {};
+let APR = { avisos: [], conceptos: [], dudas: [] };   // avisos, conceptos y dudas: los escribe el coach en FFD Control
+// SVG en vez de "▶": en iPhone/Android ese carácter se pinta como emoji
+const IC_PLAY = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".18"/><path d="M8 6.5v7l5.5-3.5z" fill="currentColor"/></svg>';
+const IC_PEND = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.5 2.2"/><path d="M8.5 7.2v5.6l4.3-2.8z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbxr_zNJ7A2Pp7RNNqrLzvgkGGxCe92BAk3aE5BQKLEh57Bn2xVTDe8RrvdX2QfW3y2L/exec";
+
+const lee = (k, def) => { try { return JSON.parse(localStorage.getItem(k) || "null") || def; } catch(e) { return def; } };
+// Entra con correo y clave (sesión). Mientras dure la transición, el link viejo con código también sirve.
+let SESION = lee("ffdbeta-sesion", null);   // { sesion, correo, nombre, cambiar }
+let TOKEN = "";
+if (!SESION){
+  // El código del link se recuerda: si abre sin "?c=" (icono, marcador) usa el último válido
+  TOKEN = new URLSearchParams(location.search).get("c") || "";
+  try {
+    if (!TOKEN && (TOKEN = localStorage.getItem("ffdbeta-token") || "")) history.replaceState(null, "", "?c=" + encodeURIComponent(TOKEN));
+  } catch(e){}
+} else if (location.search) history.replaceState(null, "", location.pathname);
+const ID = SESION ? SESION.correo : TOKEN;   // los datos guardados en el teléfono van por cuenta
+const PREF = ["ffdbeta-", "ffdbeta-cola-", "ffdbeta-tokok-", "ffdbeta-rutina2-", "ffdbeta-checkin-", "ffdbeta-unidad-"];
+const [CLAVE, COLA, TOKOK, RUTINA, CHECK, UNI] = PREF.map(x => x + ID);
+const cred = () => SESION ? { sesion: SESION.sesion } : { token: TOKEN };
+
+let semana = 1, dia = "", datos = {}, cola = {}, checkins = {}, tInt = null, tSeg = 0, vidAbierto = null;
+let eligioSemana = false, eligioDia = false, vista = "Inicio", ckSemana = 0;
+// null = sin confirmar (sin señal), true/false = respuesta del servidor
+let tokenOk = ID ? null : false;
+try { if (ID && localStorage.getItem(TOKOK) === "1") tokenOk = true; } catch(e){}
+datos = lee(CLAVE, {}); cola = lee(COLA, {}); checkins = lee(CHECK, {});
+let unidades = lee(UNI, {});  // "Pierna|Goblet Squat" → "kg" | "lb"; si no eligió, la del Registro del coach
+function guarda(){ try { localStorage.setItem(CLAVE, JSON.stringify(datos));
+  localStorage.setItem(COLA, JSON.stringify(cola)); localStorage.setItem(CHECK, JSON.stringify(checkins));
+  localStorage.setItem(UNI, JSON.stringify(unidades)); } catch(e){} }
+const unidad = (d, e) => unidades[d + "|" + e.n] || e.u || "kg";
+const hecho = d => !!d && (d.peso !== "" || d.reps !== "");   // con solo nota no cuenta como hecho
+const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+
+// copia de la rutina en el teléfono: así abre aunque no haya señal
+function usaRutina(r){
+  PLAN = {}; r.plan.forEach(d => PLAN[d.nombre] = { dia: d.etiqueta, ej: d.ej });
+  DIAS = r.plan.map(d => d.nombre); VID = r.videos || {}; SEMANAS = r.semanas || 4;
+  GUIA = r.guia || []; SEM_ACTUAL = Math.min(SEMANAS, r.semanaActual || 1); NOMBRE = r.nombre || NOMBRE; CPROG = r.cardioProg || {};
+  if (r.aprende) APR = r.aprende;
+  marcaAprende(); pintaYo();
+  if (!eligioSemana) semana = SEM_ACTUAL;
+  if (semana > SEMANAS) semana = 1;
+  if (!eligioDia || !PLAN[dia]) dia = diaSugerido();
+}
+// el día de hoy si coincide (Lun, Mar…); si no, el primero que le falte en la semana
+function diaSugerido(){
+  const hoy = ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"][new Date().getDay()];
+  return DIAS.find(d => PLAN[d].dia === hoy)
+    || DIAS.find(d => PLAN[d].ej.some((e, i) => !hecho(datos[k(semana, d, i)])))
+    || DIAS[0] || "";
+}
+// misma clave que la columna I de la Bitácora
+const k = (s,d,i) => s+"|"+d+" · "+PLAN[d].ej[i].n;
+let visto = lee("ffdbeta-visto-" + ID, "");   // último aviso que ya vio
+const r0 = lee(RUTINA, null); if (r0) usaRutina(r0);
+
+async function manda(cuerpo) {
+  const r = await fetch(ENDPOINT, {
+    method: "POST",
+    // text/plain evita el preflight de CORS, que Apps Script no contesta
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(cuerpo),
+    signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined
+  });
+  return r.json();
+}
+async function sincroniza(reg) {
+  const r = await manda(Object.assign({}, reg, cred()));
+  if (r.error === "sesion invalida" || r.error === "token invalido") { sinAcceso(r.error); throw new Error("sin acceso"); }
+  return r.ok === true;
+}
+// Sesión vencida o link desactivado: pide entrar otra vez. Lo pendiente se queda guardado y se sube al entrar.
+function sinAcceso(err){
+  tokenOk = false;
+  try { localStorage.removeItem(TOKOK); } catch(e){}
+  if (err === "sesion invalida"){ try { localStorage.removeItem("ffdbeta-sesion"); } catch(e){} SESION = null; }
+  else { try { if (localStorage.getItem("ffdbeta-token") === TOKEN) localStorage.removeItem("ffdbeta-token"); } catch(e){} }
+  pintaLogin("entrar", err === "sesion invalida" ? "Tu sesión terminó. Vuelve a entrar con tu correo y clave." : "");
+}
+
+let enviando = false, otraVez = false;
+async function vaciaCola(){
+  if (tokenOk === false || !ID) return;
+  if (enviando){ otraVez = true; return; }
+  enviando = true; otraVez = false;
+  try {
+    for (const c of Object.keys(cola)){
+      const reg = cola[c], txt = JSON.stringify(reg);
+      let ok = false;
+      try { ok = await sincroniza(reg); } catch(e) { break; }  // sin señal: se queda en la cola
+      // si la registró de nuevo mientras se enviaba, la versión nueva se queda en la cola
+      if (ok && cola[c] && JSON.stringify(cola[c]) === txt){
+        delete cola[c];
+        if (reg.tipo === "checkin"){ if (checkins[reg.semana]) checkins[reg.semana].sync = true; }
+        else if (reg.tipo === "cardio"){ const x = regs.find(y => y.id === reg.id); if (x){ x.sync = true; guardaCardio(); } }
+        else if (reg.tipo === "cardioBorrar"){}
+        else if (datos[c]) datos[c].sync = true;
+        guarda(); repinta();
+      }
+    }
+  } finally { enviando = false; }
+  if (otraVez) vaciaCola();  // algo se registró mientras se enviaba
+}
+
+async function traeServidor(){
+  if (!ID) return;
+  try {
+    const c = cred(), q = SESION ? "sesion=" + encodeURIComponent(c.sesion) : "token=" + encodeURIComponent(TOKEN);
+    const r = await (await fetch(ENDPOINT + "?" + q)).json();
+    if (!r.ok){
+      if (r.error === "token invalido" || r.error === "sesion invalida") sinAcceso(r.error);
+      return;
+    }
+    tokenOk = true; try { localStorage.setItem(TOKOK, "1"); if (!SESION) localStorage.setItem("ffdbeta-token", TOKEN); } catch(e){}
+    if (Array.isArray(r.plan)){
+      const rutina = { plan: r.plan, videos: r.videos, semanas: r.semanas, semanaActual: r.semanaActual, guia: r.guia, nombre: r.nombre, cardioProg: r.cardioProg, aprende: r.aprende };
+      usaRutina(rutina); try { localStorage.setItem(RUTINA, JSON.stringify(rutina)); } catch(e){}
+    }
+    for (const c in r.datos){
+      if (cola[c]) continue;  // lo local pendiente es más nuevo
+      const v = r.datos[c];
+      datos[c] = { peso: String(v.peso), reps: String(v.reps), rir: String(v.rir), notas: v.notas || "", sync: true };
+    }
+    if (Array.isArray(r.cardio)){
+      // lo del servidor manda; se quedan las sesiones locales que aún no suben y se quitan las borradas pendientes
+      const pend = regs.filter(x => cola["cardio|" + x.id]);
+      const borr = Object.keys(cola).filter(c => c.indexOf("cborrar|") === 0).map(c => c.slice(8));
+      regs = r.cardio.filter(x => borr.indexOf(String(x.id)) < 0).map(x => Object.assign({}, x, { id: String(x.id), sync: true }));
+      pend.forEach(x => { if (!regs.some(y => y.id === x.id)) regs.push(x); });
+      guardaCardio();
+    }
+    for (const s in (r.checkins || {})){
+      if (cola["checkin|" + s]) continue;
+      checkins[s] = Object.assign({}, r.checkins[s], { sync: true });
+    }
+    guarda(); pintaSemanas(); pintaDias(); repinta();
+  } catch(e) {}  // sin señal: seguimos con lo local
+}
+
+// ---------- navegación ----------
+const TITULOS = { Progreso: ["Tu progreso", "Peso de tu serie top, semana a semana"],
+                  Checkin: ["Check-in", "Cada domingo · tu coach lo recibe al instante"],
+                  Guia: ["Aprende", "Avisos de tu coach, conceptos y dudas"] };
+function muestra(v){
+  vista = v; cierraHoja();
+  document.getElementById("yo").hidden = v === "Login";
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  ["Inicio","Entrenar","Progreso","Checkin","Guia","Login"].forEach(x => document.getElementById("v" + x).hidden = x !== v);
+  document.getElementById("tabs").hidden = v === "Login";
+  document.getElementById("hEntrenar").hidden = v !== "Entrenar";
+  const t = document.getElementById("hTitulo");
+  t.hidden = v === "Entrenar" || v === "Inicio";
+  if (TITULOS[v]) t.innerHTML = esc(TITULOS[v][0]) + "<small>" + esc(TITULOS[v][1]) + "</small>";
+  if (v !== "Entrenar") cierraCrono();
+  repinta(); window.scrollTo(0, 0);
+}
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => muestra(b.dataset.v));
+function repinta(){
+  if (vista === "Inicio") pintaInicio();
+  else if (vista === "Entrenar") pinta();
+  else if (vista === "Progreso") pintaProgreso();
+  else if (vista === "Checkin") pintaCheckin();
+  else if (vista === "Guia") pintaGuia();
+}
+
+function pintaSemanas(){
+  const c = document.getElementById("sem"); c.innerHTML = "";
+  for (let s = 1; s <= SEMANAS; s++){
+    const b = document.createElement("button");
+    b.textContent = "Semana " + s;
+    if (s === semana) b.className = "on";
+    b.onclick = () => { semana = s; eligioSemana = true; pintaSemanas(); pinta(); };
+    c.appendChild(b);
+  }
+  const on = c.querySelector(".on"); if (on) c.scrollLeft = on.offsetLeft - 20;
+}
+
+function pintaDias(){
+  const c = document.getElementById("dias"); c.innerHTML = "";
+  DIAS.forEach(d => {
+    const b = document.createElement("button");
+    if (d === dia) b.className = "on";
+    const s = document.createElement("b"); s.textContent = PLAN[d].dia;
+    b.appendChild(s); b.appendChild(document.createTextNode(d));
+    b.onclick = () => { dia = d; eligioDia = true; pintaDias(); pinta(); };
+    c.appendChild(b);
+  });
+}
+
+function arranca(seg, nombre){
+  tSeg = seg;
+  document.getElementById("cl").textContent = "Descanso · " + nombre;
+  document.getElementById("crono").classList.add("on");
+  if (tInt) clearInterval(tInt);
+  const tic = () => {
+    const m = Math.floor(tSeg / 60), s = tSeg % 60;
+    document.getElementById("ct").textContent = m + ":" + String(s).padStart(2,"0");
+    if (tSeg <= 0){ clearInterval(tInt); tInt = null;
+      document.getElementById("cl").textContent = "Listo · siguiente serie"; return; }
+    tSeg--;
+  };
+  tic(); tInt = setInterval(tic, 1000);
+}
+function cierraCrono(){
+  if (tInt) clearInterval(tInt); tInt = null;
+  document.getElementById("crono").classList.remove("on");
+  document.getElementById("cdeshacer").style.display = "none";
+}
+document.getElementById("csalta").onclick = cierraCrono;
+
+// Borrar = mandar la fila vacía (peso, reps, RIR y nota). Pasa por la cola igual que un registro.
+let ultimo = null;
+function borra(c, s, d, nom){
+  delete datos[c];
+  cola[c] = { semana: s, dia: d, ejercicio: nom, peso: "", reps: "", rir: "", notas: "" };
+  guarda(); pinta(); vaciaCola();
+}
+document.getElementById("cdeshacer").onclick = () => {
+  if (ultimo) borra.apply(null, ultimo);
+  ultimo = null; cierraCrono();
+};
+
+function avisoLista(L){
+  if (tokenOk === false) return true;   // se está mostrando la pantalla de entrar
+  if (!DIAS.length){
+    const a = document.createElement("div"); a.className = "aviso r on";
+    a.innerHTML = '<i>!</i><span>' + (tokenOk ? "Tu rutina todavía no está cargada. Avísale a tu coach."
+      : "Conéctate a internet para cargar tu rutina la primera vez.") + '</span>';
+    L.appendChild(a); return true;
+  }
+  return false;
+}
+
+// ---------- ENTRENAR ----------
+// Entrenar = Pesas o Cardio (interruptor de arriba)
+let modoEnt = "pesas";
+function pinta(){
+  document.querySelectorAll("#sw button").forEach(b => b.classList.toggle("on", b.dataset.m === modoEnt));
+  document.getElementById("vpes").hidden = modoEnt !== "pesas";
+  document.getElementById("vcar").hidden = modoEnt !== "cardio";
+  document.getElementById("dias").hidden = modoEnt !== "pesas";
+  if (modoEnt === "cardio") pintaCardio(); else pintaPesas();
+}
+document.querySelectorAll("#sw button").forEach(b => b.onclick = () => { modoEnt = b.dataset.m; pinta(); window.scrollTo(0, 0); });
+function pintaPesas(){
+  const L = document.getElementById("lista"); L.innerHTML = "";
+  if (avisoLista(L) || !PLAN[dia]){
+    document.getElementById("barra").style.width = "0%";
+    document.getElementById("ptxt").textContent = ""; document.getElementById("pres").textContent = "";
+    return;
+  }
+  const ejs = PLAN[dia].ej;
+  let hechos = 0, abierto = false;
+
+  ejs.forEach((e, i) => {
+    const nom = e.n; let u = unidad(dia, e);
+    const d = datos[k(semana, dia, i)], listo = hecho(d);
+    const prev = semana > 1 ? datos[k(semana - 1, dia, i)] : null;
+    if (listo) hechos++;
+
+    const card = document.createElement("div");
+    card.className = "ej" + (listo ? " listo" : "");
+
+    const top = document.createElement("div");
+    top.className = "top";
+    top.innerHTML = '<div class="n">' + (listo ? "✓" : (i + 1)) + '</div>';
+
+    const tt = document.createElement("div"); tt.className = "tt";
+    const h3 = document.createElement("h3"); h3.textContent = nom; tt.appendChild(h3);
+    const meta = document.createElement("div"); meta.className = "meta";
+    meta.innerHTML = '<span><b>' + e.series + '</b> series</span><span><b>' + e.min + '-' + e.max +
+      '</b> reps</span>' + (e.rir ? '<span class="rirt" role="button" aria-label="Qué es RIR ' + esc(e.rir) + '">RIR <b>' + esc(e.rir) + '</b></span>' : '') +
+      (e.desc ? '<span>' + esc(e.desc) + '</span>' : '') +
+      (d ? '<span><b>' + (d.sync ? "sincronizado" : "guardado") + '</b></span>' : '');
+    const rt = meta.querySelector(".rirt");
+    if (rt) rt.onclick = ev => { ev.stopPropagation(); abreConcepto("RIR", e.rir); };
+    tt.appendChild(meta); top.appendChild(tt);
+
+    const ch = document.createElement("div"); ch.className = "chev"; ch.textContent = "›";
+    top.appendChild(ch);
+    card.appendChild(top);
+
+    const body = document.createElement("div"); body.className = "body";
+
+    const url = VID[nom] || "";
+    const v = document.createElement("div");
+    v.className = "vid" + (url ? "" : " falta");
+    if (url){
+      const a = document.createElement("a");
+      a.href = url; a.target = "_blank"; a.rel = "noopener";
+      a.innerHTML = IC_PLAY + '<span>Ver técnica</span><em>&rarr;</em>';
+      v.appendChild(a);
+      // TikTok o YouTube: se reproduce dentro de la tarjeta; se carga solo al tocar para no gastar datos
+      const tk = (url.match(/tiktok\.com\/.*\/video\/(\d+)/) || [])[1];
+      const yt = (url.match(/(?:youtube\.com\/(?:shorts\/|watch\?v=|embed\/)|youtu\.be\/)([\w-]{11})/) || [])[1];
+      const src = tk ? "https://www.tiktok.com/player/v1/" + tk + "?description=0&music_info=0&rel=0&native_context_menu=0"
+        : yt ? "https://www.youtube.com/embed/" + yt + "?playsinline=1&rel=0" : "";
+      const cv = k(semana, dia, i);
+      const abre = () => {
+        const f = document.createElement("iframe");
+        f.src = src;
+        f.allow = "autoplay; fullscreen; encrypted-media; picture-in-picture";
+        f.title = "Técnica · " + nom;
+        v.appendChild(f);
+        a.querySelector("span").textContent = "Cerrar video"; a.querySelector("em").textContent = "×";
+      };
+      if (src){
+        a.onclick = ev => {
+          ev.preventDefault();
+          const f = v.querySelector("iframe");
+          if (f){ f.remove(); vidAbierto = null;
+            a.querySelector("span").textContent = "Ver técnica"; a.querySelector("em").innerHTML = "&rarr;"; }
+          else { vidAbierto = cv; abre(); }
+        };
+        if (vidAbierto === cv) abre();  // que no se cierre si la página se repinta al sincronizar
+      }
+    } else {
+      v.innerHTML = IC_PEND + '<span>Video pendiente</span>';
+    }
+    body.appendChild(v);
+
+    // lo que el coach le dice: nota del plan, técnica de la Biblioteca, ajuste de máquina y sustituto
+    const lineas = [];
+    if (e.nota) lineas.push(["Coach", e.nota]);
+    if (e.tec && e.tec !== e.nota) lineas.push(["Técnica", e.tec]);
+    if (e.ajuste) lineas.push(["Ajuste", e.ajuste]);
+    if (e.sust) lineas.push(["Si duele", "cámbialo por " + e.sust + " y avísale a tu coach"]);
+    if (lineas.length){
+      const co = document.createElement("div"); co.className = "coach";
+      co.innerHTML = lineas.map(l => '<p><b>' + esc(l[0]) + '</b>' + esc(l[1]) + '</p>').join("");
+      body.appendChild(co);
+    }
+
+    const p = document.createElement("div");
+    p.className = "prev" + (hecho(prev) ? "" : " none");
+    p.innerHTML = hecho(prev)
+      ? 'Semana ' + (semana - 1) + ': <b>' + esc(prev.peso) + ' ' + u + '</b> × <b>' + esc(prev.reps) + '</b> reps' + (prev.rir !== "" ? ' · RIR ' + esc(prev.rir) : '')
+      : 'Primera vez que registras este ejercicio';
+    body.appendChild(p);
+
+    const campos = document.createElement("div"); campos.className = "campos";
+    const mk = (lab, key, ph) => {
+      const w = document.createElement("div"); w.className = "campo";
+      const l = document.createElement("label"); l.textContent = lab;
+      const inp = document.createElement("input");
+      inp.type = "number"; inp.inputMode = key === "peso" ? "decimal" : "numeric"; inp.placeholder = ph;
+      inp.min = "0"; if (key !== "peso") inp.step = "1";
+      inp.dataset.key = key;
+      if (d) inp.value = d[key];
+      w.appendChild(l); w.appendChild(inp); campos.appendChild(w);
+      return inp;
+    };
+    const iPeso = mk("Peso", "peso", "—");
+    // kg ⇄ lb: lo elige ella por ejercicio; se guarda en la columna Unidad del Registro del coach
+    const bu = document.createElement("button"); bu.type = "button"; bu.className = "uni";
+    bu.textContent = u + " ⇄"; bu.setAttribute("aria-label", "Cambiar unidad, ahora " + u);
+    bu.onclick = () => { u = u === "kg" ? "lb" : "kg"; unidades[dia + "|" + nom] = u; guarda();
+      bu.textContent = u + " ⇄"; bu.setAttribute("aria-label", "Cambiar unidad, ahora " + u); };
+    iPeso.previousSibling.appendChild(bu);
+    const iReps = mk("Reps", "reps", "—");
+    const iRir  = mk("RIR", "rir", e.rir || "—");
+    body.appendChild(campos);
+
+    const iNota = document.createElement("input");
+    iNota.className = "texto"; iNota.type = "text"; iNota.maxLength = 300;
+    iNota.placeholder = "Nota para tu coach (opcional)";
+    if (d) iNota.value = d.notas || "";
+    body.appendChild(iNota);
+
+    const av = document.createElement("div"); av.className = "aviso";
+    body.appendChild(av);
+
+    const evalua = () => {
+      const v = parseFloat(iReps.value);
+      iReps.classList.remove("ok", "bajo");
+      av.className = "aviso";
+      if (isNaN(v) || iReps.value === "") return;
+      if (v >= e.max){
+        iReps.classList.add("ok");
+        av.className = "aviso v on";
+        av.innerHTML = '<i>↑</i><span>Llegaste al tope. La próxima sesión sube el peso.</span>';
+      } else if (v < e.min){
+        iReps.classList.add("bajo");
+        av.className = "aviso r on";
+        av.innerHTML = '<i>!</i><span>No alcanzaste ' + e.min + '. El peso está muy alto, bájalo.</span>';
+      }
+    };
+    iReps.addEventListener("input", evalua);
+    evalua();
+
+    const acc = document.createElement("div"); acc.className = "acc";
+    const bg = document.createElement("button"); bg.className = "guardar";
+    const etiqueta = () => {
+      const serie = iPeso.value !== "" && iReps.value !== "";
+      bg.textContent = d ? "Guardar cambios" : serie || !iNota.value.trim() ? "Registrar serie" : "Guardar nota";
+    };
+    etiqueta();
+    [iPeso, iReps, iNota].forEach(x => x.addEventListener("input", etiqueta));
+    bg.onclick = () => {
+      const serie = iPeso.value !== "" && iReps.value !== "", nota = iNota.value.trim();
+      // serie completa, o solo una nota (p. ej. "no lo hice: no había máquina")
+      if (tokenOk === false || (!serie && !nota) || (!serie && (iPeso.value !== "" || iReps.value !== ""))) return;
+      const P = parseFloat(iPeso.value), R = parseFloat(iReps.value), RI = parseFloat(iRir.value);
+      const malo = !serie ? "" : !(P >= 0 && P <= 1000) ? "El peso no puede ser negativo."
+        : !(R >= 1 && R <= 100 && R % 1 === 0) ? "Las reps tienen que ser un número entero, de 1 en adelante."
+        : iRir.value !== "" && !(RI >= 0 && RI <= 10) ? "El RIR va de 0 a 10." : "";
+      if (malo){ av.className = "aviso r on"; av.innerHTML = '<i>!</i><span>' + malo + '</span>'; return; }
+      const c = k(semana, dia, i);
+      // 1) local y pintar, 2) cola, 3) intentar mandar
+      datos[c] = { peso: iPeso.value, reps: iReps.value, rir: iRir.value, notas: nota, sync: false };
+      const num = x => x === "" ? "" : Number(x);
+      cola[c] = { semana: semana, dia: dia, ejercicio: nom,
+        peso: num(iPeso.value), reps: num(iReps.value), rir: num(iRir.value), notas: nota, unidad: u };
+      guarda();
+      if (!d && serie){  // registro nuevo: arranca el descanso y ofrece deshacer
+        arranca(e.seg, nom); ultimo = [c, semana, dia, nom];
+        document.getElementById("cdeshacer").style.display = "";
+      }
+      pinta(); vaciaCola();
+    };
+    const bt = document.createElement("button"); bt.className = "timer";
+    bt.textContent = d ? "Borrar" : "Descanso";
+    bt.onclick = d
+      ? () => { if (confirm("¿Borrar el registro de " + nom + "?")) borra(k(semana, dia, i), semana, dia, nom); }
+      : () => arranca(e.seg, nom);
+    acc.appendChild(bg); acc.appendChild(bt);
+    body.appendChild(acc);
+
+    card.appendChild(body);
+    top.onclick = () => { card.classList.toggle("open"); };
+    if ((!listo && !abierto) || vidAbierto === k(semana, dia, i)){ card.classList.add("open"); abierto = abierto || !listo; }
+    L.appendChild(card);
+  });
+
+  // el cardio de ese día, si el plan tiene días de la semana (Lun, Mar…)
+  const w = PLAN[dia].dia, cp = SEMD.indexOf(w) >= 0 ? CPROG[w] : null;
+  const hechoC = SEMD.indexOf(w) >= 0 ? regs.filter(r => r.semana === semana && diaDe(r.fecha) === w) : [];
+  if (cp || hechoC.length){
+    const m = document.createElement("button"); m.className = "mini" + (hechoC.length ? " ok" : "");
+    const min = hechoC.reduce((a, r) => a + r.min, 0);
+    m.innerHTML = '<div class="ic">' + IC_COR + '</div><p>' + (hechoC.length
+      ? esc(min) + ' min de cardio registrados<span>' + esc(hechoC.map(r => r.act).join(" + ")) + '</span>'
+      : 'Cardio programado: ' + esc(TPL[cp.t].nom) + '<span>' + cp.min + ' min · lo arrancas en Cardio</span>') + '</p><em>Cardio →</em>';
+    m.onclick = () => { modoEnt = "cardio"; pinta(); window.scrollTo(0, 0); };
+    L.appendChild(m);
+  }
+
+  const total = ejs.length;
+  document.getElementById("barra").style.width = (hechos / total * 100) + "%";
+  document.getElementById("ptxt").textContent = hechos + " de " + total + " ejercicios";
+  document.getElementById("pres").innerHTML = hechos === total
+    ? '<em>Sesión completa</em>' : "Semana " + semana;
+}
+
+// ---------- INICIO ----------
+const SEMD = ["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"];
+const hoyCorto = () => ["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"][new Date().getDay()];
+const diaHecho = (s, d) => PLAN[d].ej.some((e, i) => hecho(datos[k(s, d, i)]));
+const IC_CASA_PESA = '<svg class="bg" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>';
+function irA(d){ modoEnt = "pesas"; semana = SEM_ACTUAL; dia = d; eligioSemana = eligioDia = true; pintaSemanas(); pintaDias(); muestra("Entrenar"); }
+
+function pintaInicio(){
+  const L = document.getElementById("inicio"); L.innerHTML = "";
+  if (avisoLista(L)) return;
+  const s = SEM_ACTUAL, hoy = hoyCorto(), hechos = diasHechos(s);
+  const conFechas = DIAS.every(d => SEMD.indexOf(PLAN[d].dia) >= 0);
+  const diaHoy = conFechas ? DIAS.find(d => PLAN[d].dia === hoy) : null;
+  const pendiente = DIAS.find(d => !diaHecho(s, d));
+  // qué le toca: el de hoy si no lo ha hecho; si no, el siguiente que le falte
+  const toca = diaHoy && !diaHecho(s, diaHoy) ? diaHoy : pendiente;
+
+  let h = '<div class="in-hola">Hola' + (NOMBRE ? ', ' + esc(NOMBRE.split(/\s+/).slice(0, 2).join(" ")) : '') + '</div>' +
+    '<div class="in-sub">Semana <b>' + s + ' de ' + SEMANAS + '</b> · vas ' + hechos + ' de ' + DIAS.length + ' entrenamientos</div>';
+
+  // Hoy te toca
+  if (toca){
+    const ejs = PLAN[toca].ej;
+    const min = Math.round(ejs.reduce((t, e) => t + (e.series || 1) * ((e.seg || 120) + 45), 0) / 60 / 5) * 5;
+    const k1 = toca === diaHoy ? "Hoy te toca" : conFechas && !diaHoy ? "Hoy descansas · lo que sigue" : "Lo que sigue";
+    h += '<div class="in-hero">' + IC_CASA_PESA + '<div class="k">' + k1 + '</div><h2>' + esc(toca) + '</h2>' +
+      '<p>' + ejs.length + (ejs.length === 1 ? ' ejercicio' : ' ejercicios') + ' · ≈ ' + min + ' min</p>' +
+      '<button id="inEmpezar">' + IC_PLAY.replace('<circle cx="10" cy="10" r="9" fill="currentColor" opacity=".18"/>', '') + 'Empezar entrenamiento</button></div>';
+  } else {
+    h += '<div class="in-hero">' + IC_CASA_PESA + '<div class="k">Semana ' + s + ' completa</div><h2>¡Bien hecho!</h2>' +
+      '<p>Hiciste tus ' + DIAS.length + ' entrenamientos de la semana.</p><button id="inEmpezar">Ver mi plan</button></div>';
+  }
+
+  // Cardio de hoy (lo que programó el coach en "Cardio programado")
+  const cHoy = CPROG[hoy], hechoHoy = regs.filter(r => r.fecha === hoyISO());
+  if (vivo) h += '<button class="mini" id="inCar"><div class="ic">' + IC_COR + '</div><p>Cardio en curso<span>' + esc(vivo.cfg.act) + ' · toca para verlo</span></p><span class="usar">Ver</span></button>';
+  else if (hechoHoy.length) h += '<button class="mini ok" id="inCar"><div class="ic">' + IC_COR + '</div><p>Cardio de hoy listo<span>' +
+    hechoHoy.reduce((a, r) => a + r.min, 0) + ' min · ' + esc(hechoHoy.map(r => r.act).join(" + ")) + '</span></p><em>Ver →</em></button>';
+  else if (cHoy) h += '<button class="mini" id="inCar"><div class="ic">' + IC_COR + '</div><p>' + (toca === diaHoy ? 'Y de cardio: ' : 'Cardio de hoy: ') +
+    esc(TPL[cHoy.t].nom.toLowerCase()) + '<span>' + cHoy.min + ' min' + (toca === diaHoy ? ' · después de las pesas' : '') + '</span></p><span class="usar">▶ Empezar</span></button>';
+
+  // Aviso nuevo del coach (hasta que abra Aprende)
+  const nAv = nuevoAviso();
+  if (nAv) h += '<button class="av nuevo" id="inAviso" style="margin-top:10px"><div class="f"><b>NUEVO DE TU COACH</b></div><h4>' + esc(nAv.tit) + '</h4>' +
+    (nAv.txt ? '<p class="corto">' + esc(nAv.txt) + '</p>' : '') + '<span class="mas">' + (nAv.txt ? 'Leer completo ›' : 'Ver ›') + '</span></button>';
+
+  // Tu semana: 7 días si el plan tiene fechas (Lun, Mar…); si no, un punto por día de entrenamiento
+  h += '<div class="in-lab">Tu semana</div><div class="in-dots">';
+  const punto = (d, etiqueta, n, esHoy, car) => {
+    const u = car ? '<u></u>' : '';
+    if (!d) return '<div class="in-dot des' + (esHoy ? ' hoy' : '') + '"><i>·' + u + '</i><span>' + etiqueta + '</span></div>';
+    const ok = diaHecho(s, d);
+    return '<button class="in-dot' + (ok ? ' ok' : '') + (esHoy ? ' hoy' : '') + '" data-d="' + esc(d) + '" aria-label="' + esc(d) + (ok ? ', hecho' : '') + (car ? ', con cardio' : '') + '">' +
+      '<i>' + (ok ? '✓' : n) + u + '</i><span>' + etiqueta + '</span></button>';
+  };
+  if (conFechas) SEMD.forEach(w => { const d = DIAS.find(x => PLAN[x].dia === w); h += punto(d, w, d ? DIAS.indexOf(d) + 1 : '', w === hoy, !!CPROG[w]); });
+  else DIAS.forEach((d, i) => { h += punto(d, esc(PLAN[d].dia || d).slice(0, 6), i + 1, d === toca); });
+  h += '</div>';
+  if (conFechas && Object.keys(CPROG).length) h += '<div class="in-ley"><u></u> = tiene cardio programado</div>';
+
+  // Cardio de la semana: minutos hechos contra la meta que programó el coach
+  const metaC = Object.keys(CPROG).reduce((a, w) => a + CPROG[w].min, 0);
+  const minC = regs.filter(r => r.semana === s).reduce((a, r) => a + r.min, 0);
+  if (metaC || minC){
+    const pct = metaC ? Math.round(minC / metaC * 100) : 0;
+    h += '<div class="in-car" id="inCarSem" role="button"><div class="in-lab" style="margin:0">Cardio de la semana</div>' +
+      '<div class="fila"><b>' + minC + (metaC ? '<small> de ' + metaC + ' min</small>' : '<small> min</small>') + '</b>' + (metaC ? '<span>' + pct + ' %</span>' : '') + '</div>' +
+      (metaC ? '<div class="barra"><i style="width:' + Math.min(100, pct) + '%"></i></div>' : '') + '</div>';
+  }
+
+  // Tu mejor avance: el ejercicio que más ha subido de peso (con al menos 2 semanas registradas)
+  let mejor = null;
+  DIAS.forEach(d => PLAN[d].ej.forEach((e, i) => {
+    const pts = [];
+    for (let x = 1; x <= SEMANAS; x++){ const r = datos[k(x, d, i)], p = r ? parseFloat(r.peso) : NaN; if (hecho(r) && !isNaN(p)) pts.push({ s: x, p: p, r: r }); }
+    if (pts.length < 2) return;
+    const dif = Math.round((pts[pts.length - 1].p - pts[0].p) * 10) / 10;
+    if (dif > 0 && (!mejor || dif > mejor.dif)) mejor = { e: e, d: d, pts: pts, dif: dif };
+  }));
+  if (mejor){
+    const u = unidad(mejor.d, mejor.e), sem = mejor.pts[mejor.pts.length - 1].s - mejor.pts[0].s;
+    h += '<div class="in-card" id="inAvance" role="button"><div class="top2"><div class="in-lab">Tu mejor avance</div><span>' + sem + (sem === 1 ? ' semana' : ' semanas') + '</span></div>' +
+      '<div class="nom"><b>' + esc(mejor.e.n) + '</b><span>↑ +' + mejor.dif + ' ' + u + '</span></div>' + grafica(mejor.pts, u, true) + '</div>';
+  }
+
+  // Aviso del check-in: solo de viernes a domingo, o si ya terminó la semana, y mientras no lo mande
+  const dow = new Date().getDay();
+  if (!checkins[s] && (dow === 0 || dow >= 5 || !pendiente)){
+    h += '<button class="in-row" id="inCheck"><div class="ic">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="4" width="15" height="16.5" rx="3"/><path d="M8.5 12.5l2.4 2.4 4.6-5"/></svg></div>' +
+      '<div class="tx"><h4>' + (dow === 0 ? "Hoy toca tu check-in" : "Este domingo toca tu check-in") + '</h4><small>2 minutos · le llega a tu coach</small></div><span class="in-pill">Llenar</span></button>';
+  }
+
+  // Para hoy · de tu coach: notas, ajuste y sustituto de los ejercicios que le tocan
+  if (toca){
+    const notas = PLAN[toca].ej.map(e => {
+      const partes = [];
+      if (e.nota) partes.push(e.nota);
+      if (e.ajuste) partes.push(e.ajuste);
+      if (e.sust) partes.push("si te duele, cámbialo por " + e.sust);
+      return partes.length ? '<p><strong>' + esc(e.n) + ':</strong> ' + esc(partes.join(" · ")) + '</p>' : '';
+    }).filter(Boolean).slice(0, 3);
+    if (notas.length) h += '<div class="in-nota"><b>' + (toca === diaHoy ? "Para hoy" : "Para " + esc(toca)) + ' · de tu coach</b>' + notas.join("") + '</div>';
+  }
+  L.innerHTML = h;
+
+  document.getElementById("inEmpezar").onclick = () => irA(toca || DIAS[0]);
+  L.querySelectorAll(".in-dot[data-d]").forEach(b => b.onclick = () => irA(b.dataset.d));
+  const av = document.getElementById("inAvance"); if (av) av.onclick = () => muestra("Progreso");
+  const ck = document.getElementById("inCheck"); if (ck) ck.onclick = () => { ckSemana = s; muestra("Checkin"); };
+  const aCardio = () => { modoEnt = "cardio"; semana = s; pintaSemanas(); muestra("Entrenar"); };
+  const ic = document.getElementById("inCar");
+  if (ic) ic.onclick = () => { aCardio(); if (!vivo && !hechoHoy.length && cHoy) empieza(desdeTpl(cHoy.t, cHoy.min)); };
+  const is = document.getElementById("inCarSem"); if (is) is.onclick = aCardio;
+  const ia = document.getElementById("inAviso"); if (ia) ia.onclick = () => muestra("Guia");
+}
+
+// ---------- CARDIO ----------
+// Lo programa el coach en su Sheets (pestaña "Cardio programado"); cada sesión se guarda en la pestaña "Cardio".
+const IC_COR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.4 2.8 4.5 6.5 4.5c2.2 0 3.6 1.2 4.4 2.5h2.2c.8-1.3 2.2-2.5 4.4-2.5 3.7 0 5.6 3.9 4.1 7.2C19.5 16.4 12 21 12 21z"/></svg>';
+const IC_PLAY2 = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z"/></svg>';
+const TPL = {
+  caminata:{nom:"Caminata inclinada", min:15, cfg:{act:"Caminadora",modo:"cont",int:"mod"}, guia:"Velocidad 2.5-4 e inclinación 10-15 %, sin agarrarte."},
+  suave:{nom:"Cardio suave", min:30, cfg:{act:"Bici",modo:"cont",int:"suave"}, guia:"Ritmo en el que puedes platicar en frases completas."},
+  carrera:{nom:"Carrera suave", min:20, cfg:{act:"Carrera",modo:"cont",int:"mod"}, guia:"Trote en el que todavía puedes hablar, aunque cortado."},
+  intervalos:{nom:"Intervalos", min:20, cfg:{act:"Bici",modo:"int",int:"fuerte",on:30,off:90,cal:3}, guia:"30 s fuerte y 90 s suave, con calentamiento y enfriamiento."}
+};
+const ACT = ["Caminadora","Bici","Elíptica","Carrera","Escaladora","Remo","Otra"];
+const INT = {suave:{lab:"Suave",esf:"3-4"}, mod:{lab:"Moderada",esf:"5-6"}, fuerte:{lab:"Fuerte",esf:"7-9"}};
+const CAR = "ffdbeta-cardio-" + ID, CVIVO = "ffdbeta-cvivo-" + ID;
+let regs = lee(CAR, []), vivo = lee(CVIVO, null), cierre = null, vInt = null, ultFase = -1;
+let cfg = {act:"Caminadora", modo:"cont", int:"mod", min:20, on:30, off:90, rondas:8, cal:3};
+function guardaCardio(){ try { localStorage.setItem(CAR, JSON.stringify(regs));
+  if (vivo) localStorage.setItem(CVIVO, JSON.stringify(vivo)); else localStorage.removeItem(CVIVO); } catch(e){} }
+
+const mmss = x => { x = Math.max(0, Math.floor(x)); return Math.floor(x / 60) + ":" + String(x % 60).padStart(2, "0"); };
+const hoyISO = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const diaDe = iso => SEMD[(new Date(iso + "T12:00").getDay() + 6) % 7];
+const fechaTxt = iso => new Date(iso + "T12:00").toLocaleDateString("es-MX", {weekday:"short", day:"numeric", month:"short"});
+function vibra(p){ try { navigator.vibrate && navigator.vibrate(p); } catch(e){} }
+
+// fases de la sesión
+function fases(c){
+  if (c.modo === "cont") return [{lab:"Ritmo constante", s:c.min * 60}];
+  const f = [];
+  if (c.cal) f.push({lab:"Calentamiento", s:c.cal * 60});
+  for (let r = 1; r <= c.rondas; r++){ f.push({lab:"Fuerte · " + r + " de " + c.rondas, s:c.on, trab:true}); f.push({lab:"Suave · recupera", s:c.off}); }
+  if (c.cal) f.push({lab:"Enfriamiento", s:c.cal * 60});
+  return f;
+}
+const totalSeg = c => fases(c).reduce((a, f) => a + f.s, 0);
+function desdeTpl(t, min){
+  const T = TPL[t], c = Object.assign({act:"Caminadora", modo:"cont", int:"mod", min:min, on:30, off:90, rondas:8, cal:3}, T.cfg);
+  c.min = min;
+  if (c.modo === "int") c.rondas = Math.max(1, Math.floor(((min - 2 * c.cal) * 60) / (c.on + c.off)));
+  return c;
+}
+const descr = c => c.modo === "cont" ? c.min + " min continuo" : c.rondas + " rondas de " + c.on + " s fuerte / " + c.off + " s suave";
+
+// cronómetro con marcas de tiempo: no se desfasa con la pantalla bloqueada y sobrevive si cierra la app
+const trans = () => vivo ? vivo.acum + (vivo.corre ? (Date.now() - vivo.ini) / 1000 : 0) : 0;
+function tick(){
+  if (!vivo) return;
+  const e = trans(), F = fases(vivo.cfg), tot = totalSeg(vivo.cfg);
+  let acc = 0, i = 0;
+  while (i < F.length && e >= acc + F[i].s){ acc += F[i].s; i++; }
+  const extra = i >= F.length;
+  if (vivo.corre && ultFase !== -1 && i !== ultFase) vibra(extra ? [300,150,300] : F[i].trab ? [200,100,200] : 250);
+  ultFase = i;
+  const box = document.getElementById("vbox"); if (!box) return;
+  box.className = "bloq cal vivo" + (!extra && F[i].trab ? " trab" : "") + (extra ? " extra" : "");
+  const $ = id => document.getElementById(id);
+  if (vivo.cfg.modo === "cont" || extra){
+    $("lt").textContent = mmss(e);
+    $("lf").textContent = extra ? "Meta cumplida · puedes seguir" : "Ritmo constante";
+    $("ls").textContent = extra ? "Meta " + mmss(tot) + " · llevas " + mmss(e - tot) + " extra" : "Meta " + mmss(tot) + " · faltan " + mmss(tot - e);
+  } else {
+    $("lt").textContent = mmss(acc + F[i].s - e);
+    $("lf").textContent = F[i].lab;
+    $("ls").textContent = "Llevas " + mmss(e) + " de " + mmss(tot);
+  }
+  $("lb").style.width = Math.min(100, e / tot * 100) + "%";
+  $("lp").textContent = vivo.corre ? "Pausar" : "Seguir";
+}
+function corre(){ if (vInt) clearInterval(vInt); vInt = vivo && vivo.corre ? setInterval(tick, 250) : null; marcaPunto(); }
+function marcaPunto(){ document.getElementById("punto").className = "pt" + (vivo && vivo.corre ? " on" : ""); }
+function empieza(c){ vivo = {cfg:c, acum:0, ini:Date.now(), corre:true}; ultFase = -1; guardaCardio(); vibra(150); corre(); pinta(); window.scrollTo(0, 0); }
+
+function stepper(lab, txt, menos, mas){
+  return '<div class="st"><label>' + lab + '</label><div class="step"><button data-s="' + menos + '" aria-label="Menos">−</button>' +
+    '<output>' + txt + '</output><button data-s="' + mas + '" aria-label="Más">+</button></div></div>';
+}
+function pintaCardio(){
+  const V = document.getElementById("vcar"); V.innerHTML = "";
+  if (avisoLista(V)) return;
+
+  if (vivo){ // ---- sesión en curso ----
+    const b = document.createElement("div"); b.id = "vbox"; b.className = "bloq cal vivo";
+    b.innerHTML = '<div class="act"></div><div class="big" id="lt">0:00</div><div class="fase" id="lf"></div>' +
+      '<div class="sub" id="ls"></div><div class="barc"><i id="lb"></i></div>' +
+      '<div class="dos"><button class="b-sec" id="lp">Pausar</button><button class="b-fin" id="lt2">Terminar</button></div>';
+    b.querySelector(".act").textContent = vivo.cfg.act + " · " + INT[vivo.cfg.int].lab + " · " + descr(vivo.cfg);
+    b.querySelector("#lp").onclick = () => {
+      if (vivo.corre){ vivo.acum = trans(); vivo.corre = false; } else { vivo.ini = Date.now(); vivo.corre = true; }
+      guardaCardio(); corre(); tick();
+    };
+    b.querySelector("#lt2").onclick = () => {
+      const x = trans(); cierre = {cfg:vivo.cfg, seg:x, min:Math.max(1, Math.round(x / 60)), esf:"", fecha:hoyISO()};
+      vivo = null; guardaCardio(); corre(); pinta();
+    };
+    V.appendChild(b); ultFase = -1; tick();
+  } else if (cierre){ // ---- guardar lo que hizo ----
+    const b = document.createElement("div"); b.className = "bloq cal";
+    b.innerHTML = '<div class="bt">Sesión terminada</div><div class="bh"></div><div class="bs"></div>' +
+      '<div class="lab">Minutos</div>' + stepper("Ajusta si hace falta", cierre.min + " min", "m-", "m+") +
+      '<div class="lab">¿Qué tan pesado se sintió?</div><div class="chips" id="chips"></div>' +
+      '<p class="escnota">1 = nada · 5 = puedes platicar · 10 = no puedes más</p>' +
+      '<div class="lab">Día que entrenaste</div><input class="inp" type="date" id="ifecha">' +
+      '<div class="dos"><button class="b-sec" id="cdes">Descartar</button><button class="b-pri" id="cgu">Guardar en mi registro</button></div>';
+    b.querySelector(".bh").textContent = cierre.cfg.act + " · " + INT[cierre.cfg.int].lab;
+    b.querySelector(".bs").textContent = "Cronómetro: " + mmss(cierre.seg) + " · " + descr(cierre.cfg);
+    b.querySelectorAll("[data-s]").forEach(x => x.onclick = () => { cierre.min = Math.min(300, Math.max(1, cierre.min + (x.dataset.s === "m+" ? 1 : -1))); pinta(); });
+    const ch = b.querySelector("#chips");
+    for (let n = 1; n <= 10; n++){
+      const bt = document.createElement("button"); bt.textContent = n; bt.setAttribute("aria-label", "Esfuerzo " + n);
+      if (cierre.esf === n) bt.className = "on";
+      bt.onclick = () => { cierre.esf = n; pinta(); };
+      ch.appendChild(bt);
+    }
+    const f = b.querySelector("#ifecha"); f.value = cierre.fecha; f.max = hoyISO();
+    f.onchange = () => { if (f.value && f.value <= hoyISO()) cierre.fecha = f.value; else f.value = cierre.fecha; };
+    b.querySelector("#cdes").onclick = () => { if (confirm("¿Descartar esta sesión? No se guarda.")){ cierre = null; pinta(); } };
+    const g = b.querySelector("#cgu");
+    g.disabled = cierre.esf === ""; g.style.opacity = g.disabled ? .45 : 1;
+    if (g.disabled) g.textContent = "Elige tu esfuerzo";
+    g.onclick = () => {
+      if (cierre.esf === "" || tokenOk === false) return;
+      // 1) local, 2) cola, 3) mandar — igual que las series
+      const r = {id:String(Date.now()), fecha:cierre.fecha, semana:semana, dia:diaDe(cierre.fecha), act:cierre.cfg.act, modo:cierre.cfg.modo,
+        int:cierre.cfg.int, min:cierre.min, esf:cierre.esf, det:descr(cierre.cfg)};
+      regs.push(Object.assign({sync:false}, r));
+      cola["cardio|" + r.id] = Object.assign({tipo:"cardio"}, r);
+      cierre = null; guarda(); guardaCardio(); pinta(); vaciaCola();
+    };
+    V.appendChild(b);
+  } else { // ---- programado + armar sesión ----
+    const hoy = hoyCorto(), pr = CPROG[hoy];
+    const p = document.createElement("div"); p.className = "bloq cal";
+    if (pr){
+      const T = TPL[pr.t], c = desdeTpl(pr.t, pr.min);
+      p.innerHTML = '<div class="bt">Programado para hoy · ' + hoy + '</div><div class="prow"><div><div class="bh"></div><div class="bs"></div></div>' +
+        '<button class="usar">' + IC_PLAY2 + 'Empezar</button></div>';
+      p.querySelector(".bh").textContent = T.nom + " · " + pr.min + " min";
+      p.querySelector(".bs").textContent = (pr.nota || T.guia) + " Esfuerzo " + INT[c.int].esf + "/10.";
+      p.querySelector(".usar").onclick = () => empieza(c);
+    } else {
+      p.innerHTML = '<div class="bt">Programado para hoy · ' + hoy + '</div><div class="bs">Tu coach no te programó cardio hoy. Si quieres hacer, ármalo abajo.</div>';
+    }
+    V.appendChild(p);
+
+    const a = document.createElement("div"); a.className = "bloq";
+    const intOn = cfg.modo === "int";
+    a.innerHTML = '<div class="bt">Arma tu sesión</div>' +
+      '<div class="lab" style="margin-top:0">Actividad</div><div class="opc" id="oact"></div>' +
+      '<div class="lab">Tipo</div><div class="seg" id="omod"><button data-m="cont">Continuo</button><button data-m="int">Intervalos</button></div>' +
+      '<div class="lab">Duración</div><div class="steps">' +
+      (intOn ? stepper("Fuerte", cfg.on + " s", "on-", "on+") + stepper("Suave", cfg.off + " s", "off-", "off+") +
+               stepper("Rondas", cfg.rondas, "r-", "r+") + stepper("Calentar y enfriar", cfg.cal + " min", "c-", "c+")
+             : stepper("Minutos", cfg.min + " min", "min-", "min+")) + '</div>' +
+      '<div class="lab">Intensidad</div><div class="seg" id="oint"></div>' +
+      '<div class="tot" id="otot"></div>' +
+      '<button class="play" id="oplay">' + IC_PLAY2 + 'Empezar sesión</button>';
+    const oa = a.querySelector("#oact");
+    ACT.forEach(x => { const b = document.createElement("button"); b.textContent = x; if (cfg.act === x) b.className = "on";
+      b.onclick = () => { cfg.act = x; pinta(); }; oa.appendChild(b); });
+    a.querySelectorAll("#omod button").forEach(b => { if (b.dataset.m === cfg.modo) b.className = "on";
+      b.onclick = () => { cfg.modo = b.dataset.m; if (cfg.modo === "int" && cfg.int === "suave") cfg.int = "fuerte"; pinta(); }; });
+    const oi = a.querySelector("#oint");
+    Object.keys(INT).forEach(x => { const b = document.createElement("button"); b.textContent = INT[x].lab;
+      if (cfg.int === x) b.className = "on"; b.onclick = () => { cfg.int = x; pinta(); }; oi.appendChild(b); });
+    const lim = {min:[5,120,5], on:[10,120,5], off:[10,240,10], r:[1,30,1], c:[0,10,1]};
+    a.querySelectorAll("[data-s]").forEach(b => b.onclick = () => {
+      const st = b.dataset.s, key = st.slice(0, -1), up = st.endsWith("+");
+      const prop = key === "r" ? "rondas" : key === "c" ? "cal" : key;
+      const [lo, hi, paso] = lim[key];
+      cfg[prop] = Math.min(hi, Math.max(lo, cfg[prop] + (up ? paso : -paso))); pinta();
+    });
+    a.querySelector("#otot").innerHTML = 'Total <b>' + mmss(totalSeg(cfg)) + '</b> · esfuerzo ' + INT[cfg.int].esf + '/10' + (intOn ? ' en lo fuerte' : '');
+    a.querySelector("#oplay").onclick = () => empieza(Object.assign({}, cfg));
+    V.appendChild(a);
+  }
+
+  // ---- registro de la semana ----
+  const R = document.createElement("div"); R.className = "bloq";
+  const sem = regs.filter(r => r.semana === semana);
+  const minT = sem.reduce((a, r) => a + r.min, 0);
+  const meta = Object.keys(CPROG).reduce((a, w) => a + CPROG[w].min, 0);
+  const porDia = SEMD.map(d => sem.filter(r => diaDe(r.fecha) === d).reduce((a, r) => a + r.min, 0));
+  const tope = Math.max(30, ...porDia), hoyI = SEMD.indexOf(hoyCorto());
+  R.innerHTML = '<div class="bt">Tu cardio · semana ' + semana + '</div>' +
+    '<div class="resu"><div><b>' + minT + '</b><span>minutos</span></div><div><b>' + sem.length + '</b><span>sesiones</span></div>' +
+    '<div><b>' + (meta ? Math.round(minT / meta * 100) + '%' : '—') + '</b><span>' + (meta ? 'de ' + meta + ' min meta' : 'sin meta') + '</span></div></div>' +
+    '<div class="barras">' + porDia.map((m, i) => '<div class="c' + (i === hoyI && semana === SEM_ACTUAL ? ' hoy' : '') + '"><span class="v">' + (m || '') + '</span>' +
+      '<div class="r' + (m ? '' : ' cero') + '" style="height:' + (m ? Math.max(8, m / tope * 80) : 3) + 'px"></div><span class="d">' + SEMD[i] + '</span></div>').join('') + '</div>' +
+    '<div class="lista" id="rlist"></div>';
+  const rl = R.querySelector("#rlist");
+  if (!sem.length) rl.innerHTML = '<p class="vacio2">Todavía no registras cardio esta semana.</p>';
+  sem.slice().sort((x, y) => y.fecha.localeCompare(x.fecha) || Number(y.id) - Number(x.id)).forEach(r => {
+    const e = document.createElement("div"); e.className = "reg";
+    e.innerHTML = '<div class="ic">' + IC_COR + '</div><div class="tx"><b></b><span></span></div><div class="mn"></div><button aria-label="Borrar registro">×</button>';
+    e.querySelector("b").textContent = r.act + " · " + (INT[r.int] ? INT[r.int].lab : "");
+    e.querySelector(".tx span").textContent = fechaTxt(r.fecha) + " · esfuerzo " + r.esf + "/10 · " + r.det + (r.sync ? "" : " · guardado, se sube con señal");
+    e.querySelector(".mn").textContent = r.min + " min";
+    const del = e.querySelector("button");
+    del.onclick = () => {
+      if (del.dataset.ok){
+        // si no se había subido, basta con sacarlo de la cola; si ya estaba en el Sheets, se manda a borrar
+        if (cola["cardio|" + r.id]) delete cola["cardio|" + r.id];
+        else cola["cborrar|" + r.id] = {tipo:"cardioBorrar", id:r.id};
+        regs = regs.filter(x => x.id !== r.id); guarda(); guardaCardio(); pinta(); vaciaCola();
+      } else { del.dataset.ok = 1; del.textContent = "¿?"; del.style.color = "#FF8A80";
+        setTimeout(() => { if (del.isConnected){ del.textContent = "×"; delete del.dataset.ok; del.style.color = ""; } }, 2500); }
+    };
+    rl.appendChild(e);
+  });
+  V.appendChild(R);
+}
+
+// ---------- CHECK-IN ----------
+const diasHechos = s => DIAS.filter(d => PLAN[d].ej.some((e, i) => hecho(datos[k(s, d, i)]))).length;
+function pintaCheckin(){
+  const L = document.getElementById("checkin"); L.innerHTML = "";
+  if (avisoLista(L)) return;
+  const s = ckSemana || SEM_ACTUAL;
+
+  const sem = document.createElement("div"); sem.className = "sem"; sem.style.marginTop = "0";
+  for (let x = 1; x <= SEMANAS; x++){
+    const b = document.createElement("button");
+    b.textContent = "Semana " + x + (checkins[x] ? " ✓" : "");
+    if (x === s) b.className = "on";
+    b.onclick = () => { ckSemana = x; pintaCheckin(); };
+    sem.appendChild(b);
+  }
+  L.appendChild(sem);
+  requestAnimationFrame(() => { const on = sem.querySelector(".on"); if (on) sem.scrollLeft = on.offsetLeft - 20; });
+
+  const c = checkins[s] || {}, hechos = diasHechos(s);
+  const box = document.createElement("div"); box.className = "ck";
+  const num = (lab, key, ph) => '<div class="campo"><label>' + lab + '</label><input type="number" inputmode="decimal" min="0" data-k="' + key +
+    '" placeholder="' + ph + '" value="' + esc(c[key]) + '"></div>';
+  const escala = (key, bajo, alto, ops) => '<div class="escala' + (ops ? ' chica' : '') + '" data-k="' + key + '">' +
+    (ops || [1,2,3,4,5]).map(n => '<button type="button" data-n="' + n + '"' + (String(c[key]) === String(n) ? ' class="on"' : '') + '>' + n + '</button>').join("") +
+    '</div>' + (bajo ? '<div class="ayuda"><span>' + bajo + '</span><span>' + alto + '</span></div>' : '');
+  const mol = String(c.molestias || "") === "Sí";
+  box.innerHTML =
+    '<div class="campos">' + num("Peso promedio kg", "peso", "—") + num("Cintura cm", "cintura", "—") +
+      '</div><div class="campos" style="grid-template-columns:1fr;margin-top:8px">' + num("Alimentación % (qué tanto cumpliste tu dieta)", "alimentacion", "0 a 100") + '</div>' +
+    '<h5>Sueño · horas por noche</h5>' + escala("sueno", "", "", ["Menos de 2", "2-4", "4-6", "6-8", "Más de 8"]) +
+    '<h5>Energía</h5>' + escala("energia", "Muy baja", "Muy alta") +
+    '<h5>Hambre</h5>' + escala("hambre", "Nada", "Mucha") +
+    '<h5>¿Alguna molestia o dolor?</h5><div class="escala" data-k="molestias">' +
+      '<button type="button" data-n="No"' + (c.molestias && !mol ? ' class="on"' : '') + '>No</button>' +
+      '<button type="button" data-n="Sí"' + (mol ? ' class="on"' : '') + '>Sí</button></div>' +
+    '<h5>Comentarios para tu coach</h5><textarea class="texto" rows="3" data-k="comentarios" maxlength="1000" placeholder="Cómo te sentiste, qué se te complicó, dónde te dolió…">' + esc(c.comentarios) + '</textarea>' +
+    '<div class="dato">Entrenamientos registrados esta semana: <b>' + hechos + ' de ' + DIAS.length + '</b></div>' +
+    '<div class="acc"><button class="btn guardar" id="ckEnviar">' + (checkins[s] ? "Actualizar y avisar a mi coach" : "Avisar a mi coach") + '</button></div>' +
+    '<div class="estado' + (c.sync ? ' ok' : '') + '">' + (!checkins[s] ? "Le llega un correo a tu coach con tu resumen" :
+      c.sync ? "✓ Tu coach ya recibió tu check-in" : "Guardado · se envía en cuanto haya señal") + '</div>';
+  L.appendChild(box);
+
+  box.querySelectorAll(".escala").forEach(g => g.querySelectorAll("button").forEach(b => b.onclick = () => {
+    g.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+  }));
+  document.getElementById("ckEnviar").onclick = () => {
+    if (tokenOk === false) return;
+    const val = key => { const el = box.querySelector('[data-k="' + key + '"]');
+      if (el.classList.contains("escala")){ const on = el.querySelector(".on"); return on ? on.dataset.n : ""; }
+      return el.value.trim(); };
+    const numero = x => x === "" ? "" : Number(x);
+    const fuera = (x, a, b) => x !== "" && !(Number(x) >= a && Number(x) <= b);
+    const malo = fuera(val("peso"), 20, 400) ? "Revisa tu peso: tiene que estar entre 20 y 400 kg."
+      : fuera(val("cintura"), 30, 250) ? "Revisa tu cintura: tiene que estar entre 30 y 250 cm."
+      : fuera(val("alimentacion"), 0, 100) ? "La alimentación va de 0 a 100 %." : "";
+    const est = box.querySelector(".estado");
+    if (malo){ est.className = "estado"; est.style.color = "#FF8A80"; est.textContent = malo; return; }
+    const r = { peso: numero(val("peso")), cintura: numero(val("cintura")), alimentacion: numero(val("alimentacion")),
+      sueno: val("sueno"), energia: numero(val("energia")), hambre: numero(val("hambre")),
+      molestias: val("molestias"), comentarios: val("comentarios"), hechos: hechos };
+    checkins[s] = Object.assign({}, r, { sync: false });
+    cola["checkin|" + s] = Object.assign({ tipo: "checkin", semana: s }, r);
+    guarda(); pintaCheckin(); vaciaCola();
+  };
+}
+
+// ---------- PROGRESO ----------
+function pintaProgreso(){
+  const L = document.getElementById("progreso"); L.innerHTML = "";
+  if (avisoLista(L)) return;
+  let alguno = false;
+  DIAS.forEach(d => PLAN[d].ej.forEach((e, i) => {
+    const pts = [];
+    for (let s = 1; s <= SEMANAS; s++){
+      const r = datos[k(s, d, i)], p = r ? parseFloat(r.peso) : NaN;
+      if (hecho(r) && !isNaN(p)) pts.push({ s: s, p: p, r: r });
+    }
+    if (!pts.length) return;
+    alguno = true;
+    const u = unidad(d, e), ult = pts[pts.length - 1], dif = Math.round((ult.p - pts[0].p) * 10) / 10;
+    const card = document.createElement("div"); card.className = "pg";
+    card.innerHTML = '<h3>' + esc(e.n) + '</h3><div class="sub">' + esc(d) + '</div>' +
+      '<div class="cifra"><strong>' + ult.p + ' ' + u + '</strong><span>× ' + esc(ult.r.reps) + ' reps · semana ' + ult.s +
+      (pts.length > 1 ? ' · ' + (dif > 0 ? '↑ +' : dif < 0 ? '↓ ' : '') + (dif === 0 ? 'igual que' : dif + ' ' + u + ' desde') + ' semana ' + pts[0].s : '') + '</span></div>' +
+      grafica(pts, u) + '<div class="tip">Toca un punto para ver la semana</div>';
+    L.appendChild(card);
+    const tip = card.querySelector(".tip");
+    card.querySelectorAll("[data-i]").forEach(h => {
+      const ver = () => { const x = pts[h.dataset.i];
+        tip.innerHTML = 'Semana ' + x.s + ': <b>' + x.p + ' ' + u + '</b> × <b>' + esc(x.r.reps) + '</b> reps' + (x.r.rir !== "" ? ' · RIR ' + esc(x.r.rir) : '');
+        card.querySelectorAll(".pt").forEach((c, j) => c.setAttribute("r", j == h.dataset.i ? 6 : 4)); };
+      h.addEventListener("pointerdown", ver); h.addEventListener("mouseenter", ver);
+    });
+  }));
+  if (!alguno){
+    const v = document.createElement("div"); v.className = "vacio";
+    v.textContent = "Cuando registres tus series, aquí vas a ver cómo sube tu fuerza semana a semana.";
+    L.appendChild(v);
+  }
+}
+// una sola serie: línea 2px, lavado 10 %, puntos con anillo del color de la tarjeta; etiqueta solo primera y última
+// ajusta = true: el eje x va de la primera a la última semana registrada (tarjeta del Inicio)
+function grafica(pts, u, ajusta){
+  const W = 300, H = 76, pad = 10, top = 16, base = H - 14;
+  const s0 = ajusta ? pts[0].s : 1, s1 = ajusta ? pts[pts.length - 1].s : SEMANAS;
+  const min = Math.min.apply(null, pts.map(p => p.p)), max = Math.max.apply(null, pts.map(p => p.p));
+  const x = s => s1 > s0 ? pad + (s - s0) / (s1 - s0) * (W - 2 * pad) : W / 2;
+  const y = p => max === min ? (top + base) / 2 : base - (p - min) / (max - min) * (base - top);
+  const xy = pts.map(p => [x(p.s), y(p.p)]);
+  const linea = xy.map((q, i) => (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1)).join("");
+  const area = pts.length > 1 ? '<path d="' + linea + 'L' + xy[xy.length - 1][0].toFixed(1) + ' ' + base + 'L' + xy[0][0].toFixed(1) + ' ' + base + 'Z" fill="#5E9BEE" opacity=".1"/>' : "";
+  const lbl = (q, p, anc) => '<text x="' + q[0].toFixed(1) + '" y="' + (q[1] - 9).toFixed(1) + '" text-anchor="' + anc + '" fill="#8B949E" font-size="10" font-weight="700">' + p.p + '</text>';
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Peso por semana en ' + u + '">' +
+    '<line x1="0" x2="' + W + '" y1="' + base + '" y2="' + base + '" stroke="#1C2129" stroke-width="1"/>' + area +
+    (pts.length > 1 ? '<path d="' + linea + '" fill="none" stroke="#5E9BEE" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' : "") +
+    xy.map((q, i) => '<circle class="pt" cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="4" fill="#5E9BEE" stroke="#101317" stroke-width="2"/>').join("") +
+    lbl(xy[0], pts[0], pts.length > 1 ? "start" : "middle") + (pts.length > 1 ? lbl(xy[xy.length - 1], pts[pts.length - 1], "end") : "") +
+    xy.map((q, i) => '<circle data-i="' + i + '" cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="16" fill="transparent" style="cursor:pointer"/>').join("") +
+    '</svg>';
+}
+
+// ---------- GUÍA ----------
+// ---------- APRENDE ----------
+function nuevoAviso(){ const a = APR.avisos[0]; return a && a.id !== visto ? a : null; }
+function marcaAprende(){ const p = document.getElementById("pAp"); if (p) p.className = "pt az" + (nuevoAviso() ? " on" : ""); }
+function pintaYo(){
+  const b = document.getElementById("yo"), n = NOMBRE || (SESION && SESION.nombre) || "";
+  const ini = n.split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join("").toUpperCase();
+  b.innerHTML = ini ? esc(ini) : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.3-3.8 4.2-5.5 7.5-5.5s6.2 1.7 7.5 5.5"/></svg>';
+}
+document.getElementById("yo").onclick = () => { abreHoja('<div class="k">Tu cuenta</div><div id="hCuenta"></div>', "Cerrar"); pintaCuenta(document.getElementById("hCuenta")); };
+
+// hoja que sube desde abajo (concepto, recorrido, cuenta)
+function abreHoja(html, cerrar){
+  cierraHoja();
+  const v = document.createElement("div"); v.className = "velo"; v.id = "velo";
+  v.innerHTML = '<div class="hoja" role="dialog" aria-modal="true"><div class="asa"></div>' + html +
+    '<button class="cerrar" id="hCerrar">' + (cerrar || "Entendido") + '</button></div>';
+  v.onclick = ev => { if (ev.target === v) cierraHoja(); };
+  document.body.appendChild(v);
+  document.getElementById("hCerrar").onclick = cierraHoja;
+  document.getElementById("hCerrar").focus();
+}
+function cierraHoja(){ const v = document.getElementById("velo"); if (v) v.remove(); }
+document.addEventListener("keydown", ev => { if (ev.key === "Escape") cierraHoja(); });
+
+// si el coach no lo ha escrito en "Conceptos", RIR igual se explica (es lo que más se pregunta)
+const RIR_BASE = { n: "RIR", res: "Repeticiones que te quedaron en reserva",
+  exp: "RIR = repeticiones en reserva. Es cuántas repeticiones más podías hacer con buena técnica al terminar la serie.",
+  ej: "Hiciste 10 y sentías que salían 12: RIR 2.", fuente: "" };
+const sinAc = t => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+function abreConcepto(nombre, valor){
+  const c = APR.conceptos.find(x => sinAc(x.n) === sinAc(nombre)) || (sinAc(nombre) === "rir" ? RIR_BASE : null);
+  if (!c) return;
+  let h = '<div class="k">Concepto</div><h3>' + esc(valor ? c.n + " " + valor : c.n) + '</h3>';
+  if (valor && sinAc(c.n) === "rir"){
+    h += '<p><b>RIR</b> = repeticiones en reserva. Terminas la serie sintiendo que podías hacer <b>' + esc(valor) + ' más</b> con buena técnica.</p>';
+    // "2" o un rango "3-2": se marcan todos los valores de la meta
+    const metas = (String(valor).match(/\d+/g) || []).map(x => Math.min(4, +x));
+    const lo = Math.min.apply(null, metas), hi = Math.max.apply(null, metas);
+    h += '<div class="esc">' + [["0","al fallo"],["1","muy duro"],["2","duro"],["3","cómodo"],["4+","muy fácil"]].map((x, i) => {
+      const es = metas.length && i >= lo && i <= hi;
+      return '<div' + (es ? ' class="on"' : '') + '>' + x[0] + '<small>' + (es ? 'tu meta' : x[1]) + '</small></div>'; }).join("") + '</div>';
+  } else h += '<p>' + esc(c.exp || c.res) + '</p>';
+  if (c.ej) h += '<div class="ejm">Ejemplo: ' + esc(c.ej) + '</div>';
+  if (c.fuente) h += '<div class="fte">Fuente: ' + esc(c.fuente) + '</div>';
+  abreHoja(h);
+}
+
+const PASOS = [
+  "<b>Entrenar:</b> arriba eliges la semana y el día. Toca un ejercicio para abrirlo y ver el video de técnica.",
+  "<b>Registra cada serie</b> con peso, repeticiones y RIR. Toca «RIR» en cualquier ejercicio para ver qué significa.",
+  "<b>Sin señal no pasa nada:</b> se guarda en tu teléfono («guardado») y se sube solo cuando hay internet («sincronizado»).",
+  "<b>Cardio:</b> en Entrenar cambia a ♥ Cardio. Ahí está lo que te programó tu coach y el cronómetro.",
+  "<b>Domingo:</b> llena tu check-in. En Progreso ves cómo sube tu peso semana a semana."
+];
+let verAv = false, verCo = false, verReglas = false, duda = -1;
+function avisoHTML(a, nuevo){
+  const link = /^https?:\/\//i.test(a.link) ? a.link : "";
+  const ig = /instagram\.com/i.test(link);
+  let h = '<div class="av' + (nuevo ? ' nuevo' : '') + '"><div class="f">' + (nuevo ? '<b>NUEVO</b>' : '') + esc(fechaTxt(a.fecha)) + (ig ? ' · Instagram' : '') + '</div>';
+  if (ig) h += '<div class="ig"><div class="th">' + esc(a.tit) + '</div><div><h4>' + esc(a.tit) + '</h4>' + (a.txt ? '<p>' + esc(a.txt) + '</p>' : '') +
+    '<a class="lnk" href="' + esc(link) + '" target="_blank" rel="noopener">Ver en Instagram ↗</a></div></div>';
+  else h += '<h4>' + esc(a.tit) + '</h4>' + (a.txt ? '<p>' + esc(a.txt) + '</p>' : '') +
+    (link ? '<a class="lnk" href="' + esc(link) + '" target="_blank" rel="noopener">Abrir link ↗</a>' : '');
+  return h + '</div>';
+}
+function pintaGuia(){
+  const L = document.getElementById("guia"); L.innerHTML = "";
+  if (tokenOk === false) return;
+  const nuevo = nuevoAviso(), av = APR.avisos, co = APR.conceptos, du = APR.dudas;
+  const sec = (t, boton, id) => '<div class="ap-sec">' + t + (boton ? '<button id="' + id + '">' + boton + '</button>' : '') + '</div>';
+  let h = "";
+  if (av.length){
+    h += sec("De tu coach", av.length > 2 ? (verAv ? "Ver menos" : "Ver todos") : "", "apAv");
+    (verAv ? av : av.slice(0, 2)).forEach(a => { h += avisoHTML(a, nuevo && a.id === nuevo.id); });
+  }
+  if (co.length){
+    h += sec("Conceptos básicos", co.length > 4 ? (verCo ? "Ver menos" : "Ver los " + co.length) : "", "apCo");
+    h += '<div class="chips">' + (verCo ? co : co.slice(0, 4)).map(c => '<button data-c="' + esc(c.n) + '"><b>' + esc(c.n) + '</b>' + (c.res ? '<small>' + esc(c.res) + '</small>' : '') + '</button>').join("") + '</div>';
+  }
+  if (du.length){
+    h += sec("Dudas frecuentes") + '<div class="faq">' + du.map((d, i) =>
+      '<button data-d="' + i + '" aria-expanded="' + (duda === i) + '">' + esc(d.p) + '<i>' + (duda === i ? '−' : '+') + '</i></button>' +
+      (duda === i ? '<p>' + esc(d.r) + '</p>' : '')).join("") + '</div>';
+  }
+  h += sec("Cómo usar la app") + '<button class="fila-ap" id="apTour"><div class="n">' + PASOS.length + '</div><div class="tx"><h4>Recorrido en ' + PASOS.length + ' pasos</h4><small>Registrar series, sin señal, cardio, check-in…</small></div><em>›</em></button>';
+  if (GUIA.length){
+    h += sec("Reglas de tu plan") + '<button class="fila-ap" id="apReglas" aria-expanded="' + verReglas + '"><div class="n g">✓</div><div class="tx"><h4>' + GUIA.length +
+      (GUIA.length === 1 ? ' indicación' : ' indicaciones') + ' de tu coach</h4><small>' + esc(GUIA.map(g => g[0]).slice(0, 3).join(", ")) + '…</small></div><em>' + (verReglas ? '⌃' : '⌄') + '</em></button>';
+    if (verReglas) GUIA.forEach(g => { h += '<div class="gu"><h4>' + esc(g[0]) + '</h4><p>' + esc(g[1]) + '</p></div>'; });
+  }
+  L.innerHTML = h;
+  const on = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = f; };
+  on("apAv", () => { verAv = !verAv; pintaGuia(); });
+  on("apCo", () => { verCo = !verCo; pintaGuia(); });
+  on("apTour", () => abreHoja('<div class="k">Cómo usar la app</div><h3>Recorrido en ' + PASOS.length + ' pasos</h3><ol>' + PASOS.map(x => '<li><span>' + x + '</span></li>').join("") + '</ol>'));
+  on("apReglas", () => { verReglas = !verReglas; pintaGuia(); });
+  L.querySelectorAll(".chips button").forEach(b => b.onclick = () => abreConcepto(b.dataset.c));
+  L.querySelectorAll(".faq button").forEach(b => b.onclick = () => { const i = +b.dataset.d; duda = duda === i ? -1 : i; pintaGuia(); });
+  // ya lo vio: se quita el punto y la tarjeta del Inicio (la etiqueta NUEVO se queda mientras siga en esta pantalla)
+  if (av.length && visto !== av[0].id){ visto = av[0].id; try { localStorage.setItem("ffdbeta-visto-" + ID, JSON.stringify(visto)); } catch(e){} marcaAprende(); }
+}
+
+// ---------- ENTRAR / CREAR CLAVE / CUENTA ----------
+let claveTemporal = "";   // solo en memoria, para crear la clave justo después de entrar
+function pintaLogin(modo, aviso){
+  muestra("Login"); cierraCrono();
+  const t = document.getElementById("hTitulo"), L = document.getElementById("login");
+  const crear = modo === "crear", cambiar = modo === "cambiar";
+  t.innerHTML = crear ? "Crea tu clave<small>La que vas a usar de aquí en adelante. Tu coach no la ve.</small>"
+    : cambiar ? "Cambiar clave<small>" + esc(SESION ? SESION.correo : "") + "</small>"
+    : "Entra a tu plan<small>Con el correo y la clave que te dio tu coach</small>";
+  const pideActual = cambiar || (crear && !claveTemporal);
+  L.innerHTML = '<form class="ck" id="fLogin" autocomplete="on">' +
+    (crear || cambiar ? '' :
+      '<label for="lCorreo">Correo</label><input class="texto" id="lCorreo" type="email" autocomplete="username" inputmode="email" required>' +
+      '<label for="lClave">Clave</label><input class="texto" id="lClave" type="password" autocomplete="current-password" required>') +
+    (pideActual ? '<label for="lActual">' + (crear ? "Clave temporal que te dio tu coach" : "Clave actual") + '</label><input class="texto" id="lActual" type="password" autocomplete="current-password" required>' : '') +
+    (crear || cambiar ? '<label for="lNueva">Clave nueva · mínimo 8 caracteres</label><input class="texto" id="lNueva" type="password" autocomplete="new-password" minlength="8" required>' +
+      '<label for="lNueva2">Repite la clave nueva</label><input class="texto" id="lNueva2" type="password" autocomplete="new-password" required>' : '') +
+    '<div class="acc"><button class="btn guardar" type="submit">' + (crear ? "Guardar mi clave" : cambiar ? "Cambiar clave" : "Entrar") + '</button>' +
+    (cambiar ? '<button class="btn timer" type="button" id="lCancelar">Cancelar</button>' : '') + '</div>' +
+    '<div class="estado' + (aviso ? ' mal' : '') + '" id="lEstado">' + esc(aviso || (crear || cambiar ? "" : "¿Olvidaste tu clave? Pídele a tu coach una temporal.")) + '</div></form>';
+  const est = document.getElementById("lEstado");
+  const dice = (txt, mal) => { est.textContent = txt; est.className = "estado" + (mal ? " mal" : ""); };
+  if (cambiar) document.getElementById("lCancelar").onclick = () => muestra("Inicio");
+  const f = document.getElementById("fLogin");
+  f.onsubmit = async ev => {
+    ev.preventDefault();
+    const btn = f.querySelector("button[type=submit]"); btn.disabled = true;
+    try {
+      if (crear || cambiar){
+        const actual = pideActual ? document.getElementById("lActual").value : claveTemporal;
+        const nueva = document.getElementById("lNueva").value, nueva2 = document.getElementById("lNueva2").value;
+        if (nueva.length < 8) return dice("La clave nueva necesita al menos 8 caracteres.", true);
+        if (nueva !== nueva2) return dice("Las dos claves nuevas no coinciden.", true);
+        dice("Guardando…");
+        const r = await manda({ tipo: "clave", sesion: SESION.sesion, actual: actual, nueva: nueva });
+        if (!r.ok) return dice(r.error === "clave incorrecta" ? (crear ? "La clave temporal no es correcta." : "Tu clave actual no es correcta.")
+          : r.error === "sesion invalida" ? "Tu sesión terminó. Vuelve a entrar." : "No se pudo guardar. Intenta otra vez.", true);
+        claveTemporal = ""; SESION.cambiar = false;
+        try { localStorage.setItem("ffdbeta-sesion", JSON.stringify(SESION)); } catch(e){}
+        if (cambiar){ muestra("Inicio"); return; }
+        location.replace(location.pathname);
+      } else {
+        const correo = document.getElementById("lCorreo").value.trim().toLowerCase(), clave = document.getElementById("lClave").value;
+        dice("Entrando…");
+        const r = await manda({ tipo: "login", correo: correo, clave: clave });
+        if (!r.ok) return dice(r.error === "bloqueado" ? "Demasiados intentos. Espera 15 minutos e inténtalo otra vez."
+          : "Correo o clave incorrectos.", true);
+        // lo que tenía guardado con el link viejo (y no se ha subido) pasa a su cuenta
+        if (TOKEN && TOKEN !== r.correo) PREF.forEach(x => { try {
+          const v = localStorage.getItem(x + TOKEN);
+          if (v !== null && localStorage.getItem(x + r.correo) === null) localStorage.setItem(x + r.correo, v);
+        } catch(e){} });
+        SESION = { sesion: r.sesion, correo: r.correo, nombre: r.nombre, cambiar: r.cambiar };
+        try { localStorage.setItem("ffdbeta-sesion", JSON.stringify(SESION)); localStorage.removeItem("ffdbeta-token"); } catch(e){}
+        if (r.cambiar){ claveTemporal = clave; pintaLogin("crear"); return; }
+        location.replace(location.pathname);
+      }
+    } catch(e) {
+      dice("Sin señal. Necesitas internet para entrar.", true);
+    } finally { btn.disabled = false; }
+  };
+}
+function pintaCuenta(L){
+  const c = document.createElement("div"); c.className = "gu";
+  c.innerHTML = SESION
+    ? '<h4>Tu cuenta</h4><p>' + esc(SESION.correo) + '</p><div class="cuenta"><button class="btn" id="cClave">Cambiar clave</button><button class="btn" id="cSalir">Cerrar sesión</button></div>'
+    : '<h4>Entra con correo y clave</h4><p>Cuando tu coach te dé tu correo y clave, entra con ellos. Tus registros se pasan solos a tu cuenta.</p><div class="cuenta"><button class="btn" id="cEntrar">Entrar con correo</button></div>';
+  L.appendChild(c);
+  if (SESION){
+    document.getElementById("cClave").onclick = () => pintaLogin("cambiar");
+    document.getElementById("cSalir").onclick = async () => {
+      if (Object.keys(cola).length && !confirm("Tienes registros sin subir. Se quedan guardados en este teléfono y se suben cuando vuelvas a entrar. ¿Cerrar sesión?")) return;
+      try { await manda({ tipo: "salir", sesion: SESION.sesion }); } catch(e){}
+      try { localStorage.removeItem("ffdbeta-sesion"); } catch(e){}
+      location.replace(location.pathname);
+    };
+  } else document.getElementById("cEntrar").onclick = () => pintaLogin("entrar");
+}
+
+if (!ID) pintaLogin("entrar");
+else if (SESION && SESION.cambiar) pintaLogin("crear");
+else { pintaSemanas(); pintaDias(); if (vivo){ modoEnt = "cardio"; muestra("Entrenar"); } else muestra("Inicio"); corre(); }
+window.addEventListener("online", vaciaCola);
+if (ID) traeServidor().then(vaciaCola);
+// para abrir sin señal desde el icono de la pantalla de inicio
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
