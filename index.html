@@ -611,15 +611,18 @@ async function vaciaCola(){
   if (otraVez) vaciaCola();  // algo se registró mientras se enviaba
 }
 
+let cargando = !!ID, intentosCarga = 0;
 async function traeServidor(){
   if (!ID) return;
+  cargando = true;
   try {
     const c = cred(), q = SESION ? "sesion=" + encodeURIComponent(c.sesion) : "token=" + encodeURIComponent(TOKEN);
-    const r = await (await fetch(ENDPOINT + "?" + q)).json();
+    const r = await (await fetch(ENDPOINT + "?" + q, { signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(30000) : undefined })).json();
     if (!r.ok){
-      if (r.error === "token invalido" || r.error === "sesion invalida") sinAcceso(r.error);
-      return;
+      if (r.error === "token invalido" || r.error === "sesion invalida"){ sinAcceso(r.error); return; }
+      throw new Error(r.error || "servidor");   // el script falló o está ocupado: se reintenta abajo
     }
+    intentosCarga = 0;
     tokenOk = true; try { localStorage.setItem(TOKOK, "1"); if (!SESION) localStorage.setItem("ffdbeta-token", TOKEN); } catch(e){}
     if (Array.isArray(r.plan)){
       const rutina = { plan: r.plan, videos: r.videos, semanas: r.semanas, semanaActual: r.semanaActual, guia: r.guia, nombre: r.nombre, cardioProg: r.cardioProg, cardioMeta: r.cardioMeta, aprende: r.aprende };
@@ -643,7 +646,13 @@ async function traeServidor(){
       checkins[s] = Object.assign({}, r.checkins[s], { sync: true });
     }
     guarda(); pintaSemanas(); pintaDias(); repinta();
-  } catch(e) {}  // sin señal: seguimos con lo local
+  } catch(e) {
+    // sin señal o script lento: seguimos con lo local; si aún no hay rutina guardada, reintenta solo (4, 8, 16… s, hasta 6 veces)
+    if (!DIAS.length && intentosCarga < 6) setTimeout(traeServidor, 4000 * Math.pow(2, intentosCarga++));
+  } finally {
+    cargando = false;
+    if (!DIAS.length) repinta();
+  }
 }
 
 // ---------- navegación ----------
@@ -733,8 +742,11 @@ function avisoLista(L){
   if (tokenOk === false) return true;   // se está mostrando la pantalla de entrar
   if (!DIAS.length){
     const a = document.createElement("div"); a.className = "aviso r on";
-    a.innerHTML = '<i>!</i><span>' + (tokenOk ? "Tu rutina todavía no está cargada. Avísale a tu coach."
-      : "Conéctate a internet para cargar tu rutina la primera vez.") + '</span>';
+    a.innerHTML = '<i>!</i><span>' + (tokenOk && !cargando ? "Tu rutina todavía no está cargada. Avísale a tu coach."
+      : cargando ? "Cargando tu rutina… la primera vez puede tardar unos segundos."
+      : "No pudimos cargar tu rutina. Revisa tu internet; lo seguimos intentando.") + '</span>';
+    if (!cargando){ const b = document.createElement("button"); b.className = "btn"; b.style.marginTop = "10px"; b.textContent = "Reintentar ahora";
+      b.onclick = () => { intentosCarga = 0; traeServidor(); repinta(); }; a.appendChild(b); }
     L.appendChild(a); return true;
   }
   return false;
@@ -1785,7 +1797,7 @@ aplicaTema();
 if (!ID) pintaLogin("entrar");
 else if (SESION && SESION.cambiar) pintaLogin("crear");
 else { pintaSemanas(); pintaDias(); if (vivo || cierre){ modoEnt = "cardio"; muestra("Entrenar"); } else muestra("Inicio"); corre(); }
-window.addEventListener("online", vaciaCola);
+window.addEventListener("online", () => { vaciaCola(); if (!DIAS.length){ intentosCarga = 0; traeServidor(); } });
 if (ID) traeServidor().then(vaciaCola);
 // para abrir sin señal desde el icono de la pantalla de inicio
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
