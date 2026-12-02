@@ -449,6 +449,44 @@ main{padding:16px 20px 0;display:flex;flex-direction:column;gap:12px}
 .hoja li b{color:var(--kFFFFFF)}
 .hoja .gu{margin-top:10px}
 .hoja .cerrar{display:block;width:100%;margin-top:16px;background:none;border:none;color:var(--k5E9BEE);font:800 13.5px "Plus Jakarta Sans",system-ui;padding:8px;cursor:pointer}
+/* ---------- bienvenida / entrar / solicitar acceso (siempre oscura) ---------- */
+body.en-login header,body.en-login .tabs{display:none}
+body.en-login .phone{background:#0A0A0A;padding-bottom:0}
+.login{padding:0}
+.bv{position:relative;min-height:100vh;padding:22px 22px 28px;background:#0A0A0A;color:#fff;overflow:hidden;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+.bv>*{position:relative}
+.bv-glow{position:absolute!important;left:50%;top:-90px;width:560px;height:560px;margin-left:-280px;background:radial-gradient(circle,#0047A066 0%,#0047A022 40%,transparent 70%);pointer-events:none}
+.bv-logo{display:block;width:min(290px,76%);margin:7vh auto 0;filter:drop-shadow(0 0 22px #0047A0aa)}
+.bv-lema{text-align:center;color:#9AA7B8;font-size:13px;letter-spacing:.3px;line-height:1.55;margin-top:26px}.bv-lema b{color:#fff}
+.bv-lat{display:block;width:78%;margin:16px auto 0}
+.bv-abajo{position:absolute!important;left:22px;right:22px;bottom:26px}
+.bv-pie{text-align:center;color:#6E7682;font-size:11px;line-height:1.5;margin-top:14px}
+.bv-btn{display:block;width:100%;border:none;border-radius:14px;padding:16px;font:800 15px "Plus Jakarta Sans",system-ui;cursor:pointer;margin-top:11px;text-align:center}
+.bv-btn:disabled{opacity:.55}
+.bv-btn.p{background:linear-gradient(135deg,#0A5BD0,#0047A0);color:#fff;box-shadow:0 8px 24px #0047A055}
+.bv-btn.s{background:transparent;border:1.5px solid #2A3A55;color:#CFE0FA}
+.bv-btn.x{background:none;color:#7F8B99;font-size:13px}
+.bv-atras{background:none;border:none;color:#7F8B99;font:800 12.5px "Plus Jakarta Sans",system-ui;cursor:pointer;padding:6px 0}
+.bv-t{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;font-size:34px;line-height:1.05;letter-spacing:1.5px;margin-top:26px}
+.bv-t span{color:#5E9BEE}
+.bv-p{color:#9AA7B8;font-size:13.5px;line-height:1.5;margin-top:9px}.bv-p b{color:#fff}
+.bv label{display:block;font:800 9.5px "Plus Jakarta Sans",system-ui;letter-spacing:1.7px;color:#7F8B99;text-transform:uppercase;margin:16px 0 7px}
+.bv-in{display:block;width:100%;background:#101419;border:1.5px solid #242A33;border-radius:13px;padding:14px;color:#fff;font:700 15px "Plus Jakarta Sans",system-ui;outline:none;color-scheme:dark}
+.bv-in:focus{border-color:#5E9BEE;box-shadow:0 0 0 3px #0047A033}
+select.bv-in{appearance:none}
+textarea.bv-in{margin-top:10px;resize:none}
+.bv-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bv-pasos{display:flex;gap:6px;margin-top:12px}.bv-pasos i{flex:1;height:4px;border-radius:4px;background:#1E2530}.bv-pasos i.on{background:#5E9BEE}
+.bv-chips{display:flex;flex-wrap:wrap;gap:8px}
+.bv-chips button{padding:10px 14px;border-radius:30px;background:#101419;border:1.5px solid #242A33;color:#9AA7B8;font:800 12.5px "Plus Jakarta Sans",system-ui;cursor:pointer}
+.bv-chips button.on{background:#0047A0;border-color:#0047A0;color:#fff}
+.bv-chk{display:flex!important;gap:11px;align-items:flex-start;text-transform:none!important;letter-spacing:0!important;background:#101419;border:1.5px solid #242A33;border-radius:13px;padding:13px;margin-top:18px!important;color:#B9C4D3!important;font:600 12px/1.5 "Plus Jakarta Sans",system-ui!important}
+.bv-chk input{width:20px;height:20px;flex:0 0 20px;accent-color:#0047A0;margin-top:1px}
+.bv-est{min-height:20px;margin-top:14px;font:700 12.5px "Plus Jakarta Sans",system-ui;color:#9AA7B8;text-align:center}.bv-est.mal{color:#FF8A80}
+.bv-abajo2{margin-top:10px}
+.bv-links{text-align:center;color:#7F8B99;font-size:12.5px;line-height:1.9;margin-top:18px}.bv-links a{color:#5E9BEE;font-weight:800;cursor:pointer}.bv-links small{color:#5B636D;font-size:11px}
+.bv-ok{width:96px;height:96px;border-radius:50%;margin:9vh auto 0;background:#0047A022;border:2px solid #0047A0;display:grid;place-items:center}.bv-ok svg{width:46px;height:46px}
+.bv-caja{margin-top:26px;background:#101419;border:1.5px solid #242A33;border-radius:13px;padding:14px;color:#B9C4D3;font-size:12.5px;line-height:1.5;text-align:center}.bv-caja b{color:#fff}
 </style>
 </head>
 <body>
@@ -508,23 +546,52 @@ let APR = { avisos: [], conceptos: [], dudas: [] };   // avisos, conceptos y dud
 // SVG en vez de "▶": en iPhone/Android ese carácter se pinta como emoji
 const IC_PLAY = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".18"/><path d="M8 6.5v7l5.5-3.5z" fill="currentColor"/></svg>';
 const IC_PEND = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.5 2.2"/><path d="M8.5 7.2v5.6l4.3-2.8z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
-const ENDPOINT = "https://script.google.com/macros/s/AKfycbxr_zNJ7A2Pp7RNNqrLzvgkGGxCe92BAk3aE5BQKLEh57Bn2xVTDe8RrvdX2QfW3y2L/exec";
+// Datos y cuentas: Supabase (base de datos + login). La clave "publishable" es pública a propósito: la protegen las reglas (RLS) de cada tabla.
+const SB = "https://fnjhyapebaqqyfxdbtrf.supabase.co", SBK = "sb_publishable_bevQ4nJiw3XafzgWL4bVDQ_lFOupBIJ";
 
 const lee = (k, def) => { try { return JSON.parse(localStorage.getItem(k) || "null") || def; } catch(e) { return def; } };
-// Entra con correo y clave (sesión). Mientras dure la transición, el link viejo con código también sirve.
-let SESION = lee("ffdbeta-sesion", null);   // { sesion, correo, nombre, cambiar }
-let TOKEN = "";
-if (!SESION){
-  // El código del link se recuerda: si abre sin "?c=" (icono, marcador) usa el último válido
-  TOKEN = new URLSearchParams(location.search).get("c") || "";
-  try {
-    if (!TOKEN && (TOKEN = localStorage.getItem("ffdbeta-token") || "")) history.replaceState(null, "", "?c=" + encodeURIComponent(TOKEN));
-  } catch(e){}
-} else if (location.search) history.replaceState(null, "", location.pathname);
-const ID = SESION ? SESION.correo : TOKEN;   // los datos guardados en el teléfono van por cuenta
+// Sesión: { id, correo, nombre, access, refresh, exp }  (exp = segundos desde 1970)
+let SESION = lee("ffdbeta-sb", null), ROL = "cliente";
+if (location.search) history.replaceState(null, "", location.pathname);
+const ID = SESION ? SESION.correo : "";   // los datos guardados en el teléfono van por cuenta
 const PREF = ["ffdbeta-", "ffdbeta-cola-", "ffdbeta-tokok-", "ffdbeta-rutina2-", "ffdbeta-checkin-", "ffdbeta-unidad-"];
 const [CLAVE, COLA, TOKOK, RUTINA, CHECK, UNI] = PREF.map(x => x + ID);
-const cred = () => SESION ? { sesion: SESION.sesion } : { token: TOKEN };
+const guardaSesion = () => { try { localStorage.setItem("ffdbeta-sb", JSON.stringify(SESION)); } catch(e){} };
+const nul = x => x === "" || x == null || isNaN(Number(x)) ? null : Number(x);
+
+// Cliente mínimo de Supabase (sin librerías): login + tablas. Devuelve { ok, status, data }; lanza error si no hay señal.
+async function sb(path, o){
+  o = o || {};
+  const h = { apikey: SBK, "Content-Type": "application/json" };
+  if (o.auth !== false && SESION){
+    if (SESION.exp - Date.now() / 1000 < 60) await renueva();
+    h.Authorization = "Bearer " + SESION.access;
+  }
+  if (o.prefer) h.Prefer = o.prefer;
+  const r = await fetch(SB + path, { method: o.method || "GET", headers: h, body: o.body === undefined ? undefined : JSON.stringify(o.body),
+    signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(o.ms || 25000) : undefined });
+  let data = null; try { data = await r.json(); } catch(e){}   // 204 = sin cuerpo
+  if (r.status === 401 && o.auth !== false && SESION && !o.reintento){ await renueva(); return sb(path, Object.assign({}, o, { reintento: 1 })); }
+  return { ok: r.ok, status: r.status, data: data };
+}
+let renovando = null;
+function renueva(){
+  if (renovando) return renovando;
+  renovando = (async () => {
+    const r = await fetch(SB + "/auth/v1/token?grant_type=refresh_token", { method: "POST", headers: { apikey: SBK, "Content-Type": "application/json" },
+      body: JSON.stringify({ refresh_token: SESION.refresh }), signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok && d.access_token){ SESION.access = d.access_token; SESION.refresh = d.refresh_token; SESION.exp = d.expires_at || (Date.now() / 1000 + (d.expires_in || 3600)); guardaSesion(); return; }
+    if (r.status >= 400 && r.status < 500){ sinAcceso(); throw new Error("sin acceso"); }   // la sesión ya no sirve
+    throw new Error("sin señal");
+  })().finally(() => { renovando = null; });
+  return renovando;
+}
+function sesionDe(d){   // respuesta de /token o /verify → sesión guardada en el teléfono
+  SESION = { id: d.user.id, correo: (d.user.email || "").toLowerCase(), nombre: (d.user.user_metadata && d.user.user_metadata.nombre) || "",
+    access: d.access_token, refresh: d.refresh_token, exp: d.expires_at || (Date.now() / 1000 + (d.expires_in || 3600)) };
+  guardaSesion();
+}
 
 let semana = 1, dia = "", datos = {}, cola = {}, checkins = {}, tInt = null, tSeg = 0, vidAbierto = null;
 let eligioSemana = false, eligioDia = false, vista = "Inicio", ckSemana = 0;
@@ -563,28 +630,29 @@ const k = (s,d,i) => s+"|"+d+" · "+PLAN[d].ej[i].n;
 let visto = lee("ffdbeta-visto-" + ID, "");   // último aviso que ya vio
 const r0 = lee(RUTINA, null); if (r0) usaRutina(r0);
 
-async function manda(cuerpo) {
-  const r = await fetch(ENDPOINT, {
-    method: "POST",
-    // text/plain evita el preflight de CORS, que Apps Script no contesta
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify(cuerpo),
-    signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined
-  });
-  return r.json();
-}
 async function sincroniza(reg) {
-  const r = await manda(Object.assign({}, reg, cred()));
-  if (r.error === "sesion invalida" || r.error === "token invalido") { sinAcceso(r.error); throw new Error("sin acceso"); }
-  return r.ok === true;
+  const uid = SESION && SESION.id; if (!uid) throw new Error("sin acceso");
+  const fusiona = "resolution=merge-duplicates,return=minimal";
+  let r;
+  if (reg.tipo === "checkin") r = await sb("/rest/v1/checkins?on_conflict=cliente_id,semana", { method: "POST", prefer: fusiona,
+    body: { cliente_id: uid, semana: reg.semana, peso: nul(reg.peso), cintura: nul(reg.cintura), hechos: nul(reg.hechos), alimentacion: nul(reg.alimentacion),
+      sueno: reg.sueno || null, energia: nul(reg.energia), hambre: nul(reg.hambre), molestias: reg.molestias || null, comentarios: reg.comentarios || null,
+      actualizado_en: new Date().toISOString() } });
+  else if (reg.tipo === "cardio") r = await sb("/rest/v1/cardio_registros?on_conflict=cliente_id,id", { method: "POST", prefer: fusiona,
+    body: { id: String(reg.id), cliente_id: uid, fecha: reg.fecha, semana: reg.semana, actividad: reg.act, modo: reg.modo, intensidad: reg.int,
+      minutos: reg.min, esfuerzo: reg.esf, detalle: reg.det || "", kcal: nul(reg.kcal) } });
+  else if (reg.tipo === "cardioBorrar") r = await sb("/rest/v1/cardio_registros?cliente_id=eq." + uid + "&id=eq." + encodeURIComponent(reg.id), { method: "DELETE" });
+  else r = await sb("/rest/v1/series_registros?on_conflict=cliente_id,semana,dia,ejercicio", { method: "POST", prefer: fusiona,
+    body: { cliente_id: uid, semana: reg.semana, dia: reg.dia, ejercicio: reg.ejercicio, peso: nul(reg.peso), reps: nul(reg.reps),
+      rir: String(reg.rir == null ? "" : reg.rir), notas: reg.notas || "", actualizado_en: new Date().toISOString() } });
+  return r.ok;
 }
-// Sesión vencida o link desactivado: pide entrar otra vez. Lo pendiente se queda guardado y se sube al entrar.
-function sinAcceso(err){
+// Sesión vencida: pide entrar otra vez. Lo pendiente se queda guardado y se sube al entrar.
+function sinAcceso(msg){
   tokenOk = false;
-  try { localStorage.removeItem(TOKOK); } catch(e){}
-  if (err === "sesion invalida"){ try { localStorage.removeItem("ffdbeta-sesion"); } catch(e){} SESION = null; }
-  else { try { if (localStorage.getItem("ffdbeta-token") === TOKEN) localStorage.removeItem("ffdbeta-token"); } catch(e){} }
-  pintaLogin("entrar", err === "sesion invalida" ? "Tu sesión terminó. Vuelve a entrar con tu correo y clave." : "");
+  try { localStorage.removeItem(TOKOK); localStorage.removeItem("ffdbeta-sb"); } catch(e){}
+  SESION = null;
+  pintaLogin("entrar", msg || "Tu sesión terminó. Vuelve a entrar con tu correo y clave.");
 }
 
 let enviando = false, otraVez = false;
@@ -613,19 +681,20 @@ async function vaciaCola(){
 
 let cargando = !!ID, intentosCarga = 0;
 async function traeServidor(){
-  if (!ID) return;
+  if (!ID || !SESION) return;
   cargando = true;
   try {
-    const c = cred(), q = SESION ? "sesion=" + encodeURIComponent(c.sesion) : "token=" + encodeURIComponent(TOKEN);
-    const r = await (await fetch(ENDPOINT + "?" + q, { signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(30000) : undefined })).json();
-    if (!r.ok){
-      if (r.error === "token invalido" || r.error === "sesion invalida"){ sinAcceso(r.error); return; }
-      throw new Error(r.error || "servidor");   // el script falló o está ocupado: se reintenta abajo
-    }
+    const x = await sb("/rest/v1/rpc/app_estado", { method: "POST", body: {}, ms: 30000 });
+    if (x.status === 401){ sinAcceso(); return; }
+    if (!x.ok || !x.data || !x.data.perfil) throw new Error("servidor");   // se reintenta abajo
+    const r = x.data, P = r.perfil;
+    ROL = P.rol; r.semanas = P.semanas; r.nombre = P.nombre; r.videos = {};
+    (r.plan || []).forEach(d => d.ej.forEach(e => { if (e.video) r.videos[e.n] = e.video; }));
+    if (SESION.nombre !== P.nombre){ SESION.nombre = P.nombre; guardaSesion(); }
     intentosCarga = 0;
-    tokenOk = true; try { localStorage.setItem(TOKOK, "1"); if (!SESION) localStorage.setItem("ffdbeta-token", TOKEN); } catch(e){}
-    if (Array.isArray(r.plan)){
-      const rutina = { plan: r.plan, videos: r.videos, semanas: r.semanas, semanaActual: r.semanaActual, guia: r.guia, nombre: r.nombre, cardioProg: r.cardioProg, cardioMeta: r.cardioMeta, aprende: r.aprende };
+    tokenOk = true; try { localStorage.setItem(TOKOK, "1"); } catch(e){}
+    {
+      const rutina = { plan: r.plan || [], videos: r.videos, semanas: r.semanas, semanaActual: r.semanaActual, guia: r.guia, nombre: r.nombre, cardioProg: r.cardioProg, cardioMeta: r.cardioMeta, aprende: r.aprende };
       usaRutina(rutina); try { localStorage.setItem(RUTINA, JSON.stringify(rutina)); } catch(e){}
     }
     for (const c in r.datos){
@@ -661,7 +730,7 @@ const TITULOS = { Progreso: ["Tu progreso", "Peso de tu serie top, semana a sema
                   Guia: ["Aprende", "Avisos de tu coach, conceptos y dudas"] };
 function muestra(v){
   vista = v; cierraHoja();
-  document.getElementById("yo").hidden = v === "Login";
+  document.getElementById("yo").hidden = v === "Login"; document.body.classList.toggle("en-login", v === "Login");
   document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
   ["Inicio","Entrenar","Progreso","Checkin","Guia","Login"].forEach(x => document.getElementById("v" + x).hidden = x !== v);
   document.getElementById("tabs").hidden = v === "Login";
@@ -742,7 +811,7 @@ function avisoLista(L){
   if (tokenOk === false) return true;   // se está mostrando la pantalla de entrar
   if (!DIAS.length){
     const a = document.createElement("div"); a.className = "aviso r on";
-    a.innerHTML = '<i>!</i><span>' + (tokenOk && !cargando ? "Tu rutina todavía no está cargada. Avísale a tu coach."
+    a.innerHTML = '<i>!</i><span>' + (tokenOk && !cargando ? (ROL === "coach" ? "Eres coach: aquí no hay rutina. Tu panel llega pronto." : "Tu coach está armando tu plan. Aparecerá aquí en cuanto lo publique.")
       : cargando ? "Cargando tu rutina… la primera vez puede tardar unos segundos."
       : "No pudimos cargar tu rutina. Revisa tu internet; lo seguimos intentando.") + '</span>';
     if (!cargando){ const b = document.createElement("button"); b.className = "btn"; b.style.marginTop = "10px"; b.textContent = "Reintentar ahora";
@@ -1432,10 +1501,10 @@ function pintaCheckin(){
   box.innerHTML =
     '<div class="campos">' + num("Peso promedio kg", "peso", "—") + num("Cintura cm", "cintura", "—") + '</div>' +
     '<h5>' + ICK.ali + 'Alimentación<small>· qué tanto cumpliste tu dieta</small></h5><div class="cara" id="cara"></div>' +
-      rango("alimentacion", 0, 10, c.alimentacion === undefined || c.alimentacion === "" ? "" : Math.round(Number(c.alimentacion) / 10), 10) + '<div class="rval" id="rv-alimentacion"></div>' +
+      rango("alimentacion", 0, 10, c.alimentacion == null || c.alimentacion === "" ? "" : Math.round(Number(c.alimentacion) / 10), 10) + '<div class="rval" id="rv-alimentacion"></div>' +
     '<h5>' + ICK.sue + 'Sueño<small>· horas por noche</small></h5>' + escala("sueno", "", "", ["Menos de 2", "2-4", "4-6", "6-8", "Más de 8"], "dur") +
     '<h5>' + ICK.ene + 'Energía</h5>' + escala("energia", "Muy baja", "Muy alta", null, "bat") +
-    '<h5>' + ICK.ham + 'Hambre</h5>' + rango("hambre", 1, 5, c.hambre === undefined || c.hambre === "" ? "" : Number(c.hambre), 1, "neu") +
+    '<h5>' + ICK.ham + 'Hambre</h5>' + rango("hambre", 1, 5, c.hambre == null || c.hambre === "" ? "" : Number(c.hambre), 1, "neu") +
       '<div class="ayuda"><span>Nada</span><span>Mucha</span></div><div class="rval" id="rv-hambre"></div>' +
     '<h5>' + ICK.mol + '¿Alguna molestia o dolor?</h5><div class="escala" data-k="molestias">' +
       '<button type="button" data-n="No"' + (c.molestias && !mol ? ' class="on"' : '') + '>No</button>' +
@@ -1700,81 +1769,159 @@ function pintaGuia(){
 
 // ---------- ENTRAR / CREAR CLAVE / CUENTA ----------
 let claveTemporal = "";   // solo en memoria, para crear la clave justo después de entrar
+// ---------- BIENVENIDA · ENTRAR · SOLICITAR ACCESO · ACTIVAR ----------
+// Todo en una sola pantalla de marca (siempre oscura). Nadie crea cuenta solo: pide acceso, el coach autoriza y le llega un código por correo.
+const BV_LAT = '<svg class="bv-lat" viewBox="0 0 300 40" aria-hidden="true"><path d="M0 22H96l10-16 14 32 12-26 8 10h160" fill="none" stroke="#5E9BEE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/></svg>';
+const BV_PIE = '<div class="bv-pie">Eduardo Armenta · Personal Trainer<br>Médico interno de pregrado</div>';
+let SOL = { paso: 1 };   // lo que va escribiendo en la solicitud
+const OBJ = ["Bajar grasa", "Ganar músculo", "Rendimiento", "Salud general"], NIV = ["Nunca he entrenado", "Principiante", "Intermedio", "Avanzado"];
+const HOR = ["Mañana", "Tarde", "Noche"], EQU = ["Gimnasio completo", "Casa con mancuernas", "Casa sin equipo"], SEXO = ["Mujer", "Hombre", "Prefiero no decir"];
+
 function pintaLogin(modo, aviso){
-  muestra("Login"); cierraCrono();
-  const t = document.getElementById("hTitulo"), L = document.getElementById("login");
-  const crear = modo === "crear", cambiar = modo === "cambiar";
-  t.innerHTML = crear ? "Crea tu clave<small>La que vas a usar de aquí en adelante. Tu coach no la ve.</small>"
-    : cambiar ? "Cambiar clave<small>" + esc(SESION ? SESION.correo : "") + "</small>"
-    : "Entra a tu plan<small>Con el correo y la clave que te dio tu coach</small>";
-  const pideActual = cambiar || (crear && !claveTemporal);
-  L.innerHTML = '<form class="ck" id="fLogin" autocomplete="on">' +
-    (crear || cambiar ? '' :
-      '<label for="lCorreo">Correo</label><input class="texto" id="lCorreo" type="email" autocomplete="username" inputmode="email" required>' +
-      '<label for="lClave">Clave</label><input class="texto" id="lClave" type="password" autocomplete="current-password" required>') +
-    (pideActual ? '<label for="lActual">' + (crear ? "Clave temporal que te dio tu coach" : "Clave actual") + '</label><input class="texto" id="lActual" type="password" autocomplete="current-password" required>' : '') +
-    (crear || cambiar ? '<label for="lNueva">Clave nueva · mínimo 8 caracteres</label><input class="texto" id="lNueva" type="password" autocomplete="new-password" minlength="8" required>' +
-      '<label for="lNueva2">Repite la clave nueva</label><input class="texto" id="lNueva2" type="password" autocomplete="new-password" required>' : '') +
-    '<div class="acc"><button class="btn guardar" type="submit">' + (crear ? "Guardar mi clave" : cambiar ? "Cambiar clave" : "Entrar") + '</button>' +
-    (cambiar ? '<button class="btn timer" type="button" id="lCancelar">Cancelar</button>' : '') + '</div>' +
-    '<div class="estado' + (aviso ? ' mal' : '') + '" id="lEstado">' + esc(aviso || (crear || cambiar ? "" : "¿Olvidaste tu clave? Pídele a tu coach una temporal.")) + '</div></form>';
-  const est = document.getElementById("lEstado");
-  const dice = (txt, mal) => { est.textContent = txt; est.className = "estado" + (mal ? " mal" : ""); };
-  if (cambiar) document.getElementById("lCancelar").onclick = () => muestra("Inicio");
-  const f = document.getElementById("fLogin");
+  muestra("Login"); cierraCrono(); window.scrollTo(0, 0);
+  const L = document.getElementById("login");
+  const cambiar = modo === "cambiar";
+  const campo = (id, lab, tipo, extra) => '<label for="' + id + '">' + lab + '</label><input class="bv-in" id="' + id + '" type="' + tipo + '" ' + (extra || "") + '>';
+  const chips = (k, ops) => '<div class="bv-chips" data-k="' + k + '">' + ops.map(o => '<button type="button" class="' + (String(SOL[k]) === String(o) ? 'on' : '') + '" data-v="' + esc(o) + '">' + esc(o) + '</button>').join("") + '</div>';
+  const atras = '<button class="bv-atras" type="button" id="bAtras">‹ ' + (modo === "solicitar" && SOL.paso > 1 ? "Atrás" : cambiar ? "Cancelar" : "Volver") + '</button>';
+  const est = '<div class="bv-est" id="lEstado"></div>';
+  let h = "";
+  if (modo === "inicio"){
+    h = '<div class="bv-glow"></div><img class="bv-logo" src="logo.svg" alt="FitFuture Doctor"><p class="bv-lema">Plan según tu objetivo, nivel y horario.<br><b>Control y feedback continuo.</b></p>' + BV_LAT +
+      '<div class="bv-abajo"><button class="bv-btn p" id="bEntrar">Entrar</button><button class="bv-btn s" id="bSol">Solicitar acceso</button>' + BV_PIE + '</div>';
+  } else if (modo === "entrar"){
+    h = atras + '<h1 class="bv-t">FitFuture <span>Doctor</span></h1><p class="bv-p">Entra con el correo con el que te registraste.</p>' +
+      '<form id="fLogin" autocomplete="on">' + campo("lCorreo", "Correo", "email", 'autocomplete="username" inputmode="email" required') +
+      campo("lClave", "Clave", "password", 'autocomplete="current-password" required') + '<button class="bv-btn p" type="submit" style="margin-top:22px">Entrar</button>' + est + '</form>' +
+      '<p class="bv-links">¿Ya te autorizaron? <a id="bAct">Activa tu acceso</a><br>¿Aún no tienes cuenta? <a id="bSol">Solicitar acceso</a><br><small>¿Olvidaste tu clave? Pídele a tu coach que te reactive el acceso.</small></p>';
+  } else if (modo === "activar"){
+    h = atras + '<h1 class="bv-t">Activa<br><span>tu acceso</span></h1><p class="bv-p">Pon tu correo, el código que te llegó y crea tu propia clave. Tu coach no la ve.</p>' +
+      '<form id="fLogin">' + campo("lCorreo", "Correo", "email", 'autocomplete="username" inputmode="email" required') +
+      campo("lCodigo", "Código del correo", "text", 'autocomplete="one-time-code" inputmode="numeric" required style="letter-spacing:4px;font-family:Consolas,monospace"') +
+      campo("lNueva", "Crea tu clave · mínimo 8 caracteres", "password", 'autocomplete="new-password" minlength="8" required') +
+      campo("lNueva2", "Repite tu clave", "password", 'autocomplete="new-password" required') +
+      '<button class="bv-btn p" type="submit" style="margin-top:22px">Entrar a mi plan</button>' + est + '</form>';
+  } else if (cambiar){
+    h = atras + '<h1 class="bv-t">Cambiar<br><span>clave</span></h1><p class="bv-p">' + esc(SESION ? SESION.correo : "") + '</p><form id="fLogin">' +
+      campo("lActual", "Clave actual", "password", 'autocomplete="current-password" required') +
+      campo("lNueva", "Clave nueva · mínimo 8 caracteres", "password", 'autocomplete="new-password" minlength="8" required') +
+      campo("lNueva2", "Repite la clave nueva", "password", 'autocomplete="new-password" required') +
+      '<button class="bv-btn p" type="submit" style="margin-top:22px">Cambiar clave</button>' + est + '</form>';
+  } else if (modo === "enviada"){
+    h = '<div class="bv-glow"></div><div class="bv-ok"><svg viewBox="0 0 24 24" fill="none" stroke="#5E9BEE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
+      '<h1 class="bv-t" style="text-align:center;margin-top:24px">Solicitud<br><span>enviada</span></h1><p class="bv-p" style="text-align:center">Eduardo la revisa y te manda por correo tu <b>código de acceso</b>. Suele responder en máximo 24 h.</p>' +
+      '<p class="bv-caja">Revisa <b>' + esc(SOL.correo || "tu correo") + '</b>. Si no llega, mira en spam.</p><div class="bv-abajo"><button class="bv-btn s" id="bAct">Ya tengo mi código</button><button class="bv-btn x" id="bIni">Volver al inicio</button></div>';
+  } else if (modo === "solicitar"){
+    const p = SOL.paso;
+    h = atras + '<div class="bv-pasos">' + [1, 2, 3].map(i => '<i class="' + (i <= p ? 'on' : '') + '"></i>').join("") + '</div>' +
+      (p === 1 ? '<h1 class="bv-t">Empecemos<br><span>por ti</span></h1><p class="bv-p">Con esto Eduardo sabe quién eres. Lo revisa él y te avisa por correo.</p>' +
+        campo("sNombre", "Nombre completo", "text", 'autocomplete="name" maxlength="120" value="' + esc(SOL.nombre || "") + '"') +
+        campo("sCorreo", "Correo", "email", 'autocomplete="email" inputmode="email" maxlength="160" value="' + esc(SOL.correo || "") + '"') +
+        '<div class="bv-2">' + '<div>' + campo("sEdad", "Edad", "number", 'inputmode="numeric" min="10" max="100" value="' + esc(SOL.edad || "") + '"') + '</div>' +
+        '<div><label for="sSexo">Sexo</label><select class="bv-in" id="sSexo"><option value="">Elegir</option>' + SEXO.map(o => '<option' + (SOL.sexo === o ? ' selected' : '') + '>' + o + '</option>').join("") + '</select></div></div>' +
+        '<div class="bv-2"><div>' + campo("sEst", "Estatura (cm)", "number", 'inputmode="decimal" min="100" max="250" value="' + esc(SOL.est || "") + '"') + '</div>' +
+        '<div>' + campo("sPeso", "Peso (kg)", "number", 'inputmode="decimal" min="20" max="400" value="' + esc(SOL.peso || "") + '"') + '</div></div>'
+      : p === 2 ? '<h1 class="bv-t">¿Qué quieres<br><span>lograr?</span></h1><label>Objetivo</label>' + chips("objetivo", OBJ) + '<label>Tu nivel</label>' + chips("nivel", NIV) +
+        '<label>¿Lesiones o enfermedades?</label>' + chips("lesionesSi", ["No", "Sí"]) +
+        (SOL.lesionesSi === "Sí" ? '<textarea class="bv-in" id="sLes" rows="3" maxlength="600" placeholder="Cuéntale a Eduardo cuáles">' + esc(SOL.lesiones || "") + '</textarea>' : '')
+      : '<h1 class="bv-t">Tu tiempo<br><span>y tu equipo</span></h1><label>Días por semana</label>' + chips("dias", [2, 3, 4, 5, 6]) + '<label>Horario</label>' + chips("horario", HOR) +
+        '<label>Dónde entrenas</label>' + chips("equipo", EQU) +
+        '<label class="bv-chk"><input type="checkbox" id="sOk"' + (SOL.ok ? ' checked' : '') + '><span>Acepto que Eduardo use mis datos solo para armar mi plan. Esto no sustituye una consulta médica.</span></label>') +
+      est + '<div class="bv-abajo2"><button class="bv-btn p" id="bSig">' + (p < 3 ? "Continuar" : "Enviar solicitud") + '</button></div>';
+  }
+  L.innerHTML = '<div class="bv">' + h + '</div>';
+  const $ = id => document.getElementById(id), dice = (txt, mal) => { const e = $("lEstado"); if (e){ e.textContent = txt; e.className = "bv-est" + (mal ? " mal" : ""); } };
+  if (aviso) dice(aviso, true);
+  const a = (id, fn) => { const e = $(id); if (e) e.onclick = fn; };
+  a("bEntrar", () => pintaLogin("entrar")); a("bSol", () => { SOL = { paso: 1 }; pintaLogin("solicitar"); }); a("bAct", () => pintaLogin("activar")); a("bIni", () => pintaLogin("inicio"));
+  a("bAtras", () => {
+    if (cambiar) return muestra("Inicio");
+    if (modo === "solicitar" && SOL.paso > 1){ SOL.paso--; return pintaLogin("solicitar"); }
+    pintaLogin(modo === "solicitar" || modo === "activar" || modo === "entrar" ? "inicio" : "entrar");
+  });
+  L.querySelectorAll(".bv-chips").forEach(g => g.querySelectorAll("button").forEach(b => b.onclick = () => {
+    SOL[g.dataset.k] = b.dataset.v; guardaPaso(); pintaLogin("solicitar");
+  }));
+  function guardaPaso(){   // lo escrito en los campos se conserva al cambiar de paso o de opción
+    const v = id => $(id) ? $(id).value.trim() : undefined;
+    if (SOL.paso === 1){ SOL.nombre = v("sNombre"); SOL.correo = (v("sCorreo") || "").toLowerCase(); SOL.edad = v("sEdad"); SOL.sexo = v("sSexo"); SOL.est = v("sEst"); SOL.peso = v("sPeso"); }
+    if ($("sLes")) SOL.lesiones = v("sLes");
+    if ($("sOk")) SOL.ok = $("sOk").checked;
+  }
+  if (modo === "solicitar") $("bSig").onclick = async () => {
+    guardaPaso();
+    const mal = SOL.paso === 1 ? (!SOL.nombre || SOL.nombre.length < 2 ? "Escribe tu nombre." : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(SOL.correo || "") ? "Revisa tu correo."
+        : !(SOL.edad >= 10 && SOL.edad <= 100) ? "Revisa tu edad." : !SOL.sexo ? "Elige una opción en sexo."
+        : !(SOL.est >= 100 && SOL.est <= 250) ? "Revisa tu estatura en cm." : !(SOL.peso >= 20 && SOL.peso <= 400) ? "Revisa tu peso en kg." : "")
+      : SOL.paso === 2 ? (!SOL.objetivo ? "Elige tu objetivo." : !SOL.nivel ? "Elige tu nivel." : !SOL.lesionesSi ? "Dinos si tienes lesiones o enfermedades." : SOL.lesionesSi === "Sí" && !SOL.lesiones ? "Cuéntale a Eduardo cuáles." : "")
+      : (!SOL.dias ? "Elige cuántos días por semana." : !SOL.horario ? "Elige tu horario." : !SOL.equipo ? "Elige dónde entrenas." : !SOL.ok ? "Necesitas aceptar para continuar." : "");
+    if (mal) return dice(mal, true);
+    if (SOL.paso < 3){ SOL.paso++; return pintaLogin("solicitar"); }
+    const b = $("bSig"); b.disabled = true; dice("Enviando…");
+    try {
+      const r = await sb("/rest/v1/solicitudes", { method: "POST", auth: false, prefer: "return=minimal", body: {
+        nombre: SOL.nombre, correo: SOL.correo, edad: Number(SOL.edad), sexo: SOL.sexo, estatura_cm: Number(SOL.est), peso_kg: Number(SOL.peso), objetivo: SOL.objetivo, nivel: SOL.nivel,
+        lesiones: SOL.lesionesSi === "Sí" ? SOL.lesiones : "", dias_semana: Number(SOL.dias), horario: SOL.horario, equipo: SOL.equipo, consentimiento_at: new Date().toISOString() } });
+      if (r.status === 409) { b.disabled = false; return dice("Ya tienes una solicitud en revisión con ese correo. Eduardo te escribe pronto.", true); }
+      if (!r.ok) { b.disabled = false; return dice("No se pudo enviar. Revisa tus datos e inténtalo otra vez.", true); }
+      pintaLogin("enviada");
+    } catch(e) { b.disabled = false; dice("Sin señal. Necesitas internet para enviar tu solicitud.", true); }
+  };
+  const f = $("fLogin"); if (!f) return;
   f.onsubmit = async ev => {
     ev.preventDefault();
     const btn = f.querySelector("button[type=submit]"); btn.disabled = true;
     try {
-      if (crear || cambiar){
-        const actual = pideActual ? document.getElementById("lActual").value : claveTemporal;
-        const nueva = document.getElementById("lNueva").value, nueva2 = document.getElementById("lNueva2").value;
-        if (nueva.length < 8) return dice("La clave nueva necesita al menos 8 caracteres.", true);
-        if (nueva !== nueva2) return dice("Las dos claves nuevas no coinciden.", true);
-        dice("Guardando…");
-        const r = await manda({ tipo: "clave", sesion: SESION.sesion, actual: actual, nueva: nueva });
-        if (!r.ok) return dice(r.error === "clave incorrecta" ? (crear ? "La clave temporal no es correcta." : "Tu clave actual no es correcta.")
-          : r.error === "sesion invalida" ? "Tu sesión terminó. Vuelve a entrar." : "No se pudo guardar. Intenta otra vez.", true);
-        claveTemporal = ""; SESION.cambiar = false;
-        try { localStorage.setItem("ffdbeta-sesion", JSON.stringify(SESION)); } catch(e){}
-        if (cambiar){ muestra("Inicio"); return; }
-        location.replace(location.pathname);
-      } else {
-        const correo = document.getElementById("lCorreo").value.trim().toLowerCase(), clave = document.getElementById("lClave").value;
+      if (modo === "entrar"){
         dice("Entrando…");
-        const r = await manda({ tipo: "login", correo: correo, clave: clave });
-        if (!r.ok) return dice(r.error === "bloqueado" ? "Demasiados intentos. Espera 15 minutos e inténtalo otra vez."
-          : "Correo o clave incorrectos.", true);
-        // lo que tenía guardado con el link viejo (y no se ha subido) pasa a su cuenta
-        if (TOKEN && TOKEN !== r.correo) PREF.forEach(x => { try {
-          const v = localStorage.getItem(x + TOKEN);
-          if (v !== null && localStorage.getItem(x + r.correo) === null) localStorage.setItem(x + r.correo, v);
-        } catch(e){} });
-        SESION = { sesion: r.sesion, correo: r.correo, nombre: r.nombre, cambiar: r.cambiar };
-        try { localStorage.setItem("ffdbeta-sesion", JSON.stringify(SESION)); localStorage.removeItem("ffdbeta-token"); } catch(e){}
-        if (r.cambiar){ claveTemporal = clave; pintaLogin("crear"); return; }
+        const correo = $("lCorreo").value.trim().toLowerCase();
+        const r = await sb("/auth/v1/token?grant_type=password", { method: "POST", auth: false, body: { email: correo, password: $("lClave").value } });
+        if (r.status === 429) return dice("Demasiados intentos. Espera unos minutos e inténtalo otra vez.", true);
+        if (!r.ok || !r.data || !r.data.access_token) return dice("Correo o clave incorrectos.", true);
+        sesionDe(r.data); location.replace(location.pathname);
+      } else if (modo === "activar"){
+        const nueva = $("lNueva").value;
+        if (nueva.length < 8) return dice("La clave necesita al menos 8 caracteres.", true);
+        if (nueva !== $("lNueva2").value) return dice("Las dos claves no coinciden.", true);
+        dice("Activando…");
+        const correo = $("lCorreo").value.trim().toLowerCase(), token = $("lCodigo").value.replace(/[\s-]/g, "");
+        let r = null;
+        for (const tipo of ["invite", "email"]){
+          r = await sb("/auth/v1/verify", { method: "POST", auth: false, body: { type: tipo, email: correo, token: token } });
+          if (r.ok && r.data && r.data.access_token) break;
+        }
+        if (!r.ok || !r.data || !r.data.access_token) return dice("El código no es correcto o ya venció. Pídele a Eduardo que te envíe otro.", true);
+        sesionDe(r.data);
+        const p = await sb("/auth/v1/user", { method: "PUT", body: { password: nueva } });
+        if (!p.ok){ SESION = null; try { localStorage.removeItem("ffdbeta-sb"); } catch(e){} return dice("No se pudo guardar tu clave. Intenta otra vez.", true); }
         location.replace(location.pathname);
+      } else if (cambiar){
+        const nueva = $("lNueva").value;
+        if (nueva.length < 8) return dice("La clave nueva necesita al menos 8 caracteres.", true);
+        if (nueva !== $("lNueva2").value) return dice("Las dos claves nuevas no coinciden.", true);
+        dice("Guardando…");
+        const v = await sb("/auth/v1/token?grant_type=password", { method: "POST", auth: false, body: { email: SESION.correo, password: $("lActual").value } });
+        if (!v.ok) return dice("Tu clave actual no es correcta.", true);
+        const p = await sb("/auth/v1/user", { method: "PUT", body: { password: nueva } });
+        if (!p.ok) return dice("No se pudo guardar. Intenta otra vez.", true);
+        muestra("Inicio");
       }
     } catch(e) {
-      dice("Sin señal. Necesitas internet para entrar.", true);
+      dice("Sin señal. Necesitas internet para esto.", true);
     } finally { btn.disabled = false; }
   };
 }
 function pintaCuenta(L){
   const c = document.createElement("div"); c.className = "gu";
-  c.innerHTML = SESION
-    ? '<h4>Tu cuenta</h4><p>' + esc(SESION.correo) + '</p><div class="cuenta"><button class="btn" id="cClave">Cambiar clave</button><button class="btn" id="cSalir">Cerrar sesión</button></div>'
-    : '<h4>Entra con correo y clave</h4><p>Cuando tu coach te dé tu correo y clave, entra con ellos. Tus registros se pasan solos a tu cuenta.</p><div class="cuenta"><button class="btn" id="cEntrar">Entrar con correo</button></div>';
+  c.innerHTML = '<h4>Tu cuenta</h4><p>' + esc(SESION ? SESION.correo : "") + '</p><div class="cuenta"><button class="btn" id="cClave">Cambiar clave</button><button class="btn" id="cSalir">Cerrar sesión</button></div>';
   L.appendChild(c);
-  if (SESION){
-    document.getElementById("cClave").onclick = () => pintaLogin("cambiar");
-    document.getElementById("cSalir").onclick = async () => {
-      if (Object.keys(cola).length && !confirm("Tienes registros sin subir. Se quedan guardados en este teléfono y se suben cuando vuelvas a entrar. ¿Cerrar sesión?")) return;
-      try { await manda({ tipo: "salir", sesion: SESION.sesion }); } catch(e){}
-      try { localStorage.removeItem("ffdbeta-sesion"); } catch(e){}
-      location.replace(location.pathname);
-    };
-  } else document.getElementById("cEntrar").onclick = () => pintaLogin("entrar");
+  document.getElementById("cClave").onclick = () => pintaLogin("cambiar");
+  document.getElementById("cSalir").onclick = async () => {
+    if (Object.keys(cola).length && !confirm("Tienes registros sin subir. Se quedan guardados en este teléfono y se suben cuando vuelvas a entrar. ¿Cerrar sesión?")) return;
+    try { await sb("/auth/v1/logout", { method: "POST", ms: 5000 }); } catch(e){}
+    try { localStorage.removeItem("ffdbeta-sb"); } catch(e){}
+    location.replace(location.pathname);
+  };
 
   // tema: claro / oscuro / auto (sigue al teléfono); se recuerda en este dispositivo
   const t = document.createElement("div"); t.className = "gu";
@@ -1794,8 +1941,7 @@ function aplicaTema(){
 matchMedia("(prefers-color-scheme: light)").addEventListener("change", aplicaTema);
 aplicaTema();
 
-if (!ID) pintaLogin("entrar");
-else if (SESION && SESION.cambiar) pintaLogin("crear");
+if (!ID) pintaLogin("inicio");
 else { pintaSemanas(); pintaDias(); if (vivo || cierre){ modoEnt = "cardio"; muestra("Entrenar"); } else muestra("Inicio"); corre(); }
 window.addEventListener("online", () => { vaciaCola(); if (!DIAS.length){ intentosCarga = 0; traeServidor(); } });
 if (ID) traeServidor().then(vaciaCola);
