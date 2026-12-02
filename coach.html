@@ -6,15 +6,23 @@
 <title>Panel del coach · FitFuture Doctor</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{background:#07080A;color:#fff;font-family:"Plus Jakarta Sans",system-ui,sans-serif;min-height:100vh;display:flex;justify-content:center}
-.w{width:100%;max-width:760px;padding:18px 16px 60px}
+body{background:#07080A;color:#fff;font-family:"Manrope",system-ui,sans-serif;min-height:100vh}
+.w{width:100%;min-height:100vh;display:flex}
+#main{flex:1;min-width:0}
+.sol,.login{width:100%;max-width:760px;margin:0 auto;padding:18px 16px 60px}
+.rail{width:68px;flex:0 0 auto;background:#0B0D10;border-right:1px solid #1A1F26;padding:16px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;position:sticky;top:0;height:100vh}
+.rail .lg{width:36px;height:36px;border-radius:10px;background:#0047A0;display:flex;align-items:center;justify-content:center;font:400 13px Anton,sans-serif;margin-bottom:14px}
+.rail button{width:56px;border:none;background:none;color:#5B636D;font:800 10px Manrope,system-ui,sans-serif;border-radius:11px;padding:9px 2px;cursor:pointer;line-height:1.2}
+.rail button.on{background:#0F2442;color:#5E9BEE}
+.rail button b{display:block;font-size:17px;margin-bottom:3px}
+.rail .sp{flex:1}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .mark{font-size:11px;font-weight:800;letter-spacing:4px;text-transform:uppercase}.mark span{color:#5E9BEE}
 .salir{background:none;border:1px solid #242A33;color:#8B949E;font:800 12px inherit;border-radius:10px;padding:8px 12px;cursor:pointer}
-h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:1.5px;font-size:30px;margin-top:22px}
+h1{font-weight:700;letter-spacing:-.4px;font-size:30px;margin-top:22px}
 h1 span{color:#5E9BEE}
 .sub{color:#8B949E;font-size:13px;margin-top:6px}
 .fil{display:flex;gap:7px;margin:18px 0 6px;flex-wrap:wrap}
@@ -42,13 +50,73 @@ h1 span{color:#5E9BEE}
 .ent dt{color:#8B949E}.ent dd{color:#fff;word-break:break-word}
 .ent dd.si{color:#FFB59F;font-weight:800}
 .vacio{background:#101317;border:1px dashed #242A33;border-radius:16px;padding:26px 18px;text-align:center;color:#8B949E;font-size:13.5px;margin-top:14px}
-.login{max-width:380px;margin:12vh auto 0}
+.login{max-width:380px;margin:12vh auto 0;padding:0 16px}
 .login label{display:block;font:800 9.5px inherit;letter-spacing:1.7px;text-transform:uppercase;color:#7F8B99;margin:16px 0 7px}
 .in{width:100%;background:#101419;border:1.5px solid #242A33;border-radius:13px;padding:14px;color:#fff;font:700 15px inherit;outline:none}
 .in:focus{border-color:#5E9BEE}
 .est{min-height:20px;margin-top:14px;font-size:13px;color:#9AA7B8;text-align:center}.est.mal{color:#FF8A80}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1B5E2A;color:#fff;border-radius:12px;padding:13px 18px;font-weight:800;font-size:13.5px;max-width:92%;text-align:center;z-index:9}
 .toast.mal{background:#8B1E26}
+
+/* ---------- editor de planes ---------- */
+.ed{padding:18px 22px 40px}
+.ed-hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.av{width:40px;height:40px;border-radius:50%;background:#1C2129;color:#AFC3E2;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.ed-hd select{background:none;border:none;color:#fff;font:800 22px Manrope,system-ui,sans-serif;letter-spacing:-.4px;cursor:pointer;max-width:100%;outline:none}
+.ed-hd select option{background:#101317;font-size:14px}
+.ed-sub{font-size:12px;color:#8B949E;font-weight:600;margin-top:1px;padding-left:4px}
+.fl{flex:1}
+.bt{border-radius:10px;padding:10px 14px;font:800 12.5px Manrope,system-ui,sans-serif;border:1px solid #242A33;color:#CFE0FA;background:#14171C;cursor:pointer;white-space:nowrap}
+.bt.p{background:#0047A0;border-color:#0047A0;color:#fff}.bt.r{color:#FF8A80;border-color:#3A2620;background:none}
+.bt.sm{padding:7px 10px;font-size:11.5px}
+.bt:disabled{opacity:.5}
+.est2{font-size:11.5px;font-weight:800;border-radius:20px;padding:5px 11px;background:#161A20;color:#8B949E}
+.est2.pend{color:#F0A54B;background:#2A1D10}.est2.mal{color:#FF8A80;background:#3A1712}
+.plt{display:flex;gap:7px;margin-top:14px;flex-wrap:wrap;align-items:center}
+.chip{font:800 11.5px Manrope,system-ui,sans-serif;background:#161A20;border:1px solid #242A33;border-radius:20px;padding:7px 12px;color:#C9D1D9;cursor:pointer}
+.chip.on{border-color:#5E9BEE;color:#fff;background:#0F2442}
+.chip.dash{border-style:dashed;color:#5E9BEE}
+.lbx{font-size:11px;font-weight:800;color:#5B636D;margin-right:2px}
+.wrap2{display:flex;gap:14px;margin-top:14px;align-items:flex-start}
+.sem{flex:1;min-width:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(178px,1fr);gap:10px;overflow-x:auto;padding-bottom:6px}
+.dcol{background:#0D0F13;border:1px solid #1A1F26;border-radius:14px;padding:9px;min-height:200px}
+.dcol.on{border-color:#1F4F8F}
+.dh{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:4px 4px 8px;cursor:pointer;border-radius:8px;width:100%;background:none;border:none;color:#fff;text-align:left;font:inherit}
+.dh span{font-size:13px;font-weight:800}.dh b{color:#5E9BEE;font-size:10.5px;letter-spacing:1px}
+.ch{display:block;width:100%;text-align:left;background:#14171C;border:1px solid #20252D;border-radius:10px;padding:9px 10px;margin-top:7px;color:#fff;cursor:pointer;font:inherit}
+.ch div{font-size:12.5px;font-weight:800;word-break:break-word}.ch small{display:block;font-size:11px;color:#8B949E;font-weight:600;margin-top:2px}
+.ch.on{border-color:#5E9BEE;background:#0E1622}
+.ch.nv{border-left:3px solid #F0A54B}
+.ch.vac div{color:#F0A54B}
+.addc{display:block;width:100%;border:1.5px dashed #242A33;background:none;color:#5E9BEE;font:800 12px Manrope,system-ui,sans-serif;border-radius:10px;padding:9px;text-align:center;margin-top:8px;cursor:pointer}
+.dcol.nuevo{display:flex;align-items:center;justify-content:center;border-style:dashed;cursor:pointer;color:#5E9BEE;font-weight:800;font-size:13px;background:none}
+.tot{font-size:11px;color:#5B636D;font-weight:700;padding:8px 4px 2px}
+.vacio2{color:#8B949E;font-size:13px;padding:28px 10px;text-align:center}
+.pan{width:360px;flex:0 0 auto;background:#101317;border:1px solid #1C2129;border-radius:16px;padding:15px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.pan .x{float:right;background:none;border:none;color:#5B636D;font-size:18px;cursor:pointer;padding:0 2px}
+.pan h3{font-size:17px;font-weight:800;margin-top:2px;word-break:break-word}
+.lb{font-size:9.5px;font-weight:800;letter-spacing:1.2px;color:#5B636D;text-transform:uppercase;margin:12px 0 5px;display:block}
+.pan .in,.pan select,.pan textarea{width:100%;background:#161A20;border:1.5px solid #242A33;border-radius:9px;padding:9px 10px;color:#E6EDF3;font:700 13px Manrope,system-ui,sans-serif;outline:none}
+.pan textarea{resize:vertical;min-height:60px;font-weight:600;line-height:1.45}
+.pan .in:focus,.pan select:focus,.pan textarea:focus{border-color:#5E9BEE}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.g2 .lb,.g3 .lb{margin-top:10px}
+.stp{display:flex;align-items:center;justify-content:space-between;background:#161A20;border:1.5px solid #242A33;border-radius:9px;padding:3px}
+.stp button{background:none;border:none;color:#5E9BEE;font:800 17px Manrope,system-ui,sans-serif;width:28px;height:30px;cursor:pointer;border-radius:7px}
+.stp span{font-weight:800;font-size:14px}
+.vid{display:flex;align-items:center;gap:8px;margin-top:10px;background:#0E1622;border:1px solid #1F4F8F;border-radius:10px;padding:10px 12px;font-size:12.5px;font-weight:800;color:#AFC3E2;text-decoration:none}
+.vid.no{background:#2A1D10;border-color:#5E3A1A;color:#F0A54B}
+.hist{margin-top:12px;background:#0D0F13;border:1px solid #1A1F26;border-radius:10px;padding:9px 11px;font-size:12px;color:#8B949E;font-weight:600;line-height:1.5}
+.hist b{color:#E6EDF3}
+.acc2{display:flex;gap:7px;margin-top:14px;flex-wrap:wrap}
+.nota2{font-size:11.5px;color:#6E7682;font-weight:600;margin-top:6px;line-height:1.45}
+.fila{display:grid;grid-template-columns:44px 1fr 64px;gap:8px;align-items:center;margin-top:8px}
+.fila b{font-size:12px;color:#8B949E}
+.gi{background:#0D0F13;border:1px solid #1A1F26;border-radius:10px;padding:8px;margin-top:8px}
+.prev{background:#0A0A0A;border:6px solid #23272E;border-radius:26px;padding:14px;margin-top:10px}
+.prev h5{font-size:10px;letter-spacing:1.6px;color:#5E9BEE;text-transform:uppercase;margin:12px 0 4px}
+.prev p{font-size:12.5px;font-weight:800;margin-top:7px}.prev small{display:block;font-size:11px;color:#8B949E;font-weight:600}
+@media (max-width:900px){.wrap2{flex-direction:column}.pan{width:100%;position:static;max-height:none}.ed{padding:14px 12px 40px}.rail{width:58px}}
 </style>
 </head>
 <body>
@@ -71,7 +139,7 @@ async function renueva(){
 }
 async function sb(path, o){
   o = o || {};
-  const h = { apikey: SBK, "Content-Type": "application/json" };
+  const h = Object.assign({ apikey: SBK, "Content-Type": "application/json" }, o.headers || {});
   if (o.auth !== false && S){ if (S.exp - Date.now() / 1000 < 60) await renueva(); h.Authorization = "Bearer " + S.access; }
   const r = await fetch(SB + path, { method: o.method || "GET", headers: h, body: o.body === undefined ? undefined : JSON.stringify(o.body) });
   let data = null; try { data = await r.json(); } catch(e){}
@@ -93,33 +161,52 @@ function pintaLogin(msg){
       S = { id: r.data.user.id, correo: r.data.user.email, access: r.data.access_token, refresh: r.data.refresh_token, exp: r.data.expires_at }; guarda();
       const p = await sb("/rest/v1/perfiles?id=eq." + S.id + "&select=rol");
       if (!p.ok || !p.data[0] || p.data[0].rol !== "coach"){ salir(); return pintaLogin("Esta cuenta no es de coach."); }
-      carga();
+      entra();
     } catch(e){ $("e").textContent = "Sin señal."; $("e").className = "est mal"; }
   };
 }
 
+// ---- armazón: menú lateral (Solicitudes | Planes) ----
+let vistaC = "sol";
+try { vistaC = localStorage.getItem("ffdcoach-vista") || "sol"; } catch(e){}
+function shell(){
+  app.innerHTML = '<nav class="rail"><div class="lg">FFD</div>' +
+    '<button data-vc="sol"' + (vistaC === "sol" ? ' class="on"' : '') + '><b>✉</b>Solici&shy;tudes</button>' +
+    '<button data-vc="plan"' + (vistaC === "plan" ? ' class="on"' : '') + '><b>▦</b>Planes</button>' +
+    '<div class="sp"></div><button id="salR"><b>⎋</b>Salir</button></nav><div id="main"></div>';
+  app.querySelectorAll("[data-vc]").forEach(b => b.onclick = async () => {
+    if (b.dataset.vc === vistaC) return;
+    await guardaYa();
+    vistaC = b.dataset.vc; try { localStorage.setItem("ffdcoach-vista", vistaC); } catch(e){}
+    entra();
+  });
+  $("salR").onclick = async () => { await guardaYa(); salir(); };
+}
+const main = () => $("main");
+function entra(){ shell(); if (vistaC === "plan") abrePlanes(); else carga(); }
+
 // ---- solicitudes ----
 async function carga(){
-  app.innerHTML = '<div class="top"><div class="mark">FitFuture <span>Doctor</span></div><button class="salir" id="sal">Salir</button></div><h1>Solicitudes <span>de acceso</span></h1><div class="vacio">Cargando…</div>';
+  main().innerHTML = '<div class="sol">' + '<div class="top"><div class="mark">FitFuture <span>Doctor</span></div><button class="salir" id="sal">Salir</button></div><h1>Solicitudes <span>de acceso</span></h1><div class="vacio">Cargando…</div></div>';
   $("sal").onclick = salir;
   try {
     const r = await sb("/rest/v1/solicitudes?select=*&order=creada_en.desc&limit=200");
     if (r.status === 401){ return salir(); }
     if (!r.ok) throw new Error("no se pudo cargar");
     lista = r.data; pinta();
-  } catch(e){ app.querySelector(".vacio").textContent = "No se pudieron cargar. Revisa tu internet y recarga."; }
+  } catch(e){ main().querySelector(".vacio").textContent = "No se pudieron cargar. Revisa tu internet y recarga."; }
 }
 const fechaTxt = iso => new Date(iso).toLocaleDateString("es-MX", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 function pinta(){
   const n = e => lista.filter(s => s.estado === e).length;
   const items = lista.filter(s => s.estado === filtro);
-  app.innerHTML = '<div class="top"><div class="mark">FitFuture <span>Doctor</span></div><div><button class="salir" id="act">Actualizar</button> <button class="salir" id="sal">Salir</button></div></div>' +
+  main().innerHTML = '<div class="sol"><div class="top"><div class="mark">FitFuture <span>Doctor</span></div><div><button class="salir" id="act">Actualizar</button> <button class="salir" id="sal">Salir</button></div></div>' +
     '<h1>Solicitudes <span>de acceso</span></h1><p class="sub">Revisa la entrevista, autoriza con un toque y a la persona le llega su código por correo.</p>' +
     '<div class="fil">' + [["pendiente", "Pendientes"], ["autorizada", "Autorizadas"], ["rechazada", "Rechazadas"]].map(([k, t]) =>
       '<button class="fch' + (filtro === k ? ' on' : '') + '" data-f="' + k + '">' + t + (k === "pendiente" && n(k) ? '<b>' + n(k) + '</b>' : '') + '</button>').join("") + '</div>' +
-    '<div id="lista"></div>';
+    '<div id="lista"></div></div>';
   $("sal").onclick = salir; $("act").onclick = carga;
-  app.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filtro = b.dataset.f; pinta(); });
+  main().querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filtro = b.dataset.f; pinta(); });
   const L = $("lista");
   if (!items.length){ L.innerHTML = '<div class="vacio">' + (filtro === "pendiente" ? "No hay solicitudes pendientes." : "Nada por aquí todavía.") + '</div>'; return; }
   items.forEach(s => L.appendChild(tarjeta(s)));
@@ -166,7 +253,333 @@ function tarjeta(s){
   return c;
 }
 
-if (S) { sb("/rest/v1/perfiles?id=eq." + S.id + "&select=rol").then(p => { if (p.ok && p.data[0] && p.data[0].rol === "coach") carga(); else salir(); }).catch(() => pintaLogin("Sin señal.")); }
+// ---- PLANES: editor (semana completa + panel) ----
+// Editas un BORRADOR (plan_borradores); el asesorado no lo ve hasta "Publicar" (función publicar_plan).
+const DIAS7 = ["Lun","Mar","Mié","Jue","Vie","Sáb","Dom"];
+const TPLC = { caminata: "Caminata", suave: "Cardio suave", carrera: "Carrera", intervalos: "Intervalos" };
+let E = null;   // { clientes, cli, datos, pubTxt, bib, regs, plantillas, sel, est }
+let tGuarda = null, guardando = null;
+const clon = o => JSON.parse(JSON.stringify(o));
+const ent = (v, a, b, d) => { v = parseInt(v, 10); return isNaN(v) ? d : Math.min(b, Math.max(a, v)); };
+function normEj(e){ e = e || {};
+  const min = ent(e.min, 0, 100, 0), max = ent(e.max, 0, 100, 0);
+  return { n: String(e.n || "").trim(), series: ent(e.series, 0, 20, 3), min: Math.min(min, max || min), max: Math.max(min, max), rir: String(e.rir == null ? "" : e.rir).trim().slice(0, 10),
+           seg: ent(e.seg, 0, 900, 120), u: e.u === "lb" ? "lb" : "kg", ajuste: String(e.ajuste || ""), sust: String(e.sust || ""), nota: String(e.nota || "") }; }
+function norm(d){ d = d || {};
+  return { dias: (d.dias || []).map(x => ({ nombre: String(x.nombre || "").trim(), etiqueta: DIAS7.indexOf(x.etiqueta) >= 0 ? x.etiqueta : "", ej: (x.ej || []).map(normEj) })),
+           guia: (d.guia || []).map(g => ({ t: String(g.t || ""), x: String(g.x || "") })),
+           cardio: (d.cardio || []).filter(c => TPLC[c.t] && DIAS7.indexOf(c.dia) >= 0).map(c => ({ dia: c.dia, t: c.t, min: ent(c.min, 5, 90, 15), nota: String(c.nota || "") }))
+             .sort((a, b) => DIAS7.indexOf(a.dia) - DIAS7.indexOf(b.dia)) }; }
+const txt = d => JSON.stringify(norm(d));
+const hayCambios = () => E && E.cli && txt(E.datos) !== E.pubTxt;
+const segTxt = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+const leeSeg = v => { v = String(v).trim(); const m = v.match(/^(\d+):(\d{1,2})$/); return m ? +m[1] * 60 + +m[2] : (isNaN(parseFloat(v)) ? 120 : Math.round(parseFloat(v) * 60)); };
+const iniciales = n => String(n || "?").split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join("").toUpperCase();
+const nomCli = c => c.nombre || c.correo;
+const primer = c => nomCli(c).split(/\s+/)[0];
+function semanaDe(c){ if (!c || !c.inicio) return null; const d = Math.floor((Date.now() - new Date(c.inicio + "T12:00").getTime()) / 864e5); return Math.min(c.semanas || 52, Math.max(1, Math.floor(d / 7) + 1)); }
+const minutosDia = d => Math.round(d.ej.reduce((t, e) => t + (e.series || 1) * ((e.seg || 120) + 45), 0) / 60 / 5) * 5;
+
+// pide dos toques para lo que no se puede deshacer
+function dosToques(b, aviso2, fn){
+  let w = null; const t0 = b.textContent;
+  b.onclick = async () => {
+    if (!w){ b.textContent = aviso2; w = setTimeout(() => { w = null; b.textContent = t0; }, 4000); return; }
+    clearTimeout(w); w = null; b.disabled = true; try { await fn(); } finally { b.disabled = false; b.textContent = t0; }
+  };
+}
+
+async function abrePlanes(){
+  main().innerHTML = '<div class="ed"><div class="vacio2">Cargando tus asesorados…</div></div>';
+  try {
+    const [c, b, pl] = await Promise.all([
+      sb("/rest/v1/perfiles?rol=eq.cliente&select=id,nombre,correo,inicio,semanas,objetivo,dias_semana,estado&order=nombre"),
+      sb("/rest/v1/biblioteca?select=nombre,video_url"),
+      sb("/rest/v1/plantillas?select=*&order=nombre")]);
+    if (c.status === 401) return salir();
+    if (!c.ok) throw new Error("perfiles");
+    E = { clientes: c.data || [], bib: {}, plantillas: pl.ok ? pl.data : [], cli: null, datos: null, pubTxt: "", regs: [], sel: null, est: "" };
+    (b.ok ? b.data : []).forEach(x => E.bib[x.nombre.toLowerCase()] = x);
+    if (!E.clientes.length){ main().innerHTML = '<div class="ed"><div class="vacio">Todavía no tienes asesorados con cuenta. Cuando autorices una solicitud y la persona active su código, aparece aquí.</div></div>'; return; }
+    let ult = ""; try { ult = localStorage.getItem("ffdcoach-cli") || ""; } catch(e){}
+    await abreCliente((E.clientes.find(x => x.id === ult) || E.clientes[0]).id);
+  } catch(e){ main().innerHTML = '<div class="ed"><div class="vacio">No se pudo cargar. Revisa tu internet y vuelve a entrar a Planes.</div></div>'; }
+}
+
+// trae lo publicado (y el borrador, si hay) de un asesorado
+async function leePublicado(id){
+  const [d, g, c] = await Promise.all([
+    sb("/rest/v1/planes_dias?cliente_id=eq." + id + "&select=nombre,etiqueta,orden,planes_ejercicios(*)&order=orden&planes_ejercicios.order=orden"),
+    sb("/rest/v1/guia_items?cliente_id=eq." + id + "&select=titulo,texto&order=orden"),
+    sb("/rest/v1/cardio_programado?cliente_id=eq." + id + "&select=dia,plantilla,minutos,indicaciones")]);
+  if (!d.ok || !g.ok || !c.ok) throw new Error("plan");
+  return norm({
+    dias: d.data.map(x => ({ nombre: x.nombre, etiqueta: x.etiqueta, ej: (x.planes_ejercicios || []).map(e => ({ n: e.nombre, series: e.series, min: e.rep_min, max: e.rep_max, rir: e.rir, seg: e.descanso_seg, u: e.unidad, ajuste: e.ajuste, sust: e.sustituto, nota: e.nota })) })),
+    guia: g.data.map(x => ({ t: x.titulo, x: x.texto })),
+    cardio: c.data.map(x => ({ dia: x.dia, t: x.plantilla, min: x.minutos, nota: x.indicaciones })) });
+}
+async function abreCliente(id){
+  await guardaYa();
+  const cli = E.clientes.find(x => x.id === id);
+  main().innerHTML = '<div class="ed"><div class="vacio2">Cargando el plan de ' + esc(nomCli(cli)) + '…</div></div>';
+  try {
+    const [pub, bo, rg] = await Promise.all([leePublicado(id),
+      sb("/rest/v1/plan_borradores?cliente_id=eq." + id + "&select=datos"),
+      sb("/rest/v1/series_registros?cliente_id=eq." + id + "&select=semana,dia,ejercicio,peso,reps,rir&order=semana.desc&limit=2000")]);
+    E.cli = cli; E.pubTxt = JSON.stringify(pub); E.regs = rg.ok ? rg.data : []; E.sel = null; E.est = "";
+    E.datos = bo.ok && bo.data[0] ? norm(bo.data[0].datos) : clon(pub);
+    try { localStorage.setItem("ffdcoach-cli", id); } catch(e){}
+    pintaEditor();
+  } catch(e){ main().innerHTML = '<div class="ed"><div class="vacio">No se pudo cargar el plan. Revisa tu internet y vuelve a intentar.</div></div>'; }
+}
+
+// cada cambio se guarda solo en el borrador (unos instantes después)
+function cambio(todo){
+  E.est = "guardando";
+  clearTimeout(tGuarda); tGuarda = setTimeout(guardaBorrador, 700);
+  if (todo) pintaEditor(); else { pintaCols(); pintaEstado(); }
+}
+async function guardaBorrador(){
+  tGuarda = null;
+  if (!E || !E.cli) return;
+  const id = E.cli.id, d = norm(E.datos), igual = JSON.stringify(d) === E.pubTxt;
+  guardando = (async () => {
+    try {
+      const r = igual ? await sb("/rest/v1/plan_borradores?cliente_id=eq." + id, { method: "DELETE" })
+        : await sb("/rest/v1/plan_borradores", { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: { cliente_id: id, datos: d, actualizado_en: new Date().toISOString() } });
+      if (E.cli && E.cli.id === id) E.est = r.ok ? "" : "mal";
+    } catch(e){ if (E.cli && E.cli.id === id) E.est = "mal"; }
+    pintaEstado();
+  })();
+  await guardando; guardando = null;
+}
+// antes de cambiar de asesorado, de vista o salir: que no se quede nada sin guardar
+async function guardaYa(){ if (tGuarda){ clearTimeout(tGuarda); await guardaBorrador(); } else if (guardando) await guardando; }
+window.addEventListener("beforeunload", ev => { if (tGuarda || guardando){ ev.preventDefault(); ev.returnValue = ""; } });
+
+function pintaEstado(){
+  const e = $("edEst"); if (!e) return;
+  const c = hayCambios();
+  e.className = "est2" + (E.est === "mal" ? " mal" : c ? " pend" : "");
+  e.textContent = E.est === "mal" ? "No se pudo guardar · revisa tu internet" : E.est === "guardando" ? "Guardando…" : c ? "Cambios sin publicar · guardados" : "Publicado · sin cambios";
+  const p = $("edPub"); if (p) p.disabled = !c;
+}
+
+function pintaEditor(){
+  const c = E.cli, sem = semanaDe(c), d = E.datos;
+  main().innerHTML = '<div class="ed"><div class="ed-hd"><div class="av">' + esc(iniciales(nomCli(c))) + '</div><div><select id="edCli" aria-label="Asesorado">' +
+      E.clientes.map(x => '<option value="' + x.id + '"' + (x.id === c.id ? ' selected' : '') + '>Plan de ' + esc(nomCli(x)) + (x.estado === "pausado" ? ' (pausado)' : '') + '</option>').join("") + '</select>' +
+      '<div class="ed-sub">' + [c.objetivo, c.dias_semana ? c.dias_semana + " días por semana" : "", sem ? "semana " + sem + " de su plan" : "sin fecha de inicio"].filter(Boolean).map(esc).join(" · ") + '</div></div>' +
+      '<div class="fl"></div><span class="est2" id="edEst"></span><button class="bt" id="edVer">Ver como la ve ' + esc(primer(c)) + '</button><button class="bt" id="edCop">Copiar de…</button><button class="bt p" id="edPub">Publicar</button></div>' +
+    '<div class="plt"><span class="lbx">Plantillas:</span>' + E.plantillas.map(p => '<button class="chip' + (E.sel && E.sel.t === "plt" && E.sel.id === p.id ? ' on' : '') + '" data-pl="' + p.id + '">' + esc(p.nombre) + '</button>').join("") +
+      '<button class="chip dash" id="edGP">+ Guardar como plantilla</button><div class="fl"></div>' +
+      '<button class="chip' + (E.sel && E.sel.t === "guia" ? ' on' : '') + '" id="edGuia">Indicaciones del plan (' + d.guia.length + ')</button>' +
+      '<button class="chip' + (E.sel && E.sel.t === "cardio" ? ' on' : '') + '" id="edCar">♥ Cardio (' + d.cardio.length + (d.cardio.length === 1 ? ' día' : ' días') + ')</button></div>' +
+    '<div class="wrap2"><div class="sem" id="edSem"></div><div class="pan" id="edPan"' + (E.sel ? '' : ' hidden') + '></div></div></div>';
+  $("edCli").onchange = ev => abreCliente(ev.target.value);
+  $("edVer").onclick = () => abre({ t: "ver" });
+  $("edCop").onclick = () => abre({ t: "copia" });
+  $("edGP").onclick = () => abre({ t: "gplt" });
+  $("edGuia").onclick = () => abre({ t: "guia" });
+  $("edCar").onclick = () => abre({ t: "cardio" });
+  main().querySelectorAll("[data-pl]").forEach(b => b.onclick = () => abre({ t: "plt", id: b.dataset.pl }));
+  dosToques($("edPub"), "Toca otra vez: " + primer(c) + " lo verá ya", publicar);
+  pintaCols(); pintaPanel(); pintaEstado();
+}
+function abre(sel){ E.sel = sel; pintaEditor(); }
+
+function pintaCols(){
+  const L = $("edSem"); if (!L) return;
+  const d = E.datos, s = E.sel || {};
+  if (!d.dias.length){
+    L.style.display = "block";
+    L.innerHTML = '<div class="dcol"><div class="vacio2">' + esc(primer(E.cli)) + ' todavía no tiene plan.<br>Empieza con <b>+ Día</b> o con una plantilla de arriba.</div><button class="addc" id="edNuevoD">+ Día</button></div>';
+    $("edNuevoD").onclick = nuevoDia; return;
+  }
+  L.style.display = "";
+  L.innerHTML = d.dias.map((x, k) =>
+    '<div class="dcol' + (s.t === "dia" && s.d === k ? ' on' : '') + '"><button class="dh" data-dia="' + k + '"><span>' + esc(x.nombre || "Día " + (k + 1)) + '</span><b>' + esc(x.etiqueta) + '</b></button>' +
+    x.ej.map((e, i) => {
+      const sinV = e.n && !(E.bib[e.n.toLowerCase()] || {}).video_url;
+      return '<button class="ch' + (s.t === "ej" && s.d === k && s.i === i ? ' on' : '') + (sinV ? ' nv' : '') + (e.n ? '' : ' vac') + '" data-d="' + k + '" data-i="' + i + '">' +
+        '<div>' + esc(e.n || "Sin nombre") + '</div><small>' + e.series + ' × ' + e.min + '–' + e.max + (e.rir ? ' · RIR ' + esc(e.rir) : '') + '</small></button>';
+    }).join("") +
+    '<button class="addc" data-add="' + k + '">+ Ejercicio</button><div class="tot">' + x.ej.reduce((t, e) => t + e.series, 0) + ' series · ≈ ' + minutosDia(x) + ' min</div></div>').join("") +
+    '<button class="dcol nuevo" id="edNuevoD">+ Día</button>';
+  L.querySelectorAll("[data-dia]").forEach(b => b.onclick = () => abre({ t: "dia", d: +b.dataset.dia }));
+  L.querySelectorAll("[data-i]").forEach(b => b.onclick = () => abre({ t: "ej", d: +b.dataset.d, i: +b.dataset.i }));
+  L.querySelectorAll("[data-add]").forEach(b => b.onclick = () => {
+    const k = +b.dataset.add; d.dias[k].ej.push(normEj({ series: 3, min: 8, max: 12, rir: "2", seg: 120 }));
+    E.sel = { t: "ej", d: k, i: d.dias[k].ej.length - 1, foco: true }; cambio(true);
+  });
+  $("edNuevoD").onclick = nuevoDia;
+}
+function nuevoDia(){
+  const d = E.datos, usadas = d.dias.map(x => x.etiqueta);
+  d.dias.push({ nombre: "Día " + (d.dias.length + 1), etiqueta: DIAS7.find(w => usadas.indexOf(w) < 0) || "", ej: [] });
+  E.sel = { t: "dia", d: d.dias.length - 1 }; cambio(true);
+}
+
+// ---- panel de la derecha ----
+function pintaPanel(){
+  const P = $("edPan"); if (!P || !E.sel) return;
+  const s = E.sel, d = E.datos, cerrar = '<button class="x" id="pX" aria-label="Cerrar">✕</button>';
+  const f = {
+    ej: panelEj, dia: panelDia, guia: panelGuia, cardio: panelCardio, ver: panelVer, copia: panelCopia, plt: panelPlt, gplt: panelGPlt
+  }[s.t];
+  if (!f || (s.t === "ej" && !(d.dias[s.d] && d.dias[s.d].ej[s.i])) || (s.t === "dia" && !d.dias[s.d])){ E.sel = null; P.hidden = true; return; }
+  P.innerHTML = cerrar; f(P);
+  $("pX").onclick = () => { E.sel = null; pintaEditor(); };
+}
+// helpers del panel
+const campo = (lab, html) => '<label class="lb">' + lab + '</label>' + html;
+const inp = (id, v, extra) => '<input class="in" id="' + id + '" value="' + esc(v) + '"' + (extra || '') + '>';
+const stp = (id, v) => '<div class="stp"><button data-s="' + id + '" data-v="-1" aria-label="Menos">−</button><span id="' + id + '">' + v + '</span><button data-s="' + id + '" data-v="1" aria-label="Más">+</button></div>';
+
+function panelEj(P){
+  const s = E.sel, dia = E.datos.dias[s.d], e = dia.ej[s.i], c = E.cli, b = E.bib[e.n.toLowerCase()];
+  const h = E.regs.find(r => r.dia === dia.nombre && r.ejercicio === e.n && (r.peso != null || r.reps != null));
+  P.insertAdjacentHTML("beforeend",
+    '<span class="lb" style="margin-top:0">' + esc(dia.nombre) + ' · ejercicio ' + (s.i + 1) + '</span>' +
+    campo("Ejercicio", inp("pN", e.n, ' list="bibL" placeholder="Escribe o elige de tu biblioteca" autocomplete="off"') +
+      '<datalist id="bibL">' + Object.keys(E.bib).map(k => '<option value="' + esc(E.bib[k].nombre) + '">').join("") + '</datalist>') +
+    '<div id="pVid"></div>' +
+    '<div class="g3"><div>' + campo("Series", stp("pSe", e.series)) + '</div><div>' + campo("Reps mín", stp("pMi", e.min)) + '</div><div>' + campo("Reps máx", stp("pMa", e.max)) + '</div></div>' +
+    '<div class="g3"><div>' + campo("RIR", inp("pR", e.rir, ' placeholder="2 o 2-1"')) + '</div><div>' + campo("Descanso", inp("pD", segTxt(e.seg), ' placeholder="2:30" inputmode="numeric"')) + '</div><div>' +
+      campo("Unidad", '<select id="pU"><option' + (e.u === "kg" ? ' selected' : '') + '>kg</option><option' + (e.u === "lb" ? ' selected' : '') + '>lb</option></select>') + '</div></div>' +
+    '<div class="g2"><div>' + campo("Ajuste de máquina", inp("pA", e.ajuste, ' placeholder="Asiento en 4"')) + '</div><div>' + campo("Sustituto", inp("pS", e.sust, ' placeholder="Si le molesta"')) + '</div></div>' +
+    campo("Nota para " + esc(primer(c)), '<textarea id="pT" placeholder="Lo que quieres que lea antes de este ejercicio">' + esc(e.nota) + '</textarea>') +
+    '<div class="hist">' + (h ? 'Lo último que registró (semana ' + h.semana + '): <b>' + (h.peso != null ? esc(h.peso) + ' ' + e.u : '—') + ' × ' + (h.reps != null ? esc(h.reps) : '—') + '</b>' + (h.rir ? ' · RIR ' + esc(h.rir) : '')
+      : (e.n ? 'Todavía no registra este ejercicio en ' + esc(dia.nombre) + '.' : 'Elige el ejercicio para ver su historial.')) + '</div>' +
+    '<div class="acc2"><button class="bt sm" id="pUp">↑ Subir</button><button class="bt sm" id="pDn">↓ Bajar</button>' +
+      '<select id="pMv" class="bt sm" style="width:auto"><option value="">Mover a otro día…</option>' + E.datos.dias.map((x, k) => k === s.d ? '' : '<option value="' + k + '">' + esc(x.nombre) + '</option>').join("") + '</select>' +
+      '<button class="bt sm r" id="pQ">Quitar</button></div>' +
+    '<p class="nota2">El historial se une por nombre: si cambias el nombre del ejercicio o del día, lo que registró antes queda con el nombre anterior.</p>');
+  const vid = () => { const x = E.bib[e.n.toLowerCase()], V = $("pVid");
+    V.innerHTML = !e.n ? '' : x && x.video_url ? '<a class="vid" href="' + esc(x.video_url) + '" target="_blank" rel="noopener">▶ Ver video de técnica</a>'
+      : '<div class="vid no">Sin video en tu biblioteca: ' + esc(primer(c)) + ' lo verá sin video.</div>'; };
+  vid();
+  const set = (k, v) => { e[k] = v; cambio(false); };
+  $("pN").oninput = ev => { set("n", ev.target.value); vid(); };
+  $("pN").onchange = ev => { const x = E.bib[ev.target.value.trim().toLowerCase()]; if (x){ e.n = x.nombre; ev.target.value = x.nombre; } e.n = e.n.trim(); cambio(false); vid(); };
+  $("pR").oninput = ev => set("rir", ev.target.value.trim().slice(0, 10));
+  $("pD").onchange = ev => { e.seg = ent(leeSeg(ev.target.value), 0, 900, 120); ev.target.value = segTxt(e.seg); cambio(false); };
+  $("pU").onchange = ev => set("u", ev.target.value);
+  $("pA").oninput = ev => set("ajuste", ev.target.value);
+  $("pS").oninput = ev => set("sust", ev.target.value);
+  $("pT").oninput = ev => set("nota", ev.target.value);
+  P.querySelectorAll("[data-s]").forEach(bt => bt.onclick = () => {
+    const k = { pSe: "series", pMi: "min", pMa: "max" }[bt.dataset.s], tope = k === "series" ? 20 : 100;
+    e[k] = Math.min(tope, Math.max(0, e[k] + +bt.dataset.v));
+    if (k === "min" && e.min > e.max) e.max = e.min;
+    if (k === "max" && e.max < e.min) e.min = e.max;
+    $("pSe").textContent = e.series; $("pMi").textContent = e.min; $("pMa").textContent = e.max; cambio(false);
+  });
+  const mueve = n => { const a = dia.ej, j = s.i + n; if (j < 0 || j >= a.length) return; a.splice(j, 0, a.splice(s.i, 1)[0]); s.i = j; cambio(true); };
+  $("pUp").onclick = () => mueve(-1); $("pDn").onclick = () => mueve(1);
+  $("pMv").onchange = ev => { if (ev.target.value === "") return; const k = +ev.target.value; E.datos.dias[k].ej.push(dia.ej.splice(s.i, 1)[0]); E.sel = { t: "ej", d: k, i: E.datos.dias[k].ej.length - 1 }; cambio(true); };
+  dosToques($("pQ"), "Toca otra vez para quitar", async () => { dia.ej.splice(s.i, 1); E.sel = null; cambio(true); });
+  if (s.foco){ s.foco = false; $("pN").focus(); }
+}
+function panelDia(P){
+  const s = E.sel, dia = E.datos.dias[s.d];
+  P.insertAdjacentHTML("beforeend", '<span class="lb" style="margin-top:0">Día ' + (s.d + 1) + ' de ' + E.datos.dias.length + '</span><h3>' + esc(dia.nombre) + '</h3>' +
+    campo("Nombre del día", inp("pDn2", dia.nombre, ' placeholder="Día 1 · Glúteo" maxlength="60"')) +
+    campo("Qué día de la semana le toca", '<select id="pEt"><option value="">Sin día fijo (lo elige ella)</option>' + DIAS7.map(w => '<option' + (dia.etiqueta === w ? ' selected' : '') + '>' + w + '</option>').join("") + '</select>') +
+    '<p class="nota2">Con día fijo, su Inicio le dice "Hoy te toca" ese día. Si cambias el nombre, lo que registró antes queda con el nombre anterior.</p>' +
+    '<div class="acc2"><button class="bt sm" id="pIz">← Antes</button><button class="bt sm" id="pDe">Después →</button><button class="bt sm r" id="pQd">Quitar día</button></div>');
+  $("pDn2").oninput = ev => { dia.nombre = ev.target.value; cambio(false); };
+  $("pDn2").onchange = ev => { dia.nombre = ev.target.value.trim() || "Día " + (s.d + 1); ev.target.value = dia.nombre; cambio(true); };
+  $("pEt").onchange = ev => { dia.etiqueta = ev.target.value; cambio(false); };
+  const mueve = n => { const a = E.datos.dias, j = s.d + n; if (j < 0 || j >= a.length) return; a.splice(j, 0, a.splice(s.d, 1)[0]); s.d = j; cambio(true); };
+  $("pIz").onclick = () => mueve(-1); $("pDe").onclick = () => mueve(1);
+  dosToques($("pQd"), dia.ej.length ? "Otra vez: quita el día y sus " + dia.ej.length + " ejercicios" : "Toca otra vez para quitar", async () => { E.datos.dias.splice(s.d, 1); E.sel = null; cambio(true); });
+}
+function panelGuia(P){
+  const g = E.datos.guia;
+  P.insertAdjacentHTML("beforeend", '<h3>Indicaciones del plan</h3><p class="nota2">Le salen en Aprende → "Reglas de tu plan".</p>' +
+    g.map((x, i) => '<div class="gi">' + inp("gT" + i, x.t, ' placeholder="Título (ej. Calentamiento)"') + '<textarea id="gX' + i + '" style="margin-top:6px" placeholder="Qué tiene que hacer">' + esc(x.x) + '</textarea>' +
+      '<button class="bt sm r" style="margin-top:6px" data-q="' + i + '">Quitar</button></div>').join("") +
+    '<div class="acc2"><button class="bt sm" id="gAdd">+ Agregar indicación</button></div>');
+  g.forEach((x, i) => { $("gT" + i).oninput = ev => { x.t = ev.target.value; cambio(false); }; $("gX" + i).oninput = ev => { x.x = ev.target.value; cambio(false); }; });
+  P.querySelectorAll("[data-q]").forEach(b => dosToques(b, "Otra vez", async () => { g.splice(+b.dataset.q, 1); cambio(true); }));
+  $("gAdd").onclick = () => { g.push({ t: "", x: "" }); cambio(true); const k = $("gT" + (g.length - 1)); if (k) k.focus(); };
+}
+function panelCardio(P){
+  const c = E.datos.cardio, por = {}; c.forEach(x => por[x.dia] = x);
+  P.insertAdjacentHTML("beforeend", '<h3>Cardio programado</h3><p class="nota2">Le aparece en su Inicio y en Entrenar → Cardio el día que toca.</p>' +
+    DIAS7.map(w => { const x = por[w] || {}; return '<div class="fila"><b>' + w + '</b><select data-ct="' + w + '"><option value="">Sin cardio</option>' +
+      Object.keys(TPLC).map(k => '<option value="' + k + '"' + (x.t === k ? ' selected' : '') + '>' + TPLC[k] + '</option>').join("") + '</select>' +
+      '<input class="in" data-cm="' + w + '" type="number" min="5" max="90" value="' + (x.min || 15) + '"' + (x.t ? '' : ' disabled') + ' aria-label="Minutos ' + w + '"></div>' +
+      (x.t ? '<input class="in" data-cn="' + w + '" style="margin-top:6px" placeholder="Indicaciones (opcional)" value="' + esc(x.nota) + '">' : ''); }).join("") +
+    '<p class="nota2">Minutos de 5 a 90.</p>');
+  const busca = w => c.find(x => x.dia === w);
+  P.querySelectorAll("[data-ct]").forEach(sl => sl.onchange = () => {
+    const w = sl.dataset.ct, x = busca(w);
+    if (!sl.value){ if (x) c.splice(c.indexOf(x), 1); } else if (x) x.t = sl.value; else c.push({ dia: w, t: sl.value, min: 15, nota: "" });
+    E.datos = norm(E.datos); cambio(true);
+  });
+  P.querySelectorAll("[data-cm]").forEach(i => i.onchange = () => { const x = busca(i.dataset.cm); if (x){ x.min = ent(i.value, 5, 90, 15); i.value = x.min; cambio(false); } });
+  P.querySelectorAll("[data-cn]").forEach(i => i.oninput = () => { const x = busca(i.dataset.cn); if (x){ x.nota = i.value; cambio(false); } });
+}
+function panelVer(P){
+  const d = E.datos;
+  P.insertAdjacentHTML("beforeend", '<h3>Así lo verá ' + esc(primer(E.cli)) + '</h3><p class="nota2">' + (hayCambios() ? 'Es tu borrador: lo verá así cuando publiques.' : 'Es lo que ya tiene publicado.') + '</p>' +
+    '<div class="prev">' + (d.dias.length ? d.dias.map(x => '<h5>' + esc(x.etiqueta ? x.etiqueta + ' · ' : '') + esc(x.nombre) + '</h5>' +
+      x.ej.filter(e => e.n).map((e, i) => '<p>' + (i + 1) + '. ' + esc(e.n) + '<small>' + e.series + ' series · ' + e.min + '-' + e.max + ' reps' + (e.rir ? ' · RIR ' + esc(e.rir) : '') + ' · descanso ' + segTxt(e.seg) + (e.nota ? '<br>' + esc(e.nota) : '') + '</small></p>').join("")).join("")
+      : '<p style="color:#8B949E">Sin plan todavía.</p>') + '</div>');
+}
+function panelCopia(P){
+  const otros = E.clientes.filter(x => x.id !== E.cli.id);
+  P.insertAdjacentHTML("beforeend", '<h3>Copiar el plan de otro asesorado</h3><p class="nota2">Trae sus días, ejercicios e indicaciones a este borrador. El cardio no se copia. Nada se publica hasta que tú lo decidas.</p>' +
+    (otros.length ? campo("De quién", '<select id="cpDe">' + otros.map(x => '<option value="' + x.id + '">' + esc(nomCli(x)) + '</option>').join("") + '</select>') +
+      '<div class="acc2"><button class="bt p" id="cpOk">Traer su plan</button></div>' : '<p class="nota2">No tienes otros asesorados todavía.</p>'));
+  if (otros.length) dosToques($("cpOk"), "Otra vez: reemplaza los días de este borrador", async () => {
+    try { const p = await leePublicado($("cpDe").value); E.datos.dias = p.dias; E.datos.guia = p.guia; E.sel = null; cambio(true); aviso("Listo: plan copiado al borrador"); }
+    catch(e){ aviso("No se pudo traer. Revisa tu internet.", true); }
+  });
+}
+function panelPlt(P){
+  const p = E.plantillas.find(x => x.id === E.sel.id); if (!p){ E.sel = null; return pintaEditor(); }
+  const dd = (p.datos && p.datos.dias) || [];
+  P.insertAdjacentHTML("beforeend", '<span class="lb" style="margin-top:0">Plantilla</span><h3>' + esc(p.nombre) + '</h3><p class="nota2">' + dd.length + ' días · ' + dd.reduce((t, x) => t + (x.ej || []).length, 0) + ' ejercicios. Al usarla reemplaza los días de este borrador; las indicaciones y el cardio se quedan.</p>' +
+    '<div class="prev">' + dd.map(x => '<h5>' + esc(x.nombre) + '</h5>' + (x.ej || []).map(e => '<p>' + esc(e.n) + '<small>' + e.series + ' × ' + e.min + '-' + e.max + '</small></p>').join("")).join("") + '</div>' +
+    '<div class="acc2"><button class="bt p" id="plUsa">Usar en ' + esc(primer(E.cli)) + '</button><button class="bt sm r" id="plBo">Borrar plantilla</button></div>');
+  dosToques($("plUsa"), "Otra vez: reemplaza los días", async () => { E.datos.dias = norm({ dias: dd }).dias; E.sel = null; cambio(true); aviso("Plantilla aplicada al borrador"); });
+  dosToques($("plBo"), "Otra vez para borrarla", async () => {
+    const r = await sb("/rest/v1/plantillas?id=eq." + p.id, { method: "DELETE" });
+    if (!r.ok) return aviso("No se pudo borrar.", true);
+    E.plantillas = E.plantillas.filter(x => x.id !== p.id); E.sel = null; pintaEditor();
+  });
+}
+function panelGPlt(P){
+  const d = E.datos;
+  P.insertAdjacentHTML("beforeend", '<h3>Guardar como plantilla</h3><p class="nota2">Guarda los ' + d.dias.length + ' días y sus ejercicios (sin notas personales) para usarlos con otros asesorados.</p>' +
+    campo("Nombre", inp("gpN", "", ' placeholder="Glúteo 4 días" maxlength="60"')) + '<div class="acc2"><button class="bt p" id="gpOk">Guardar plantilla</button></div>');
+  $("gpN").focus();
+  $("gpOk").onclick = async () => {
+    const n = $("gpN").value.trim();
+    if (!n) return aviso("Ponle un nombre a la plantilla.", true);
+    if (!d.dias.length) return aviso("El plan está vacío.", true);
+    const datos = { dias: d.dias.map(x => ({ nombre: x.nombre, etiqueta: x.etiqueta, ej: x.ej.filter(e => e.n).map(e => Object.assign({}, e, { nota: "", ajuste: "" })) })) };
+    const r = await sb("/rest/v1/plantillas", { method: "POST", headers: { Prefer: "return=representation" }, body: { nombre: n, datos: datos } });
+    if (!r.ok || !r.data || !r.data[0]) return aviso("No se pudo guardar.", true);
+    E.plantillas.push(r.data[0]); E.plantillas.sort((a, b) => a.nombre.localeCompare(b.nombre)); E.sel = null; pintaEditor(); aviso("Plantilla guardada");
+  };
+}
+
+async function publicar(){
+  await guardaYa();
+  const d = norm(E.datos), vacios = d.dias.reduce((t, x) => t + x.ej.filter(e => !e.n).length, 0);
+  const r = await sb("/rest/v1/rpc/publicar_plan", { method: "POST", body: { p_cliente: E.cli.id, p_datos: d } });
+  if (!r.ok) return aviso("No se publicó: " + ((r.data && (r.data.message || r.data.error)) || "revisa tu internet") + ". Tu borrador sigue guardado.", true);
+  d.dias.forEach(x => x.ej = x.ej.filter(e => e.n));
+  E.datos = d; E.pubTxt = JSON.stringify(norm(d)); E.est = "";
+  pintaEditor();
+  aviso("Publicado: " + primer(E.cli) + " ya lo ve en su app" + (vacios ? " (" + (vacios === 1 ? "se omitió 1 ejercicio" : "se omitieron " + vacios + " ejercicios") + " sin nombre)" : ""));
+}
+
+if (S) { sb("/rest/v1/perfiles?id=eq." + S.id + "&select=rol").then(p => { if (p.ok && p.data[0] && p.data[0].rol === "coach") entra(); else salir(); }).catch(() => pintaLogin("Sin señal.")); }
 else pintaLogin();
 </script>
 </body>
