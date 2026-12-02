@@ -487,6 +487,11 @@ textarea.bv-in{margin-top:10px;resize:none}
 .bv-links{text-align:center;color:#7F8B99;font-size:12.5px;line-height:1.9;margin-top:18px}.bv-links a{color:#5E9BEE;font-weight:800;cursor:pointer}.bv-links small{color:#5B636D;font-size:11px}
 .bv-ok{width:96px;height:96px;border-radius:50%;margin:9vh auto 0;background:#0047A022;border:2px solid #0047A0;display:grid;place-items:center}.bv-ok svg{width:46px;height:46px}
 .bv-caja{margin-top:26px;background:#101419;border:1.5px solid #242A33;border-radius:13px;padding:14px;color:#B9C4D3;font-size:12.5px;line-height:1.5;text-align:center}.bv-caja b{color:#fff}
+.bv-fila{display:flex;flex-wrap:wrap;gap:0 10px}
+.bv-f{width:100%}.bv-m{width:calc(50% - 5px)}
+.bv-fila label i{text-transform:none;letter-spacing:0;font-style:normal;color:#5B636D;font-weight:600}
+.bv-fila label{text-transform:none;letter-spacing:0;font:700 13px/1.4 "Plus Jakarta Sans",system-ui;color:#C9D3E0;margin:18px 0 8px}
+.bv-chips.sn button{min-width:64px}
 </style>
 </head>
 <body>
@@ -1774,10 +1779,127 @@ let claveTemporal = "";   // solo en memoria, para crear la clave justo después
 const BV_LAT = '<svg class="bv-lat" viewBox="0 0 300 40" aria-hidden="true"><path d="M0 22H96l10-16 14 32 12-26 8 10h160" fill="none" stroke="#5E9BEE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/></svg>';
 const BV_PIE = '<div class="bv-pie">Eduardo Armenta · Personal Trainer<br>Médico interno de pregrado</div>';
 let SOL = { paso: 1 };   // lo que va escribiendo en la solicitud
-const OBJ = ["Bajar grasa", "Ganar músculo", "Rendimiento", "Salud general"], NIV = ["Nunca he entrenado", "Principiante", "Intermedio", "Avanzado"];
-const HOR = ["Mañana", "Tarde", "Noche"], EQU = ["Gimnasio completo", "Casa con mancuernas", "Casa sin equipo"], SEXO = ["Mujer", "Hombre", "Prefiero no decir"];
 
+// ---------- SOLICITAR ACCESO: entrevista inicial (7 pasos cortos) ----------
+// Lo que contesta le sirve a Eduardo para armar el plan: le llega ordenado en su panel, con aviso si marcó algo en salud.
+const NS = ["No", "Sí"], DSEM = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
+const PARQ = ["¿Algún médico te ha dicho que tienes un problema del corazón o presión alta?", "¿Sientes dolor u opresión en el pecho al hacer esfuerzo o en reposo?",
+  "¿Te has mareado, desmayado o perdido el equilibrio en el último año?", "¿Tienes diabetes, asma u otra enfermedad crónica?",
+  "¿Tienes algún problema de huesos, articulaciones o columna que empeore con el ejercicio?", "¿Estás embarazada o tuviste un parto en los últimos 6 meses?",
+  "¿Un médico te ha dicho que solo hagas ejercicio con supervisión médica?"];
+const SOLPASOS = [
+  { sec: "Tus datos", t: "Empecemos<br><span>por ti</span>", p: "Con esto Eduardo sabe quién eres. Lo revisa él y te avisa por correo.", c: [
+    { k: "nombre", lab: "Nombre completo", tipo: "text", req: 1, max: 120 },
+    { k: "correo", lab: "Correo", tipo: "email", req: 1, max: 160 },
+    { k: "whatsapp", lab: "WhatsApp", tipo: "tel", req: 1, ph: "+52 667 123 4567", max: 30 },
+    { k: "edad", lab: "Edad", tipo: "number", req: 1, min: 10, max: 100, mitad: 1 },
+    { k: "sexo", lab: "Sexo", tipo: "select", req: 1, op: ["Mujer", "Hombre", "Prefiero no decir"], mitad: 1 },
+    { k: "estatura", lab: "Estatura (cm)", tipo: "number", req: 1, min: 100, max: 250, ph: "174", mitad: 1 },
+    { k: "peso", lab: "Peso (kg)", tipo: "number", req: 1, min: 20, max: 400, mitad: 1 },
+    { k: "ocupacion", lab: "A qué te dedicas", tipo: "text", max: 80 }] },
+  { sec: "Tu objetivo", t: "¿Qué quieres<br><span>lograr?</span>", c: [
+    { k: "objetivo", lab: "Objetivo principal (puedes elegir varios)", tipo: "multi", req: 1, op: ["Ganar músculo", "Perder grasa", "Rendimiento", "Salud general"] },
+    { k: "metas", lab: "Metas", tipo: "multi", op: ["Bajar cintura / tallas", "Más músculo en una zona", "Más fuerza", "Mejorar mi condición", "Verme mejor"] },
+    { k: "detalle", lab: "Cuéntale a Eduardo qué quieres lograr", tipo: "area", ph: "Ej. más pierna y glúteo, menos espalda" },
+    { k: "compromiso", lab: "Qué tan comprometido estás (1 a 5)", tipo: "uno", req: 1, op: ["1", "2", "3", "4", "5"] }] },
+  { sec: "Tu experiencia", t: "Tu<br><span>experiencia</span>", c: [
+    { k: "experiencia", lab: "¿Cuánto llevas entrenando?", tipo: "uno", req: 1, op: ["Nunca / menos de 3 meses", "3 a 12 meses", "1 a 3 años", "Más de 3 años"] },
+    { k: "rutina", lab: "¿Qué haces hoy para entrenar?", tipo: "area", ph: "Si nada, escribe nada" },
+    { k: "gustan", lab: "Ejercicios que te gustan", tipo: "area" },
+    { k: "nogustan", lab: "Ejercicios que no te gustan", tipo: "area" },
+    { k: "cardio", lab: "Cardio o deporte que practicas", tipo: "text", max: 120 },
+    { k: "p_sent", lab: "Sentadilla (kg)", tipo: "number", min: 0, max: 600, mitad: 1 },
+    { k: "p_banca", lab: "Press banca (kg)", tipo: "number", min: 0, max: 600, mitad: 1 },
+    { k: "p_muerto", lab: "Peso muerto (kg)", tipo: "number", min: 0, max: 600, mitad: 1 }] },
+  { sec: "Tu salud", t: "Tu<br><span>salud</span>", p: "Contesta con calma. Esto es para cuidarte; Eduardo lo revisa antes de armar tu plan.", c: PARQ.map((q, i) =>
+      ({ k: "s" + (i + 1), lab: q, tipo: "uno", req: 1, op: NS, salud: 1, si: i === 5 ? d => d.sexo === "Mujer" : null }))
+    .concat([{ k: "lesiones", lab: "Lesiones, cirugías o dolores (escribe NO si ninguno)", tipo: "area", req: 1 },
+             { k: "medicamentos", lab: "Medicamentos o suplementos (escribe NINGUNO si no)", tipo: "area", req: 1 }]) },
+  { sec: "Disponibilidad y gym", t: "Tu tiempo<br><span>y tu gym</span>", c: [
+    { k: "dias", lab: "Días que puedes entrenar", tipo: "multi", req: 1, op: DSEM },
+    { k: "tiempo", lab: "Tiempo por sesión", tipo: "uno", req: 1, op: ["30 min", "45 min", "60 min", "90 min"] },
+    { k: "horario", lab: "A qué hora entrenas", tipo: "text", req: 1, ph: "Ej. 6:00 am", max: 40 },
+    { k: "gym", lab: "Dónde entrenas", tipo: "uno", req: 1, op: ["Casa sin equipo", "Casa con mancuernas", "Gym pequeño", "Gym completo"] },
+    { k: "faltante", lab: "Equipo que te falta o no hay", tipo: "text", max: 120 }] },
+  { sec: "Alimentación y hábitos", t: "Tus<br><span>hábitos</span>", c: [
+    { k: "actividad", lab: "Qué tan activo eres en tu día", tipo: "uno", req: 1, op: ["Sedentario", "Ligero", "Moderado", "Muy activo"] },
+    { k: "comidas", lab: "Comidas al día", tipo: "uno", req: 1, op: ["2", "3", "4", "5", "6"] },
+    { k: "tipico", lab: "¿Qué sueles comer en un día normal?", tipo: "area", ph: "Desayuno, comida, cena y colaciones" },
+    { k: "nocome", lab: "Alimentos que no comes o alergias", tipo: "text", max: 160 },
+    { k: "alcohol", lab: "Alcohol", tipo: "uno", op: ["No", "Ocasional", "Frecuente"] },
+    { k: "tabaco", lab: "Tabaco o vape", tipo: "uno", op: NS },
+    { k: "sueno", lab: "Horas de sueño", tipo: "uno", req: 1, op: ["Menos de 6 h", "6-7 h", "7-8 h", "Más de 8 h"] },
+    { k: "estres", lab: "Estrés (1 a 10)", tipo: "uno", op: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"] },
+    { k: "pasos", lab: "Pasos al día (aprox.)", tipo: "number", min: 0, max: 60000 },
+    { k: "suplementos", lab: "Suplementos que tomas", tipo: "text", max: 120 }] },
+  { sec: "Mediciones y permisos", t: "Último<br><span>paso</span>", c: [
+    { k: "cintura", lab: "Cintura (cm)", tipo: "number", min: 30, max: 250, mitad: 1 },
+    { k: "cadera", lab: "Cadera (cm)", tipo: "number", min: 30, max: 250, mitad: 1 },
+    { k: "fotos", lab: "¿Autorizas fotos de progreso?", tipo: "uno", op: ["Sí autorizo", "No autorizo"] },
+    { k: "comentarios", lab: "¿Algo más que quieras decirle a Eduardo?", tipo: "area" },
+    { k: "ok", tipo: "acepto", req: 1, lab: "Acepto que Eduardo use mis datos solo para armar mi plan. Esto no sustituye una consulta médica." }] }
+];
+function pintaSolicitud(aviso){
+  muestra("Login"); cierraCrono(); window.scrollTo(0, 0);
+  const L = document.getElementById("login"), D = (SOL.d = SOL.d || {}), P = SOLPASOS[SOL.paso - 1], N = SOLPASOS.length;
+  const visible = f => !f.si || f.si(D);
+  const campo = f => {
+    const v = D[f.k] == null ? "" : D[f.k]; let c;
+    if (f.tipo === "text" || f.tipo === "email" || f.tipo === "tel" || f.tipo === "number")
+      c = '<input class="bv-in" data-k="' + f.k + '" type="' + f.tipo + '"' + (f.tipo === "number" ? ' inputmode="decimal"' : '') + (f.tipo === "tel" ? ' inputmode="tel"' : '') +
+        ' value="' + esc(v) + '" placeholder="' + esc(f.ph || "") + '" maxlength="' + (f.tipo === "number" ? 8 : (f.max || 200)) + '">';
+    else if (f.tipo === "area") c = '<textarea class="bv-in" data-k="' + f.k + '" rows="3" maxlength="600" placeholder="' + esc(f.ph || "") + '">' + esc(v) + '</textarea>';
+    else if (f.tipo === "select") c = '<select class="bv-in" data-k="' + f.k + '"><option value="">Elegir</option>' + f.op.map(o => '<option' + (v === o ? ' selected' : '') + '>' + esc(o) + '</option>').join("") + '</select>';
+    else if (f.tipo === "acepto") return '<label class="bv-chk"><input type="checkbox" data-k="ok"' + (D.ok ? ' checked' : '') + '><span>' + esc(f.lab) + '</span></label>';
+    else c = '<div class="bv-chips' + (f.salud ? ' sn' : '') + '" data-k="' + f.k + '" data-m="' + (f.tipo === "multi" ? 1 : 0) + '">' +
+      f.op.map(o => '<button type="button" data-v="' + esc(o) + '" class="' + (f.tipo === "multi" ? ((v || []).indexOf(o) >= 0 ? 'on' : '') : (v === o ? 'on' : '')) + '">' + esc(o) + '</button>').join("") + '</div>';
+    return '<div class="' + (f.mitad ? 'bv-m' : 'bv-f') + '"><label>' + esc(f.lab) + (f.req ? '' : ' <i>· opcional</i>') + '</label>' + c + '</div>';
+  };
+  L.innerHTML = '<div class="bv"><button class="bv-atras" type="button" id="bAtras">‹ ' + (SOL.paso > 1 ? "Atrás" : "Volver") + '</button>' +
+    '<div class="bv-pasos">' + SOLPASOS.map((_, i) => '<i class="' + (i < SOL.paso ? 'on' : '') + '"></i>').join("") + '</div>' +
+    '<h1 class="bv-t">' + P.t + '</h1>' + (P.p ? '<p class="bv-p">' + P.p + '</p>' : '') +
+    '<div class="bv-fila" id="bCampos">' + P.c.filter(visible).map(campo).join("") + '</div><div class="bv-est" id="lEstado"></div>' +
+    '<button class="bv-btn p" id="bSig" style="margin-top:6px">' + (SOL.paso < N ? "Continuar" : "Enviar solicitud") + '</button></div>';
+  const $ = id => document.getElementById(id), dice = (txt, mal) => { const e = $("lEstado"); e.textContent = txt; e.className = "bv-est" + (mal ? " mal" : ""); };
+  if (aviso) dice(aviso, true);
+  const campos = document.getElementById("bCampos");
+  campos.querySelectorAll("input[data-k],textarea[data-k],select[data-k]").forEach(el => {
+    el.oninput = el.onchange = () => { D[el.dataset.k] = el.type === "checkbox" ? el.checked : el.value.trim(); if (el.dataset.k === "sexo") pintaSolicitud(); };
+  });
+  campos.querySelectorAll(".bv-chips").forEach(g => g.querySelectorAll("button").forEach(b => b.onclick = () => {
+    const k = g.dataset.k, v = b.dataset.v;
+    if (g.dataset.m === "1"){ const a = D[k] || []; D[k] = a.indexOf(v) >= 0 ? a.filter(x => x !== v) : a.concat(v); b.classList.toggle("on"); }
+    else { D[k] = v; g.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); }
+  }));
+  $("bAtras").onclick = () => { if (SOL.paso > 1){ SOL.paso--; pintaSolicitud(); } else pintaLogin("inicio"); };
+  $("bSig").onclick = async () => {
+    for (const f of P.c.filter(visible)){
+      const v = D[f.k], vacio = v == null || v === "" || (Array.isArray(v) && !v.length);
+      if (f.req && vacio) return dice(f.tipo === "acepto" ? "Necesitas aceptar para continuar." : "Falta: " + f.lab.replace(/\s*\(.*?\)\s*/g, " ").trim(), true);
+      if (f.tipo === "number" && !vacio && !(Number(v) >= (f.min == null ? 0 : f.min) && Number(v) <= f.max)) return dice("Revisa este dato: " + f.lab, true);
+      if (f.tipo === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) return dice("Revisa tu correo.", true);
+      if (f.tipo === "tel" && String(v).replace(/\D/g, "").length < 10) return dice("Escribe tu WhatsApp con lada (10 números o más).", true);
+    }
+    if (SOL.paso < N){ SOL.paso++; return pintaSolicitud(); }
+    // entrevista ordenada por secciones: [{sec, items:[[pregunta, respuesta]]}]
+    const fmt = v => Array.isArray(v) ? v.join(", ") : String(v);
+    const entrevista = SOLPASOS.map(p => ({ sec: p.sec, items: p.c.filter(f => f.tipo !== "acepto" && visible(f) && D[f.k] != null && D[f.k] !== "" && !(Array.isArray(D[f.k]) && !D[f.k].length)).map(f => [f.lab, fmt(D[f.k])]) }));
+    const alerta = PARQ.some((_, i) => D["s" + (i + 1)] === "Sí");
+    const b = $("bSig"); b.disabled = true; dice("Enviando…");
+    try {
+      const r = await sb("/rest/v1/solicitudes", { method: "POST", auth: false, prefer: "return=minimal", body: {
+        nombre: D.nombre, correo: D.correo.toLowerCase(), whatsapp: D.whatsapp, edad: Number(D.edad), sexo: D.sexo, estatura_cm: Number(D.estatura), peso_kg: Number(D.peso),
+        objetivo: (D.objetivo || []).join(", ").slice(0, 60), nivel: (D.experiencia || "").slice(0, 60), lesiones: (D.lesiones || "").slice(0, 600),
+        dias_semana: (D.dias || []).length, horario: (D.horario || "").slice(0, 40), equipo: (D.gym || "").slice(0, 60),
+        entrevista: entrevista, alerta_salud: alerta, consentimiento_at: new Date().toISOString() } });
+      if (r.status === 409){ b.disabled = false; return dice("Ya tienes una solicitud en revisión con ese correo. Eduardo te escribe pronto.", true); }
+      if (!r.ok){ b.disabled = false; return dice("No se pudo enviar. Revisa tus datos e inténtalo otra vez.", true); }
+      SOL.correo = D.correo.toLowerCase(); SOL.alerta = alerta; pintaLogin("enviada");
+    } catch(e) { b.disabled = false; dice("Sin señal. Necesitas internet para enviar tu solicitud.", true); }
+  };
+}
 function pintaLogin(modo, aviso){
+  if (modo === "solicitar") return pintaSolicitud(aviso);
   muestra("Login"); cierraCrono(); window.scrollTo(0, 0);
   const L = document.getElementById("login");
   const cambiar = modo === "cambiar";
@@ -1811,23 +1933,6 @@ function pintaLogin(modo, aviso){
     h = '<div class="bv-glow"></div><div class="bv-ok"><svg viewBox="0 0 24 24" fill="none" stroke="#5E9BEE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
       '<h1 class="bv-t" style="text-align:center;margin-top:24px">Solicitud<br><span>enviada</span></h1><p class="bv-p" style="text-align:center">Eduardo la revisa y te manda por correo tu <b>código de acceso</b>. Suele responder en máximo 24 h.</p>' +
       '<p class="bv-caja">Revisa <b>' + esc(SOL.correo || "tu correo") + '</b>. Si no llega, mira en spam.</p><div class="bv-abajo"><button class="bv-btn s" id="bAct">Ya tengo mi código</button><button class="bv-btn x" id="bIni">Volver al inicio</button></div>';
-  } else if (modo === "solicitar"){
-    const p = SOL.paso;
-    h = atras + '<div class="bv-pasos">' + [1, 2, 3].map(i => '<i class="' + (i <= p ? 'on' : '') + '"></i>').join("") + '</div>' +
-      (p === 1 ? '<h1 class="bv-t">Empecemos<br><span>por ti</span></h1><p class="bv-p">Con esto Eduardo sabe quién eres. Lo revisa él y te avisa por correo.</p>' +
-        campo("sNombre", "Nombre completo", "text", 'autocomplete="name" maxlength="120" value="' + esc(SOL.nombre || "") + '"') +
-        campo("sCorreo", "Correo", "email", 'autocomplete="email" inputmode="email" maxlength="160" value="' + esc(SOL.correo || "") + '"') +
-        '<div class="bv-2">' + '<div>' + campo("sEdad", "Edad", "number", 'inputmode="numeric" min="10" max="100" value="' + esc(SOL.edad || "") + '"') + '</div>' +
-        '<div><label for="sSexo">Sexo</label><select class="bv-in" id="sSexo"><option value="">Elegir</option>' + SEXO.map(o => '<option' + (SOL.sexo === o ? ' selected' : '') + '>' + o + '</option>').join("") + '</select></div></div>' +
-        '<div class="bv-2"><div>' + campo("sEst", "Estatura (cm)", "number", 'inputmode="decimal" min="100" max="250" value="' + esc(SOL.est || "") + '"') + '</div>' +
-        '<div>' + campo("sPeso", "Peso (kg)", "number", 'inputmode="decimal" min="20" max="400" value="' + esc(SOL.peso || "") + '"') + '</div></div>'
-      : p === 2 ? '<h1 class="bv-t">¿Qué quieres<br><span>lograr?</span></h1><label>Objetivo</label>' + chips("objetivo", OBJ) + '<label>Tu nivel</label>' + chips("nivel", NIV) +
-        '<label>¿Lesiones o enfermedades?</label>' + chips("lesionesSi", ["No", "Sí"]) +
-        (SOL.lesionesSi === "Sí" ? '<textarea class="bv-in" id="sLes" rows="3" maxlength="600" placeholder="Cuéntale a Eduardo cuáles">' + esc(SOL.lesiones || "") + '</textarea>' : '')
-      : '<h1 class="bv-t">Tu tiempo<br><span>y tu equipo</span></h1><label>Días por semana</label>' + chips("dias", [2, 3, 4, 5, 6]) + '<label>Horario</label>' + chips("horario", HOR) +
-        '<label>Dónde entrenas</label>' + chips("equipo", EQU) +
-        '<label class="bv-chk"><input type="checkbox" id="sOk"' + (SOL.ok ? ' checked' : '') + '><span>Acepto que Eduardo use mis datos solo para armar mi plan. Esto no sustituye una consulta médica.</span></label>') +
-      est + '<div class="bv-abajo2"><button class="bv-btn p" id="bSig">' + (p < 3 ? "Continuar" : "Enviar solicitud") + '</button></div>';
   }
   L.innerHTML = '<div class="bv">' + h + '</div>';
   const $ = id => document.getElementById(id), dice = (txt, mal) => { const e = $("lEstado"); if (e){ e.textContent = txt; e.className = "bv-est" + (mal ? " mal" : ""); } };
@@ -1839,34 +1944,6 @@ function pintaLogin(modo, aviso){
     if (modo === "solicitar" && SOL.paso > 1){ SOL.paso--; return pintaLogin("solicitar"); }
     pintaLogin(modo === "solicitar" || modo === "activar" || modo === "entrar" ? "inicio" : "entrar");
   });
-  L.querySelectorAll(".bv-chips").forEach(g => g.querySelectorAll("button").forEach(b => b.onclick = () => {
-    SOL[g.dataset.k] = b.dataset.v; guardaPaso(); pintaLogin("solicitar");
-  }));
-  function guardaPaso(){   // lo escrito en los campos se conserva al cambiar de paso o de opción
-    const v = id => $(id) ? $(id).value.trim() : undefined;
-    if (SOL.paso === 1){ SOL.nombre = v("sNombre"); SOL.correo = (v("sCorreo") || "").toLowerCase(); SOL.edad = v("sEdad"); SOL.sexo = v("sSexo"); SOL.est = v("sEst"); SOL.peso = v("sPeso"); }
-    if ($("sLes")) SOL.lesiones = v("sLes");
-    if ($("sOk")) SOL.ok = $("sOk").checked;
-  }
-  if (modo === "solicitar") $("bSig").onclick = async () => {
-    guardaPaso();
-    const mal = SOL.paso === 1 ? (!SOL.nombre || SOL.nombre.length < 2 ? "Escribe tu nombre." : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(SOL.correo || "") ? "Revisa tu correo."
-        : !(SOL.edad >= 10 && SOL.edad <= 100) ? "Revisa tu edad." : !SOL.sexo ? "Elige una opción en sexo."
-        : !(SOL.est >= 100 && SOL.est <= 250) ? "Revisa tu estatura en cm." : !(SOL.peso >= 20 && SOL.peso <= 400) ? "Revisa tu peso en kg." : "")
-      : SOL.paso === 2 ? (!SOL.objetivo ? "Elige tu objetivo." : !SOL.nivel ? "Elige tu nivel." : !SOL.lesionesSi ? "Dinos si tienes lesiones o enfermedades." : SOL.lesionesSi === "Sí" && !SOL.lesiones ? "Cuéntale a Eduardo cuáles." : "")
-      : (!SOL.dias ? "Elige cuántos días por semana." : !SOL.horario ? "Elige tu horario." : !SOL.equipo ? "Elige dónde entrenas." : !SOL.ok ? "Necesitas aceptar para continuar." : "");
-    if (mal) return dice(mal, true);
-    if (SOL.paso < 3){ SOL.paso++; return pintaLogin("solicitar"); }
-    const b = $("bSig"); b.disabled = true; dice("Enviando…");
-    try {
-      const r = await sb("/rest/v1/solicitudes", { method: "POST", auth: false, prefer: "return=minimal", body: {
-        nombre: SOL.nombre, correo: SOL.correo, edad: Number(SOL.edad), sexo: SOL.sexo, estatura_cm: Number(SOL.est), peso_kg: Number(SOL.peso), objetivo: SOL.objetivo, nivel: SOL.nivel,
-        lesiones: SOL.lesionesSi === "Sí" ? SOL.lesiones : "", dias_semana: Number(SOL.dias), horario: SOL.horario, equipo: SOL.equipo, consentimiento_at: new Date().toISOString() } });
-      if (r.status === 409) { b.disabled = false; return dice("Ya tienes una solicitud en revisión con ese correo. Eduardo te escribe pronto.", true); }
-      if (!r.ok) { b.disabled = false; return dice("No se pudo enviar. Revisa tus datos e inténtalo otra vez.", true); }
-      pintaLogin("enviada");
-    } catch(e) { b.disabled = false; dice("Sin señal. Necesitas internet para enviar tu solicitud.", true); }
-  };
   const f = $("fLogin"); if (!f) return;
   f.onsubmit = async ev => {
     ev.preventDefault();

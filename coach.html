@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panel del coach · FitFuture Doctor</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#07080A;color:#fff;font-family:"Plus Jakarta Sans",system-ui,sans-serif;min-height:100vh;display:flex;justify-content:center}
+.w{width:100%;max-width:760px;padding:18px 16px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mark{font-size:11px;font-weight:800;letter-spacing:4px;text-transform:uppercase}.mark span{color:#5E9BEE}
+.salir{background:none;border:1px solid #242A33;color:#8B949E;font:800 12px inherit;border-radius:10px;padding:8px 12px;cursor:pointer}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:1.5px;font-size:30px;margin-top:22px}
+h1 span{color:#5E9BEE}
+.sub{color:#8B949E;font-size:13px;margin-top:6px}
+.fil{display:flex;gap:7px;margin:18px 0 6px;flex-wrap:wrap}
+.fch{background:#161A20;border:1.5px solid #242A33;color:#8B949E;font:800 12.5px inherit;padding:9px 15px;border-radius:30px;cursor:pointer}
+.fch.on{background:#0047A0;border-color:#0047A0;color:#fff}
+.fch b{background:#C2452A;color:#fff;border-radius:20px;padding:1px 7px;font-size:11px;margin-left:6px}
+.card{background:#101317;border:1px solid #1C2129;border-radius:16px;padding:16px;margin-top:12px}
+.card.alerta{border-color:#7A2E20}
+.cab{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.nom{font-weight:800;font-size:16px}
+.meta{color:#8B949E;font-size:12.5px;margin-top:3px;line-height:1.5}
+.badge{display:inline-block;border-radius:20px;padding:3px 10px;font-size:11px;font-weight:800;margin:8px 6px 0 0;background:#161A20;color:#B9C4D3;border:1px solid #242A33}
+.badge.rojo{background:#3A1712;color:#FFB59F;border-color:#7A2E20}
+.badge.verde{background:#12261A;color:#7FD99A;border-color:#1E4D2E}
+.fecha{color:#5B636D;font-size:11.5px;white-space:nowrap}
+.acc{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.b{border:none;border-radius:11px;padding:12px 15px;font:800 13px inherit;cursor:pointer;color:#fff}
+.b.p{background:linear-gradient(135deg,#0A5BD0,#0047A0)}.b.s{background:#1A1E24;color:#CFE0FA}.b.r{background:none;border:1px solid #3A2620;color:#FF8A80}
+.b.v{background:#1B5E2A}
+.b:disabled{opacity:.5}
+.ver{background:none;border:none;color:#5E9BEE;font:800 12.5px inherit;cursor:pointer;margin-top:12px;padding:4px 0}
+.ent{margin-top:10px;border-top:1px solid #1C2129;padding-top:6px}
+.ent h4{font:800 10px inherit;letter-spacing:1.7px;text-transform:uppercase;color:#5E9BEE;margin:16px 0 6px}
+.ent dl{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:7px 12px;font-size:13px;line-height:1.45}
+.ent dt{color:#8B949E}.ent dd{color:#fff;word-break:break-word}
+.ent dd.si{color:#FFB59F;font-weight:800}
+.vacio{background:#101317;border:1px dashed #242A33;border-radius:16px;padding:26px 18px;text-align:center;color:#8B949E;font-size:13.5px;margin-top:14px}
+.login{max-width:380px;margin:12vh auto 0}
+.login label{display:block;font:800 9.5px inherit;letter-spacing:1.7px;text-transform:uppercase;color:#7F8B99;margin:16px 0 7px}
+.in{width:100%;background:#101419;border:1.5px solid #242A33;border-radius:13px;padding:14px;color:#fff;font:700 15px inherit;outline:none}
+.in:focus{border-color:#5E9BEE}
+.est{min-height:20px;margin-top:14px;font-size:13px;color:#9AA7B8;text-align:center}.est.mal{color:#FF8A80}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1B5E2A;color:#fff;border-radius:12px;padding:13px 18px;font-weight:800;font-size:13.5px;max-width:92%;text-align:center;z-index:9}
+.toast.mal{background:#8B1E26}
+</style>
+</head>
+<body>
+<div class="w" id="app"></div>
+<script>
+const SB = "https://fnjhyapebaqqyfxdbtrf.supabase.co", SBK = "sb_publishable_bevQ4nJiw3XafzgWL4bVDQ_lFOupBIJ";
+const K = "ffdcoach-sb";
+let S = null; try { S = JSON.parse(localStorage.getItem(K) || "null"); } catch(e){}
+const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const $ = id => document.getElementById(id), app = $("app");
+let lista = [], filtro = "pendiente", abiertas = {};
+
+// ---- mini cliente de Supabase (mismo que la app) ----
+const guarda = () => localStorage.setItem(K, JSON.stringify(S));
+async function renueva(){
+  const r = await fetch(SB + "/auth/v1/token?grant_type=refresh_token", { method: "POST", headers: { apikey: SBK, "Content-Type": "application/json" }, body: JSON.stringify({ refresh_token: S.refresh }) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok || !d.access_token){ salir(); throw new Error("sesión vencida"); }
+  S.access = d.access_token; S.refresh = d.refresh_token; S.exp = d.expires_at; guarda();
+}
+async function sb(path, o){
+  o = o || {};
+  const h = { apikey: SBK, "Content-Type": "application/json" };
+  if (o.auth !== false && S){ if (S.exp - Date.now() / 1000 < 60) await renueva(); h.Authorization = "Bearer " + S.access; }
+  const r = await fetch(SB + path, { method: o.method || "GET", headers: h, body: o.body === undefined ? undefined : JSON.stringify(o.body) });
+  let data = null; try { data = await r.json(); } catch(e){}
+  return { ok: r.ok, status: r.status, data: data };
+}
+function salir(){ S = null; localStorage.removeItem(K); pintaLogin(); }
+function aviso(txt, mal){ const t = document.createElement("div"); t.className = "toast" + (mal ? " mal" : ""); t.textContent = txt; document.body.appendChild(t); setTimeout(() => t.remove(), 4200); }
+
+// ---- entrar ----
+function pintaLogin(msg){
+  app.innerHTML = '<div class="login"><div class="mark" style="text-align:center">FitFuture <span>Doctor</span></div><h1 style="text-align:center">Panel del <span>coach</span></h1>' +
+    '<form id="f"><label>Correo</label><input class="in" id="c" type="email" autocomplete="username" required><label>Clave</label><input class="in" id="k" type="password" autocomplete="current-password" required>' +
+    '<button class="b p" style="width:100%;margin-top:20px;padding:15px">Entrar</button><div class="est' + (msg ? ' mal' : '') + '" id="e">' + esc(msg || "") + '</div></form></div>';
+  $("f").onsubmit = async ev => {
+    ev.preventDefault(); $("e").textContent = "Entrando…"; $("e").className = "est";
+    try {
+      const r = await sb("/auth/v1/token?grant_type=password", { method: "POST", auth: false, body: { email: $("c").value.trim().toLowerCase(), password: $("k").value } });
+      if (!r.ok || !r.data.access_token){ $("e").textContent = "Correo o clave incorrectos."; $("e").className = "est mal"; return; }
+      S = { id: r.data.user.id, correo: r.data.user.email, access: r.data.access_token, refresh: r.data.refresh_token, exp: r.data.expires_at }; guarda();
+      const p = await sb("/rest/v1/perfiles?id=eq." + S.id + "&select=rol");
+      if (!p.ok || !p.data[0] || p.data[0].rol !== "coach"){ salir(); return pintaLogin("Esta cuenta no es de coach."); }
+      carga();
+    } catch(e){ $("e").textContent = "Sin señal."; $("e").className = "est mal"; }
+  };
+}
+
+// ---- solicitudes ----
+async function carga(){
+  app.innerHTML = '<div class="top"><div class="mark">FitFuture <span>Doctor</span></div><button class="salir" id="sal">Salir</button></div><h1>Solicitudes <span>de acceso</span></h1><div class="vacio">Cargando…</div>';
+  $("sal").onclick = salir;
+  try {
+    const r = await sb("/rest/v1/solicitudes?select=*&order=creada_en.desc&limit=200");
+    if (r.status === 401){ return salir(); }
+    if (!r.ok) throw new Error("no se pudo cargar");
+    lista = r.data; pinta();
+  } catch(e){ app.querySelector(".vacio").textContent = "No se pudieron cargar. Revisa tu internet y recarga."; }
+}
+const fechaTxt = iso => new Date(iso).toLocaleDateString("es-MX", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+function pinta(){
+  const n = e => lista.filter(s => s.estado === e).length;
+  const items = lista.filter(s => s.estado === filtro);
+  app.innerHTML = '<div class="top"><div class="mark">FitFuture <span>Doctor</span></div><div><button class="salir" id="act">Actualizar</button> <button class="salir" id="sal">Salir</button></div></div>' +
+    '<h1>Solicitudes <span>de acceso</span></h1><p class="sub">Revisa la entrevista, autoriza con un toque y a la persona le llega su código por correo.</p>' +
+    '<div class="fil">' + [["pendiente", "Pendientes"], ["autorizada", "Autorizadas"], ["rechazada", "Rechazadas"]].map(([k, t]) =>
+      '<button class="fch' + (filtro === k ? ' on' : '') + '" data-f="' + k + '">' + t + (k === "pendiente" && n(k) ? '<b>' + n(k) + '</b>' : '') + '</button>').join("") + '</div>' +
+    '<div id="lista"></div>';
+  $("sal").onclick = salir; $("act").onclick = carga;
+  app.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filtro = b.dataset.f; pinta(); });
+  const L = $("lista");
+  if (!items.length){ L.innerHTML = '<div class="vacio">' + (filtro === "pendiente" ? "No hay solicitudes pendientes." : "Nada por aquí todavía.") + '</div>'; return; }
+  items.forEach(s => L.appendChild(tarjeta(s)));
+}
+function tarjeta(s){
+  const imc = s.estatura_cm && s.peso_kg ? Math.round(s.peso_kg / Math.pow(s.estatura_cm / 100, 2) * 10) / 10 : null;
+  const sec = n => (s.entrevista || []).find(x => x.sec === n), item = (sc, ini) => { const x = sec(sc); const f = x && x.items.find(i => i[0].indexOf(ini) === 0); return f ? f[1] : ""; };
+  const c = document.createElement("div"); c.className = "card" + (s.alerta_salud ? " alerta" : "");
+  const wa = String(s.whatsapp || "").replace(/\D/g, "");
+  c.innerHTML = '<div class="cab"><div><div class="nom">' + esc(s.nombre) + '</div><div class="meta">' + esc(s.correo) + (s.whatsapp ? ' · ' + esc(s.whatsapp) : '') + '<br>' +
+      esc(s.edad) + ' años · ' + esc(s.sexo) + ' · ' + esc(s.estatura_cm) + ' cm · ' + esc(s.peso_kg) + ' kg' + (imc ? ' (IMC ' + imc + ')' : '') + '</div></div><div class="fecha">' + fechaTxt(s.creada_en) + '</div></div>' +
+    '<div>' + (s.alerta_salud ? '<span class="badge rojo">⚠ Marcó algo en salud</span>' : '<span class="badge verde">Salud: todo en No</span>') +
+      '<span class="badge">' + esc(s.objetivo) + '</span><span class="badge">' + esc(s.nivel) + '</span>' +
+      '<span class="badge">' + esc(s.dias_semana) + ' días' + (item("Disponibilidad y gym", "Tiempo") ? ' · ' + esc(item("Disponibilidad y gym", "Tiempo")) : '') + '</span>' +
+      '<span class="badge">' + esc(s.equipo) + '</span>' + (s.estado !== "pendiente" ? '<span class="badge ' + (s.estado === "autorizada" ? 'verde' : 'rojo') + '">' + s.estado + '</span>' : '') + '</div>' +
+    '<button class="ver" data-v>' + (abiertas[s.id] ? "Ocultar entrevista ▴" : "Ver entrevista completa ▾") + '</button><div class="ent" ' + (abiertas[s.id] ? '' : 'hidden') + '>' +
+      (s.entrevista || []).map(x => '<h4>' + esc(x.sec) + '</h4><dl>' + x.items.map(([q, a]) => '<dt>' + esc(q) + '</dt><dd' + (x.sec === "Tu salud" && a === "Sí" ? ' class="si"' : '') + '>' + esc(a) + '</dd>').join("") + '</dl>').join("") + '</div>' +
+    '<div class="acc"></div>';
+  const ent = c.querySelector(".ent"), ver = c.querySelector("[data-v]");
+  ver.onclick = () => { abiertas[s.id] = ent.hidden; ent.hidden = !ent.hidden; ver.textContent = ent.hidden ? "Ver entrevista completa ▾" : "Ocultar entrevista ▴"; };
+  const acc = c.querySelector(".acc");
+  const boton = (txt, cls, fn, confirma) => {
+    const b = document.createElement("button"); b.className = "b " + cls; b.textContent = txt; let esperando = null;
+    b.onclick = async () => {
+      if (confirma && !esperando){ b.textContent = confirma; esperando = setTimeout(() => { esperando = null; b.textContent = txt; }, 4000); return; }
+      clearTimeout(esperando); esperando = null; b.disabled = true; b.textContent = "Un momento…";
+      try { await fn(); } finally { b.disabled = false; b.textContent = txt; }
+    };
+    acc.appendChild(b);
+  };
+  if (wa) { const a = document.createElement("a"); a.className = "b s"; a.style.textDecoration = "none"; a.textContent = "WhatsApp"; a.href = "https://wa.me/" + wa; a.target = "_blank"; a.rel = "noopener"; acc.appendChild(a); }
+  const llama = async accion => {
+    try {
+      const r = await sb("/functions/v1/autorizar", { method: "POST", body: { id: s.id, accion: accion } });
+      if (!r.ok) return aviso((r.data && r.data.error) || "No se pudo. Intenta otra vez.", true);
+      aviso(accion === "autorizar" ? "Listo: le mandamos su código a " + s.correo : "Solicitud rechazada");
+      carga();
+    } catch(e){ aviso("Sin señal.", true); }
+  };
+  if (s.estado === "pendiente"){
+    boton("Autorizar y enviar código", "p", () => llama("autorizar"), "Toca otra vez: enviar código a " + s.correo);
+    boton("Rechazar", "r", () => llama("rechazar"), "Toca otra vez para rechazar");
+  } else if (s.estado === "autorizada") boton("Reenviar código", "s", () => llama("autorizar"), "Toca otra vez: reenviar a " + s.correo);
+  return c;
+}
+
+if (S) { sb("/rest/v1/perfiles?id=eq." + S.id + "&select=rol").then(p => { if (p.ok && p.data[0] && p.data[0].rol === "coach") carga(); else salir(); }).catch(() => pintaLogin("Sin señal.")); }
+else pintaLogin();
+</script>
+</body>
+</html>
